@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社員卡</title>
+    <style>
+        /* 卡片:一個值 → 四角一樣圓(08 講初體驗) */
+        .card { background: #E0F2FE; width: 216px;
+                border: 2px solid #0284C7; padding: 20px;
+                border-radius: 12px; }
+        /* 過程中試過:
+           border-radius: 30px 5px;        兩個值:左上+右下 / 右上+左下
+           border-radius: 30px 5px 12px 0; 四個值:順時針從左上 */
+        /* 頭像:50% 相對自己的寬高,正方形 → 圓形 */
+        .avatar { width: 120px; height: 120px;
+                  background: #94A3B8;  /* 找不到圖片時仍看得到方塊 */
+                  border-radius: 50%; }
+        /* 按鈕:半徑 ≥ 高度的一半 → 藥丸 */
+        .btn { display: inline-block; color: white;
+               padding: 8px 20px; background: #0369A1;
+               text-decoration: none;
+               border-radius: 24px; }
+        /* 過程中試過(個別角):
+           border-top-left-radius: 20px;
+           border-bottom-right-radius: 20px; */
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img class="avatar" src="CSS加強版36_圓角_avatar.jpg" alt="頭像">
+        <h3>社員:林小安</h3>
+        <p>桌遊社 · 2026</p>
+        <a class="btn" href="#">查看資料</a>
+    </div>
+</body>
+</html>

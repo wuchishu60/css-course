@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>桌遊社</title>
+    <style>
+        /* 第 2 步:打底 + header */
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+        header { background-color: #1F2430;
+                 color: white; padding: 30px;
+                 text-align: center; }
+        /* 第 3 步:navbar(27 講) */
+        nav ul { list-style-type: none; margin: 0;
+                 padding: 0; overflow: hidden;
+                 background-color: #333; }
+        nav li { float: left; }
+        nav a { display: block; color: white;
+                padding: 14px 16px;
+                text-decoration: none; }
+        nav a:hover { background-color: #555; }
+        /* 第 4 步:三欄(22、29 講) */
+        .column { float: left; width: 33.33%;
+                  padding: 15px; }
+        /* 第 5 步:clearfix(25 講) */
+        .row::after { content: ""; clear: both;
+                      display: table; }
+        /* 第 6 步:不等欄寬 */
+        .main { width: 50%; }  .side { width: 25%; }
+        /* 第 7 步:footer + @media(補充,要放最後) */
+        footer { background-color: #F4F5F7;
+                 padding: 20px; text-align: center; }
+        @media (max-width: 600px) {
+            .column { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header><h1>桌遊社</h1></header>
+    <nav>
+        <ul>
+            <li><a href="#">首頁</a></li>
+            <li><a href="#">活動</a></li>
+            <li><a href="#">社課</a></li>
+            <li><a href="#">加入</a></li>
+        </ul>
+    </nav>
+    <div class="row">
+        <div class="column main">
+            <h2>最新活動</h2>
+            <p>10/18(六)桌遊之夜,18:00 社辦。</p>
+        </div>
+        <div class="column side">
+            <h2>社課時間</h2>
+            <p>每週三 18:30–20:30</p>
+        </div>
+        <div class="column side">
+            <h2>加入我們</h2>
+            <p>掃 QR Code 填表,或到社辦找社長。</p>
+        </div>
+    </div>
+    <footer>© 2026 桌遊社</footer>
+</body>
+</html>
