@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>攝影社 · 春季作品</title>
+    <style>
+        .gallery { width: 180px; margin: 5px;
+                   border: 1px solid #ccc; }
+        .gallery img { width: 100%; height: auto; }
+        .gallery { float: left; }
+        .desc { padding: 15px; text-align: center; }
+        .gallery:hover { border: 1px solid #E34F26; }
+        .row::after { content: ""; clear: both;
+                      display: table; }
+        /* (補充)手機視窗變單欄 */
+        @media (max-width: 600px) {
+            .gallery { width: 100%; float: none; }
+        }
+    </style>
+</head>
+<body>
+    <h1>攝影社 · 春季作品</h1>
+    <!-- 把自己的照片改名為 p1.jpg … p6.jpg 放在同一個資料夾 -->
+    <div class="row">
+        <div class="gallery">
+            <a href="CSS加強版29_gallery_p1.jpg"><img src="CSS加強版29_gallery_p1.jpg" alt="晨光"></a>
+            <div class="desc">六點的校門口</div>
+        </div>
+        <div class="gallery">
+            <a href="CSS加強版29_gallery_p2.jpg"><img src="CSS加強版29_gallery_p2.jpg" alt="社辦"></a>
+            <div class="desc">社辦的一角</div>
+        </div>
+        <div class="gallery">
+            <a href="CSS加強版29_gallery_p3.jpg"><img src="CSS加強版29_gallery_p3.jpg" alt="夜拍"></a>
+            <div class="desc">夜市的燈</div>
+        </div>
+        <div class="gallery">
+            <a href="CSS加強版29_gallery_p4.jpg"><img src="CSS加強版29_gallery_p4.jpg" alt="雨天"></a>
+            <div class="desc">傘下的走廊</div>
+        </div>
+        <div class="gallery">
+            <a href="CSS加強版29_gallery_p5.jpg"><img src="CSS加強版29_gallery_p5.jpg" alt="操場"></a>
+            <div class="desc">傍晚的跑道</div>
+        </div>
+        <div class="gallery">
+            <a href="CSS加強版29_gallery_p6.jpg"><img src="CSS加強版29_gallery_p6.jpg" alt="畢典"></a>
+            <div class="desc">學長姊畢業</div>
+        </div>
+    </div>
+    <footer>攝影社 2026</footer>
+</body>
+</html>

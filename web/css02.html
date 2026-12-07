@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS 加強版02 CSS 語法 CSS 02 | 樹哥學習天地</title>
+<meta name="description" content="CSS 語法(CSS 02):選擇器 + 宣告區塊 · 屬性: 值; · 後者贏 · 壞的跳過。左邊 VS Code 打程式碼、右邊瀏覽器立刻看到變化,中英對照 CSS 教學,依 W3Schools CSS Tutorial 編寫 — 樹哥學習天地">
+<meta name="keywords" content="CSS教學,CSS 語法,CSS 02,CSS CSS 02,W3Schools 中文,中英對照,網頁設計教學,樹哥,樹哥學習天地,樹哥學習平台,樹哥教學平台">
+<meta name="author" content="樹哥(樹哥學習天地)">
+<link rel="canonical" href="https://cc5.ocu.edu.tw/wu/w3c_css/web/css02.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CSS 加強版02 CSS 語法 CSS 02 | 樹哥學習天地">
+<meta property="og:description" content="CSS 語法(CSS 02):選擇器 + 宣告區塊 · 屬性: 值; · 後者贏 · 壞的跳過。左邊 VS Code 打程式碼、右邊瀏覽器立刻看到變化,中英對照 CSS 教學,依 W3Schools CSS Tutorial 編寫 — 樹哥學習天地">
+<meta property="og:site_name" content="樹哥學習天地">
+<meta property="og:url" content="https://cc5.ocu.edu.tw/wu/w3c_css/web/css02.html">
+<meta property="og:image" content="https://cc5.ocu.edu.tw/wu/w3c_css/images/shuge-portrait.png">
+<link rel="icon" type="image/png" href="../images/shuge-portrait.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "CSS 加強版02 CSS 語法 CSS 02 | 樹哥學習天地", "description": "CSS 語法(CSS 02):選擇器 + 宣告區塊 · 屬性: 值; · 後者贏 · 壞的跳過。左邊 VS Code 打程式碼、右邊瀏覽器立刻看到變化,中英對照 CSS 教學,依 W3Schools CSS Tutorial 編寫 — 樹哥學習天地", "inLanguage": ["zh-Hant", "en"], "author": {"@type": "Person", "name": "樹哥"}, "publisher": {"@type": "Organization", "name": "樹哥學習天地"}, "isBasedOn": "https://www.w3schools.com/css/css_syntax.asp", "educationalLevel": "Beginner", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css02.html"}</script>
+<style>
+:root{--navy:#1F3A5F;--orange:#E34F26;--ink:#2B2F38;--muted:#6B7280;--bg:#F4F5F7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',Segoe UI,sans-serif;line-height:1.6}
+a{color:var(--navy)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;min-height:44px}
+.top .brand img{width:26px;height:26px;border-radius:50%;border:1.5px solid #fff;background:#fff}
+.top nav{margin-left:auto;display:flex;gap:6px}
+.top nav a,.top nav span{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.top nav span{opacity:.4}
+.top nav a:hover{background:rgba(255,255,255,.15)}
+header.hero{background:linear-gradient(135deg,#1F3A5F,#2C5282 60%,#2F6B8F);color:#fff;padding:clamp(20px,4vw,40px) 16px}
+header.hero .in{max-width:1180px;margin:0 auto}
+header.hero .tag{display:inline-block;background:var(--orange);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+header.hero h1{font-size:clamp(22px,4vw,34px);margin:0 0 4px}
+header.hero .en{font-size:clamp(14px,2vw,18px);opacity:.85;font-style:italic}
+header.hero .sub{margin-top:8px;font-size:15px;opacity:.9}
+header.hero .src{margin-top:12px;font-size:12px;opacity:.75}
+header.hero .src a{color:#fff}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.toc{background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.toc summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.toc div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:2px 16px;font-size:14px}
+.toc a{text-decoration:none;padding:6px 0;display:block;border-bottom:1px dashed #e5e7eb}
+.toc a small{display:block;color:var(--muted);font-style:italic}
+.slide{margin:0 0 22px;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow:hidden;scroll-margin-top:64px}
+.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.canvas{position:relative;width:100%;min-width:760px;aspect-ratio:13.33/7.5;container-type:inline-size;--u:calc(100cqw/13.33);overflow:hidden;font-family:Calibri,'Microsoft JhengHei',sans-serif}
+.canvas .t,.canvas .s,.canvas .tb{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w))}
+.canvas .t,.canvas .s{height:calc(var(--u)*var(--h))}
+.canvas .t{display:flex;flex-direction:column;line-height:1.2;overflow:visible;word-break:break-word;white-space:pre-wrap;color:#000;font-size:calc(var(--u)*var(--fs)/72)}
+.canvas .fz{font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif}.canvas .fe{font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif}.canvas .fm{font-family:Consolas,'Courier New',monospace}.canvas .ft{font-family:'Times New Roman',Times,serif}
+.canvas .ac{text-align:center}.canvas .ar{text-align:right}.canvas .vm{justify-content:center}.canvas .vb{justify-content:flex-end}.canvas .nw{white-space:pre}
+.canvas .rr{border-radius:calc(var(--u)*var(--r))}.canvas .ov{border-radius:50%}
+.canvas .tb{border-collapse:collapse;table-layout:fixed;line-height:1.25}
+.canvas .tb td{border:var(--bw) solid;border-color:inherit;padding:var(--pad);overflow:hidden;vertical-align:middle}
+.canvas .lv{position:absolute;z-index:5;border:1px solid var(--orange);background:#fff;color:var(--orange);border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;padding:0}
+.canvas .lv.on{background:var(--orange);color:#fff}
+.canvas .ns,.canvas .lv,.canvas .cp{-webkit-user-select:none;user-select:none}
+.canvas .cp{position:absolute;z-index:5;border:1px solid #9CA3AF;background:#fff;color:#374151;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;padding:0}
+.canvas .cp:hover{border-color:var(--navy);color:var(--navy)}
+.canvas .cp.on{background:#16A34A;border-color:#16A34A;color:#fff}
+.canvas .lf{position:absolute;z-index:4;border:0;background:#fff;display:none}
+.canvas .lf.on{display:block}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;font-size:12px;color:var(--muted);border-top:1px solid #eef0f3}
+.sbar button{border:1px solid #d1d5db;background:#fff;border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer;min-height:36px}
+.txt{padding:6px 14px 10px;border-top:1px solid #eef0f3;font-size:14px}
+.txt summary{cursor:pointer;color:var(--muted);font-size:13px;min-height:40px;display:flex;align-items:center}
+.txt p{margin:6px 0;white-space:pre-wrap}
+.txt p[lang=en]{color:#4B5563}
+.txt pre{background:#1E1E1E;color:#D4D4D4;padding:10px 12px;border-radius:8px;overflow-x:auto;font:13px/1.5 Consolas,'Courier New',monospace;margin:8px 0}
+.txt code{font-family:Consolas,'Courier New',monospace;background:#F3F4F6;padding:1px 4px;border-radius:4px}
+.txt table{border-collapse:collapse;margin:8px 0;font-size:13px}.txt td{border:1px solid #e5e7eb;padding:4px 8px}
+.txt .note{color:var(--muted);font-size:13px;border-left:3px solid var(--orange);padding-left:8px}
+.ex{background:#fff;border-radius:10px;padding:16px;margin:8px 0 20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ex a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--orange);color:#fff;border-radius:8px;text-decoration:none;font-weight:700;margin:6px 8px 0 0}
+.ex a.btn.alt{background:var(--navy)}
+.ex.rel{border-left:5px solid var(--orange)}
+.pn{display:flex;justify-content:space-between;gap:8px;margin:10px 0 24px}
+.pn a,.pn span{flex:1;text-align:center;background:#fff;border-radius:10px;padding:14px;text-decoration:none;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.06);min-height:44px}
+.pn span{opacity:.4}
+footer{background:#1F2430;color:#AEB4C0;text-align:center;padding:24px 16px;font-size:13px;line-height:1.8}
+footer img{width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-right:6px;border:1px solid #fff;background:#fff}
+footer a{color:#fff}
+body.present{overflow:hidden}
+.pv{position:fixed;inset:0;background:#000;z-index:100;display:none;flex-direction:column}
+body.present .pv{display:flex}
+.pv .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:8px}
+.pv .stage .canvas{min-width:0;width:min(100%,calc((100vh - 60px)*13.33/7.5));box-shadow:0 0 30px rgba(0,0,0,.6)}
+.pv .bar{display:flex;justify-content:center;gap:10px;padding:8px;color:#fff;font-size:14px}
+.pv .bar button{background:#333;color:#fff;border:1px solid #555;border-radius:6px;padding:8px 14px;cursor:pointer;min-height:44px;font-size:14px}
+@media (max-width:700px){.txt{font-size:15px}.top nav a,.top nav span{padding:10px 8px;font-size:13px}.top .brand{font-size:15px}}
+@media print{.top,.sbar,.pv,.pn,.toc,.lv,.cp{display:none}.slide{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="../index.html"><img src="../images/shuge-portrait.png" alt="樹哥">樹哥學習天地</a><nav><a href="css01.html" rel="prev">‹ 上一講</a><a href="../index.html">CSS 課程索引</a><a href="css03.html" rel="next">下一講 ›</a></nav></div>
+<header class="hero"><div class="in">
+<span class="tag">CSS 加強版 02 · 一步一畫面(動手練習)</span>
+<h1>CSS 語法</h1>
+<div class="en" lang="en">CSS 02</div>
+<div class="sub">選擇器 + 宣告區塊 · 屬性: 值; · 後者贏 · 壞的跳過</div>
+<div class="src">教材來源:本單元依 <a href="https://www.w3schools.com/css/" target="_blank" rel="noopener">W3Schools CSS Tutorial</a> 章節架構編寫,所有範例為樹哥學習天地自行設計。 對應頁面:<a href="https://www.w3schools.com/css/css_syntax.asp" target="_blank" rel="noopener">CSS Syntax</a>。共 15 頁。</div>
+</div></header>
+<main>
+<details class="toc" open><summary>本講目錄(15 頁)</summary><div><a href="#s1">1. CSS 語法</a><a href="#s2">2. 原理:一條 CSS 規則的組成<small lang="en">Anatomy of a CSS Rule</small></a><a href="#s3">3. 原理:本講會用到的東西<small lang="en">What This Lesson Uses</small></a><a href="#s4">4. 第 1 步:先有一份乾淨的 HTML<small lang="en">Step 1: Start with Plain HTML</small></a><a href="#s5">5. 第 2 步:一條規則、一個宣告<small lang="en">Step 2: One Rule, One Declaration</small></a><a href="#s6">6. 第 3 步:同一條規則加第二個宣告<small lang="en">Step 3: A Second Declaration in the Same Rule</small></a><a href="#s7">7. 第 4 步:第二條規則,只管 p<small lang="en">Step 4: A Second Rule, Just for p</small></a><a href="#s8">8. 第 5 步:改成多行排版,畫面完全一樣<small lang="en">Step 5: Multi-line Layout, Identical Result</small></a><a href="#s9">9. 第 6 步:同一個選擇器再寫一條 → 後者贏<small lang="en">Step 6: Repeat the Selector — the Later Rule Wins</small></a><a href="#s10">10. 第 7 步:故意漏一個分號 → 兩個宣告都失效<small lang="en">Step 7: Drop a Semicolon — Both Declarations Die</small></a><a href="#s11">11. 原理:語法名詞總表,與瀏覽器讀 CSS 的方式<small lang="en">Syntax Vocabulary, and How the Browser Reads CSS</small></a><a href="#s12">12. 完成!分號補回來,三條規則、一張公告<small lang="en">Done! Semicolon Restored: Three Rules, One Notice</small></a><a href="#s13">13. 原理:三個最常見的語法錯誤<small lang="en">Three Common Syntax Mistakes</small></a><a href="#s14">14. 重點整理<small lang="en">Summary</small></a><a href="#s15">15. 課堂練習<small lang="en">Try It Yourself</small></a></div></details>
+<section class="slide" id="s1" aria-label="1. CSS 語法">
+<div class="wrap"><div class="canvas" style="background:#1F2430">
+<div class="t fm ac vm" style="--x:7.6;--y:1.3;--w:5.2;--h:4.2;--fs:200;color:#2C3342;font-weight:700;"><div>&lt; &gt;</div></div>
+<div class="t fe ac vm" style="--x:7.6;--y:2.75;--w:5.2;--h:1.3;--fs:48;color:#E34F26;font-weight:700;"><div>CSS 02</div></div>
+<div class="t fz vm" style="--x:0.8;--y:2.2;--w:6.8;--h:1.1;--fs:46;color:#FFFFFF;font-weight:700;"><div>CSS 語法</div></div>
+<div class="t fe vm" style="--x:0.8;--y:3.25;--w:6.8;--h:0.7;--fs:30;color:#C9CDD6;"><div>CSS Syntax</div></div>
+<div class="t fz vm" style="--x:0.8;--y:4.1;--w:6.8;--h:0.5;--fs:15;color:#E34F26;"><div>選擇器 + 宣告區塊 · 屬性: 值; · 後者贏 · 壞的跳過</div></div>
+<div class="s rr" style="--x:0.8;--y:4.9;--w:2.3;--h:0.45;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;--r:0.1;"></div>
+<div class="t fz ac vm" style="--x:0.8;--y:4.9;--w:2.3;--h:0.45;--fs:12;color:#FFFFFF;font-weight:700;"><div>加強版 · 一步一畫面</div></div>
+<div class="s" style="--x:0.8;--y:6.5;--w:8;--h:0.4;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;"></div>
+<div class="t fz vm" style="--x:0.8;--y:6.5;--w:8;--h:0.4;--fs:12;color:#8A909C;"><div>教材來源:W3Schools — CSS Tutorial / CSS Syntax</div></div>
+</div></div>
+<div class="sbar"><span>1 / 15</span><button type="button" onclick="present(0)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p lang="en">CSS 02</p><p>CSS 語法</p><p lang="en">CSS Syntax</p><p>選擇器 + 宣告區塊 · 屬性: 值; · 後者贏 · 壞的跳過</p><p>加強版 · 一步一畫面</p><p>教材來源:W3Schools — CSS Tutorial / CSS Syntax</p><p class="note">老師提示:CSS 加強版02。第 01 講已經用「選擇器 { 屬性: 值; }」寫過幾條規則,這一講把語法拆開來看:規則的組成、宣告區塊、多個宣告、多條規則、空白與換行不影響、同選擇器重複時後者贏(層疊初體驗)、分號冒號大小寫細節、瀏覽器怎麼處理壞掉的宣告。範例:圖書館開放時間公告 library.html。</p></details>
+</section>
+<section class="slide" id="s2" aria-label="2. 原理:一條 CSS 規則的組成">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>原理:一條 CSS 規則的組成</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#E34F26;font-style:italic;"><div>Anatomy of a CSS Rule</div></div>
+<div class="t fz" style="--x:0.6;--y:1.8;--w:12.1;--h:0.62;--fs:12.5;color:#2B2F38;font-weight:700;"><div>一條規則(rule)= 選擇器(selector)+ 宣告區塊(declaration block)。選擇器說「改誰」;大括號裡每一個「屬性: 值;」是一個宣告(declaration),可以放很多個,用分號隔開。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.4;--w:12.1;--h:0.58;--fs:14;color:#6B7280;"><div>A rule = a selector + a declaration block. The selector says who to style; inside the braces, each property: value; is one declaration. A block may hold many, separated by semicolons.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>2</div></div>
+<div class="s rr" style="--x:0.6;--y:3.05;--w:7.5;--h:0.9;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;--r:0.1;"></div>
+<div class="t ns fm vm nw" style="--x:1.1;--y:3.2;--w:0.32;--h:0.6;--fs:18;color:#FBBF24;font-weight:700;"><div>h1</div></div>
+<div class="t ns fm vm nw" style="--x:1.42;--y:3.2;--w:0.32;--h:0.6;--fs:18;color:#D4D4D4;font-weight:700;"><div> {</div></div>
+<div class="t ns fm vm nw" style="--x:1.74;--y:3.2;--w:0.9;--h:0.6;--fs:18;color:#C4B5FD;font-weight:700;"><div> color</div></div>
+<div class="t ns fm vm nw" style="--x:2.64;--y:3.2;--w:0.16;--h:0.6;--fs:18;color:#D4D4D4;font-weight:700;"><div>:</div></div>
+<div class="t ns fm vm nw" style="--x:2.8;--y:3.2;--w:1.3;--h:0.6;--fs:18;color:#A5D6A7;font-weight:700;"><div> #1D4ED8</div></div>
+<div class="t ns fm vm nw" style="--x:4.1;--y:3.2;--w:0.16;--h:0.6;--fs:18;color:#D4D4D4;font-weight:700;"><div>;</div></div>
+<div class="t ns fm vm nw" style="--x:4.26;--y:3.2;--w:1.75;--h:0.6;--fs:18;color:#C4B5FD;font-weight:700;"><div> text-align</div></div>
+<div class="t ns fm vm nw" style="--x:6.01;--y:3.2;--w:0.16;--h:0.6;--fs:18;color:#D4D4D4;font-weight:700;"><div>:</div></div>
+<div class="t ns fm vm nw" style="--x:6.17;--y:3.2;--w:1.05;--h:0.6;--fs:18;color:#A5D6A7;font-weight:700;"><div> center</div></div>
+<div class="t ns fm vm nw" style="--x:7.22;--y:3.2;--w:0.16;--h:0.6;--fs:18;color:#D4D4D4;font-weight:700;"><div>;</div></div>
+<div class="t ns fm vm nw" style="--x:7.38;--y:3.2;--w:0.32;--h:0.6;--fs:18;color:#D4D4D4;font-weight:700;"><div> }</div></div>
+<svg class="s" style="--x:1.01;--y:3.7;--w:0.5;--h:0.8;overflow:visible;" viewBox="-0.25 -0.25 0.5 0.8" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0.3" stroke="#F59E0B" stroke-width="0.017" stroke-dasharray="0.069 0.052"/></svg>
+<div class="s rr" style="--x:0.46;--y:4.25;--w:1.6;--h:0.68;background:#FFFFFF;border:calc(var(--u)*0.021) solid #F59E0B;--r:0.06;"></div>
+<div class="t fz ac vm" style="--x:0.46;--y:4.25;--w:1.6;--h:0.68;--fs:10.5;color:#F59E0B;font-weight:700;"><div>選擇器 Selector
+改「誰」</div></div>
+<svg class="s" style="--x:1.94;--y:3.7;--w:0.5;--h:1.65;overflow:visible;" viewBox="-0.25 -0.25 0.5 1.65" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="1.15" stroke="#8B5CF6" stroke-width="0.017" stroke-dasharray="0.069 0.052"/></svg>
+<div class="s rr" style="--x:1.39;--y:5.1;--w:1.6;--h:0.68;background:#FFFFFF;border:calc(var(--u)*0.021) solid #8B5CF6;--r:0.06;"></div>
+<div class="t fz ac vm" style="--x:1.39;--y:5.1;--w:1.6;--h:0.68;--fs:10.5;color:#8B5CF6;font-weight:700;"><div>屬性 Property
+改「什麼」</div></div>
+<svg class="s" style="--x:3.2;--y:3.7;--w:0.5;--h:0.8;overflow:visible;" viewBox="-0.25 -0.25 0.5 0.8" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0.3" stroke="#16A34A" stroke-width="0.017" stroke-dasharray="0.069 0.052"/></svg>
+<div class="s rr" style="--x:2.65;--y:4.25;--w:1.6;--h:0.68;background:#FFFFFF;border:calc(var(--u)*0.021) solid #16A34A;--r:0.06;"></div>
+<div class="t fz ac vm" style="--x:2.65;--y:4.25;--w:1.6;--h:0.68;--fs:10.5;color:#16A34A;font-weight:700;"><div>值 Value
+改成「怎樣」</div></div>
+<svg class="s" style="--x:3.93;--y:3.7;--w:0.5;--h:1.65;overflow:visible;" viewBox="-0.25 -0.25 0.5 1.65" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="1.15" stroke="#6B7280" stroke-width="0.017" stroke-dasharray="0.069 0.052"/></svg>
+<div class="s rr" style="--x:3.38;--y:5.1;--w:1.6;--h:0.68;background:#FFFFFF;border:calc(var(--u)*0.021) solid #6B7280;--r:0.06;"></div>
+<div class="t fz ac vm" style="--x:3.38;--y:5.1;--w:1.6;--h:0.68;--fs:10.5;color:#6B7280;font-weight:700;"><div>分號 Semicolon
+一個宣告結束</div></div>
+<svg class="s" style="--x:6.445;--y:3.7;--w:0.5;--h:0.8;overflow:visible;" viewBox="-0.25 -0.25 0.5 0.8" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0.3" stroke="#0EA5E9" stroke-width="0.017" stroke-dasharray="0.069 0.052"/></svg>
+<div class="s rr" style="--x:5.895;--y:4.25;--w:1.6;--h:0.68;background:#FFFFFF;border:calc(var(--u)*0.021) solid #0EA5E9;--r:0.06;"></div>
+<div class="t fz ac vm" style="--x:5.895;--y:4.25;--w:1.6;--h:0.68;--fs:10.5;color:#0EA5E9;font-weight:700;"><div>第二個宣告
+2nd declaration</div></div>
+<div class="s rr" style="--x:1.42;--y:3.1;--w:6.28;--h:0.8;border:calc(var(--u)*0.017) dotted #0EA5E9;--r:0.06;"></div>
+<div class="t fz vm" style="--x:0.6;--y:5.85;--w:7.5;--h:0.28;--fs:9.5;color:#6B7280;"><div>{ … } 整段 = 宣告區塊 Declaration block(一個選擇器 + 一個宣告區塊 = 一條規則 Rule)</div></div>
+<div class="s rr" style="--x:8.4;--y:3.05;--w:4.3;--h:2.95;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz vm" style="--x:8.6;--y:3.12;--w:4;--h:0.35;--fs:13;color:#E34F26;font-weight:700;"><div>同一條規則,兩種排法,結果一樣</div></div>
+<div class="s rr" style="--x:8.6;--y:3.5;--w:3.9;--h:0.45;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;--r:0.06;"></div>
+<div class="t ns fm vm" style="--x:8.7;--y:3.5;--w:3.75;--h:0.45;--fs:9.5;color:#FBBF24;"><div>h1 { <span style="color:#C4B5FD;">color</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#1D4ED8</span><span style="color:#D4D4D4;">; </span><span style="color:#C4B5FD;">text-align</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">center</span><span style="color:#D4D4D4;">; }</span></div></div>
+<div class="t fe ac vm" style="--x:8.6;--y:3.95;--w:3.9;--h:0.3;--fs:14;color:#E34F26;font-weight:700;"><div>=</div></div>
+<div class="s rr" style="--x:8.6;--y:4.25;--w:3.9;--h:1.1;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;--r:0.06;"></div>
+<div class="t ns fm vm" style="--x:8.7;--y:4.28;--w:3.75;--h:1.05;--fs:9.5;color:#FBBF24;"><div>h1 {
+<span style="color:#C4B5FD;">  color</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#1D4ED8</span><span style="color:#D4D4D4;">;</span>
+<span style="color:#C4B5FD;">  text-align</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">center</span><span style="color:#D4D4D4;">;</span>
+}</div></div>
+<div class="t fz" style="--x:8.6;--y:5.4;--w:4;--h:0.55;--fs:10;color:#6B7280;"><div>空白、換行、縮排只是給人看的;瀏覽器只認符號 { : ; }。 Whitespace is for humans; the browser reads only the symbols.</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>念法:「h1,大括號,color 冒號 值 分號,text-align 冒號 值 分號,大括號結束」。每個符號都有工作:{ } 圍住區塊、: 分開屬性和值、; 結束一個宣告。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>Read it aloud: h1, brace, color colon value semicolon, text-align colon value semicolon, close brace. Every symbol has a job: braces wrap, colon separates, semicolon ends.</div></div>
+</div></div>
+<div class="sbar"><span>2 / 15</span><button type="button" onclick="present(1)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>原理:一條 CSS 規則的組成</p><p lang="en">Anatomy of a CSS Rule</p><p>一條規則(rule)= 選擇器(selector)+ 宣告區塊(declaration block)。選擇器說「改誰」;大括號裡每一個「屬性: 值;」是一個宣告(declaration),可以放很多個,用分號隔開。</p><p lang="en">A rule = a selector + a declaration block. The selector says who to style; inside the braces, each property: value; is one declaration. A block may hold many, separated by semicolons.</p><p><code>h1</code></p><p><code>color</code></p><p><code>#1D4ED8</code></p><p><code>text-align</code></p><p><code>center</code></p><p>選擇器 Selector
+改「誰」</p><p>屬性 Property
+改「什麼」</p><p>值 Value
+改成「怎樣」</p><p>分號 Semicolon
+一個宣告結束</p><p>第二個宣告
+2nd declaration</p><p>{ … } 整段 = 宣告區塊 Declaration block(一個選擇器 + 一個宣告區塊 = 一條規則 Rule)</p><p>同一條規則,兩種排法,結果一樣</p><p><code>h1 { color: #1D4ED8; text-align: center; }</code></p><pre>h1 {
+  color: #1D4ED8;
+  text-align: center;
+}</pre><p>空白、換行、縮排只是給人看的;瀏覽器只認符號 { : ; }。 Whitespace is for humans; the browser reads only the symbols.</p><p>念法:「h1,大括號,color 冒號 值 分號,text-align 冒號 值 分號,大括號結束」。每個符號都有工作:{ } 圍住區塊、: 分開屬性和值、; 結束一個宣告。</p><p lang="en">Read it aloud: h1, brace, color colon value semicolon, text-align colon value semicolon, close brace. Every symbol has a job: braces wrap, colon separates, semicolon ends.</p><p class="note">老師提示:回扣第 01 講:當時只說「選擇器 { 屬性: 值; }」。這一頁把每個零件的中英文名稱標出來,請學生跟著唸一次:selector、declaration block、declaration、property、value。右邊先預告:排版方式不影響結果(第 5 步會示範)。</p></details>
+</section>
+<section class="slide" id="s3" aria-label="3. 原理:本講會用到的東西">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>原理:本講會用到的東西</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#E34F26;font-style:italic;"><div>What This Lesson Uses</div></div>
+<div class="t fz" style="--x:0.6;--y:1.8;--w:12.1;--h:0.62;--fs:12.5;color:#2B2F38;font-weight:700;"><div>屬性只用三個(都是第 01 講見過的),重點全在「語法怎麼寫」:一個宣告、兩個宣告、兩條規則、多行排版、重複選擇器、壞掉的宣告。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.4;--w:12.1;--h:0.58;--fs:14;color:#6B7280;"><div>Only three properties, all seen in Lesson 01. The focus is the syntax itself: one declaration, two, two rules, multi-line layout, a repeated selector, and a broken declaration.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>3</div></div>
+<table class="tb" style="--x:0.6;--y:3;--w:12.1;border-color:#E5E7EB;--bw:calc(var(--u)*0.01);--pad:calc(var(--u)*0.05);background:#FFFFFF"><colgroup><col style="width:calc(var(--u)*2.9)"><col style="width:calc(var(--u)*4.5)"><col style="width:calc(var(--u)*3.3)"><col style="width:calc(var(--u)*1.4)"></colgroup><tr style="height:calc(var(--u)*0.42)"><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.153);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">標籤 / 屬性</td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.153);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">中文說明</td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.153);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">English</td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.153);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">出現在</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">h1 { … }</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">一條規則:選擇器 h1 + 宣告區塊</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">One rule: selector + declaration block</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 2</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">color</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">文字顏色(第 01 講)</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Text colour (Lesson 01)</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 2</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">text-align</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">文字水平對齊(第 01 講)</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Horizontal alignment (Lesson 01)</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 3</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">p { font-size }</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">第二條規則,只管 p;字級(第 01 講)</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">A second rule for p; font size</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 4</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">多行排版</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">每個宣告一行、縮排 — 畫面不變</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Multi-line layout — same result</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 5</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">h1 { … } 再寫一次</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">同一選擇器兩條規則 → 後者贏</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Same selector twice → the later one wins</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 6</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">漏掉分號</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">壞掉的宣告被瀏覽器忽略</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">A broken declaration is ignored</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 7</td></tr></table>
+<div class="t fz vm" style="--x:0.6;--y:6.45;--w:12.1;--h:0.6;--fs:12;color:#6B7280;"><div>回顧第 01 講:規則寫在 &lt;head&gt; 的 &lt;style&gt; 裡;寫一次,所有被選到的元素一起套用。 Review: rules live in &lt;style&gt;; one rule styles every matching element.</div></div>
+</div></div>
+<div class="sbar"><span>3 / 15</span><button type="button" onclick="present(2)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>原理:本講會用到的東西</p><p lang="en">What This Lesson Uses</p><p>屬性只用三個(都是第 01 講見過的),重點全在「語法怎麼寫」:一個宣告、兩個宣告、兩條規則、多行排版、重複選擇器、壞掉的宣告。</p><p lang="en">Only three properties, all seen in Lesson 01. The focus is the syntax itself: one declaration, two, two rules, multi-line layout, a repeated selector, and a broken declaration.</p><table><tr><td>標籤 / 屬性</td><td>中文說明</td><td>English</td><td>出現在</td></tr><tr><td>h1 { … }</td><td>一條規則:選擇器 h1 + 宣告區塊</td><td>One rule: selector + declaration block</td><td>Step 2</td></tr><tr><td>color</td><td>文字顏色(第 01 講)</td><td>Text colour (Lesson 01)</td><td>Step 2</td></tr><tr><td>text-align</td><td>文字水平對齊(第 01 講)</td><td>Horizontal alignment (Lesson 01)</td><td>Step 3</td></tr><tr><td>p { font-size }</td><td>第二條規則,只管 p;字級(第 01 講)</td><td>A second rule for p; font size</td><td>Step 4</td></tr><tr><td>多行排版</td><td>每個宣告一行、縮排 — 畫面不變</td><td>Multi-line layout — same result</td><td>Step 5</td></tr><tr><td>h1 { … } 再寫一次</td><td>同一選擇器兩條規則 → 後者贏</td><td>Same selector twice → the later one wins</td><td>Step 6</td></tr><tr><td>漏掉分號</td><td>壞掉的宣告被瀏覽器忽略</td><td>A broken declaration is ignored</td><td>Step 7</td></tr></table><p>回顧第 01 講:規則寫在 &lt;head&gt; 的 &lt;style&gt; 裡;寫一次,所有被選到的元素一起套用。 Review: rules live in &lt;style&gt;; one rule styles every matching element.</p><p class="note">老師提示:地圖頁。這一講不學新屬性,學生不用背東西;每一步都在看「寫法變了,畫面變了沒?」。</p></details>
+</section>
+<section class="slide" id="s4" aria-label="4. 第 1 步:先有一份乾淨的 HTML">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 1 步:先有一份乾淨的 HTML</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 1: Start with Plain HTML</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">1</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>library.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 9, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;color:#6A9955;"><div>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">head</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div>&lt;<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">h1</span>&gt;<span style="color:#D4D4D4;">圖書館開放時間</span>&lt;/<span style="color:#569CD6;">h1</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">平日 08:00–21:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">週末 09:00–17:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.638;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.638;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">考試週延長至 23:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.877;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.877;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.117;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.117;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">html</span>&gt;</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  圖書館開放時間</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/library.html</div></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.6;--fs:22;color:#000000;font-weight:700;"><div>圖書館開放時間</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.4;--w:5.3;--h:0.45;--fs:12;color:#000000;"><div>平日 08:00–21:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.9;--w:5.3;--h:0.45;--fs:12;color:#000000;"><div>週末 09:00–17:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.4;--w:5.3;--h:0.45;--fs:12;color:#000000;"><div>考試週延長至 23:00</div></div>
+<div class="t fz vm" style="--x:7.2;--y:5;--w:5.3;--h:0.28;--fs:9;color:#E34F26;font-weight:700;"><div>◀ 瀏覽器預設:黑字、靠左、Times New Roman</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>圖書館開放時間公告:一個 h1、三個 p,還沒有任何 CSS。瀏覽器用預設樣式顯示:黑字、靠左、襯線字型。等一下我們一條規則、一個宣告慢慢加,每加一個就看畫面哪裡變了。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>A library-hours notice: one h1, three p, no CSS yet. The browser shows its defaults: black, left-aligned, serif. We will add one rule or one declaration at a time and watch.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>4</div></div>
+<button class="cp" style="left:calc(var(--u)*5.25);top:calc(var(--u)*1.725);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</div></div>
+<div class="sbar"><span>4 / 15</span><button type="button" onclick="present(3)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 1 步:先有一份乾淨的 HTML</p><p lang="en">Step 1: Start with Plain HTML</p><p lang="en">STEP 1 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">library.html</p><pre>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><p>圖書館開放時間</p><p>平日 08:00–21:00</p><p>週末 09:00–17:00</p><p>考試週延長至 23:00</p><p>◀ 瀏覽器預設:黑字、靠左、Times New Roman</p><p>圖書館開放時間公告:一個 h1、三個 p,還沒有任何 CSS。瀏覽器用預設樣式顯示:黑字、靠左、襯線字型。等一下我們一條規則、一個宣告慢慢加,每加一個就看畫面哪裡變了。</p><p lang="en">A library-hours notice: one h1, three p, no CSS yet. The browser shows its defaults: black, left-aligned, serif. We will add one rule or one declaration at a time and watch.</p><p class="note">老師提示:第 1 行 DOCTYPE、html、head、title 已折疊,學生看不到不代表沒有。問:h1 為什麼已經比 p 大?——瀏覽器預設的 CSS。</p></details>
+</section>
+<section class="slide" id="s5" aria-label="5. 第 2 步:一條規則、一個宣告">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 2 步:一條規則、一個宣告</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 2: One Rule, One Declaration</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">2</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>library.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 3, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;color:#6A9955;"><div>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="s" style="--x:1.02;--y:2.679;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:2.679;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;"><div><span style="color:#D4D4D4;">        </span>h1 { <span style="color:#C4B5FD;">color</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#1D4ED8</span><span style="color:#D4D4D4;">; </span>}<span style="color:#6A9955;"> /* blue */</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;/<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">head</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div>&lt;<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.638;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.638;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">h1</span>&gt;<span style="color:#D4D4D4;">圖書館開放時間</span>&lt;/<span style="color:#569CD6;">h1</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.877;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.877;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">平日 08:00–21:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.117;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.117;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">週末 09:00–17:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.356;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.356;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">考試週延長至 23:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.596;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.596;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.835;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.835;--w:5;--h:0.24;--fs:11.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">html</span>&gt;</div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  圖書館開放時間</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/library.html</div></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.6;--fs:22;color:#1D4ED8;font-weight:700;"><div>圖書館開放時間</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.4;--w:5.3;--h:0.45;--fs:12;color:#000000;"><div>平日 08:00–21:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.9;--w:5.3;--h:0.45;--fs:12;color:#000000;"><div>週末 09:00–17:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.4;--w:5.3;--h:0.45;--fs:12;color:#000000;"><div>考試週延長至 23:00</div></div>
+<div class="s rr" style="--x:7.12;--y:2.67;--w:5.46;--h:0.66;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="t fz ar vm" style="--x:7.2;--y:5.45;--w:5.3;--h:0.28;--fs:9;color:#E34F26;font-weight:700;"><div>◀ 選擇器 h1 → 只有標題變藍</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>第一條規則:h1 { color: #1D4ED8; }。h1 是選擇器,只選到標題;大括號裡只有一個宣告:屬性 color、冒號、值 #1D4ED8、分號。三個 p 完全沒被選到,所以一點都沒變。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>The first rule: h1 { color: #1D4ED8; }. h1 is the selector; the braces hold one declaration: property color, colon, value, semicolon. The three p are not selected, so they do not change.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>5</div></div>
+<button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 { color: #1D4ED8; } /* blue */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 { color: #1D4ED8; } /* blue */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</div></div>
+<div class="sbar"><span>5 / 15</span><button type="button" onclick="present(4)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 2 步:一條規則、一個宣告</p><p lang="en">Step 2: One Rule, One Declaration</p><p lang="en">STEP 2 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">library.html</p><pre>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯
+    &lt;style&gt;
+        h1 { color: #1D4ED8; } /* blue */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><p>圖書館開放時間</p><p>平日 08:00–21:00</p><p>週末 09:00–17:00</p><p>考試週延長至 23:00</p><p>◀ 選擇器 h1 → 只有標題變藍</p><p>第一條規則:h1 { color: #1D4ED8; }。h1 是選擇器,只選到標題;大括號裡只有一個宣告:屬性 color、冒號、值 #1D4ED8、分號。三個 p 完全沒被選到,所以一點都沒變。</p><p lang="en">The first rule: h1 { color: #1D4ED8; }. h1 is the selector; the braces hold one declaration: property color, colon, value, semicolon. The three p are not selected, so they do not change.</p><p class="note">老師提示:念一次:「h1 大括號 color 冒號 #1D4ED8 分號 大括號結束」。只有一個宣告時分號也要寫——養成習慣,第 7 步會看到少分號的後果。</p></details>
+</section>
+<section class="slide" id="s6" aria-label="6. 第 3 步:同一條規則加第二個宣告">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 3 步:同一條規則加第二個宣告</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 3: A Second Declaration in the Same Rule</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">3</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>library.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 3, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.208;--fs:10;color:#6A9955;"><div>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.408;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.408;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="s" style="--x:1.02;--y:2.617;--w:5.68;--h:0.208;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:2.617;--w:0.06;--h:0.208;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.617;--w:0.4;--h:0.208;--fs:8.5;color:#C6C6C6;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.617;--w:5;--h:0.208;--fs:10;color:#FBBF24;"><div><span style="color:#D4D4D4;">        </span>h1 { <span style="color:#C4B5FD;">color</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#1D4ED8</span><span style="color:#D4D4D4;">; </span><span style="color:#C4B5FD;">text-align</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">center</span><span style="color:#D4D4D4;">; </span>}<span style="color:#6A9955;"> /* blue */</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.825;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.825;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;/<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.033;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.033;--w:5;--h:0.208;--fs:10;color:#808080;"><div>&lt;/<span style="color:#569CD6;">head</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.242;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.242;--w:5;--h:0.208;--fs:10;color:#808080;"><div>&lt;<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.45;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.45;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">h1</span>&gt;<span style="color:#D4D4D4;">圖書館開放時間</span>&lt;/<span style="color:#569CD6;">h1</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.658;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.658;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">平日 08:00–21:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.867;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.867;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">週末 09:00–17:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.075;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.075;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">考試週延長至 23:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.283;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.283;--w:5;--h:0.208;--fs:10;color:#808080;"><div>&lt;/<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.492;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.492;--w:5;--h:0.208;--fs:10;color:#808080;"><div>&lt;/<span style="color:#569CD6;">html</span>&gt;</div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  圖書館開放時間</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/library.html</div></div>
+<div class="t ft ac vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.6;--fs:22;color:#1D4ED8;font-weight:700;"><div>圖書館開放時間</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.4;--w:5.3;--h:0.45;--fs:12;color:#000000;"><div>平日 08:00–21:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.9;--w:5.3;--h:0.45;--fs:12;color:#000000;"><div>週末 09:00–17:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.4;--w:5.3;--h:0.45;--fs:12;color:#000000;"><div>考試週延長至 23:00</div></div>
+<div class="s rr" style="--x:7.12;--y:2.67;--w:5.46;--h:0.66;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="t fz ar vm" style="--x:7.2;--y:5.45;--w:5.3;--h:0.28;--fs:9;color:#E34F26;font-weight:700;"><div>◀ 同一個 h1,多一個宣告:置中</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>不用再寫一條規則,直接在同一個大括號裡加第二個宣告 text-align: center;。宣告和宣告之間靠「分號」分開:第一個宣告的分號,就是告訴瀏覽器「這個結束了,下一個開始」。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>No new rule needed: add a second declaration, text-align: center;, inside the same braces. Declarations are separated by semicolons — the first semicolon says &#x27;this one is done, next&#x27;.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>6</div></div>
+<button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 { color: #1D4ED8; text-align: center; } /* blue */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 { color: #1D4ED8; text-align: center; } /* blue */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</div></div>
+<div class="sbar"><span>6 / 15</span><button type="button" onclick="present(5)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 3 步:同一條規則加第二個宣告</p><p lang="en">Step 3: A Second Declaration in the Same Rule</p><p lang="en">STEP 3 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">library.html</p><pre>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯
+    &lt;style&gt;
+        h1 { color: #1D4ED8; text-align: center; } /* blue */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><p>圖書館開放時間</p><p>平日 08:00–21:00</p><p>週末 09:00–17:00</p><p>考試週延長至 23:00</p><p>◀ 同一個 h1,多一個宣告:置中</p><p>不用再寫一條規則,直接在同一個大括號裡加第二個宣告 text-align: center;。宣告和宣告之間靠「分號」分開:第一個宣告的分號,就是告訴瀏覽器「這個結束了,下一個開始」。</p><p lang="en">No new rule needed: add a second declaration, text-align: center;, inside the same braces. Declarations are separated by semicolons — the first semicolon says &#x27;this one is done, next&#x27;.</p><p class="note">老師提示:強調分號的角色:它不是句點裝飾,是「分隔符」。最後一個宣告的分號技術上可省略,但我們永遠都寫,避免之後加宣告時忘記。</p></details>
+</section>
+<section class="slide" id="s7" aria-label="7. 第 4 步:第二條規則,只管 p">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 4 步:第二條規則,只管 p</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 4: A Second Rule, Just for p</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">4</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>library.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 4, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.208;--fs:10;color:#6A9955;"><div>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.408;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.408;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.617;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.617;--w:5;--h:0.208;--fs:10;color:#FBBF24;"><div><span style="color:#D4D4D4;">        </span>h1 { <span style="color:#C4B5FD;">color</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#1D4ED8</span><span style="color:#D4D4D4;">; </span><span style="color:#C4B5FD;">text-align</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">center</span><span style="color:#D4D4D4;">; </span>}<span style="color:#6A9955;"> /* blue */</span></div></div>
+<div class="s" style="--x:1.02;--y:2.825;--w:5.68;--h:0.208;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:2.825;--w:0.06;--h:0.208;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.825;--w:0.4;--h:0.208;--fs:8.5;color:#C6C6C6;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.825;--w:5;--h:0.208;--fs:10;color:#FBBF24;"><div><span style="color:#D4D4D4;">        </span>p { <span style="color:#C4B5FD;">font-size</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">20px</span><span style="color:#D4D4D4;">; </span>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.033;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.033;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;/<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.242;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.242;--w:5;--h:0.208;--fs:10;color:#808080;"><div>&lt;/<span style="color:#569CD6;">head</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.45;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.45;--w:5;--h:0.208;--fs:10;color:#808080;"><div>&lt;<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.658;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.658;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">h1</span>&gt;<span style="color:#D4D4D4;">圖書館開放時間</span>&lt;/<span style="color:#569CD6;">h1</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.867;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.867;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">平日 08:00–21:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.075;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.075;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">週末 09:00–17:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.283;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.283;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">考試週延長至 23:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.492;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.492;--w:5;--h:0.208;--fs:10;color:#808080;"><div>&lt;/<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.7;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>13</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.7;--w:5;--h:0.208;--fs:10;color:#808080;"><div>&lt;/<span style="color:#569CD6;">html</span>&gt;</div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  圖書館開放時間</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/library.html</div></div>
+<div class="t ft ac vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.6;--fs:22;color:#1D4ED8;font-weight:700;"><div>圖書館開放時間</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.4;--w:5.3;--h:0.45;--fs:15;color:#000000;"><div>平日 08:00–21:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.96;--w:5.3;--h:0.45;--fs:15;color:#000000;"><div>週末 09:00–17:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.52;--w:5.3;--h:0.45;--fs:15;color:#000000;"><div>考試週延長至 23:00</div></div>
+<div class="s rr" style="--x:7.12;--y:3.37;--w:5.46;--h:1.6;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:5.05;--w:5.3;--h:0.28;--fs:9;color:#E34F26;font-weight:700;"><div>◀ 三個 p 一起變大;h1 不受影響</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>再寫一條規則 p { font-size: 20px; }。一份 CSS 就是一條一條規則排下來;每條規則有自己的選擇器和自己的大括號,互不影響:p 的規則管不到 h1,h1 的規則也管不到 p。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>Add a second rule: p { font-size: 20px; }. A style sheet is simply a list of rules; each has its own selector and its own braces. The p rule cannot touch h1, and vice versa.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>7</div></div>
+<button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 { color: #1D4ED8; text-align: center; } /* blue */
+        p { font-size: 20px; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 { color: #1D4ED8; text-align: center; } /* blue */
+        p { font-size: 20px; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</div></div>
+<div class="sbar"><span>7 / 15</span><button type="button" onclick="present(6)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 4 步:第二條規則,只管 p</p><p lang="en">Step 4: A Second Rule, Just for p</p><p lang="en">STEP 4 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">library.html</p><pre>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯
+    &lt;style&gt;
+        h1 { color: #1D4ED8; text-align: center; } /* blue */
+        p { font-size: 20px; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><p>圖書館開放時間</p><p>平日 08:00–21:00</p><p>週末 09:00–17:00</p><p>考試週延長至 23:00</p><p>◀ 三個 p 一起變大;h1 不受影響</p><p>再寫一條規則 p { font-size: 20px; }。一份 CSS 就是一條一條規則排下來;每條規則有自己的選擇器和自己的大括號,互不影響:p 的規則管不到 h1,h1 的規則也管不到 p。</p><p lang="en">Add a second rule: p { font-size: 20px; }. A style sheet is simply a list of rules; each has its own selector and its own braces. The p rule cannot touch h1, and vice versa.</p><p class="note">老師提示:「一條規則 = 一個選擇器 + 一個大括號」。問學生:如果我想讓 p 也置中,要寫在哪個大括號裡?——p 的那個。</p></details>
+</section>
+<section class="slide" id="s8" aria-label="8. 第 5 步:改成多行排版,畫面完全一樣">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 5 步:改成多行排版,畫面完全一樣</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 5: Multi-line Layout, Identical Result</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">5</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>library.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 6, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.208;--fs:10;color:#6A9955;"><div>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.408;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.408;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="s" style="--x:1.02;--y:2.617;--w:5.68;--h:0.208;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:2.617;--w:0.06;--h:0.208;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.617;--w:0.4;--h:0.208;--fs:8.5;color:#C6C6C6;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.617;--w:5;--h:0.208;--fs:10;color:#FBBF24;font-weight:700;"><div>        h1 {</div></div>
+<div class="s" style="--x:1.02;--y:2.825;--w:5.68;--h:0.208;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:2.825;--w:0.06;--h:0.208;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.825;--w:0.4;--h:0.208;--fs:8.5;color:#C6C6C6;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.825;--w:5;--h:0.208;--fs:10;color:#C4B5FD;"><div><span style="color:#D4D4D4;">            </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#1D4ED8</span><span style="color:#D4D4D4;">;</span><span style="color:#6A9955;"> /* blue */</span></div></div>
+<div class="s" style="--x:1.02;--y:3.033;--w:5.68;--h:0.208;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:3.033;--w:0.06;--h:0.208;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.033;--w:0.4;--h:0.208;--fs:8.5;color:#C6C6C6;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.033;--w:5;--h:0.208;--fs:10;color:#C4B5FD;"><div><span style="color:#D4D4D4;">            </span>text-align<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">center</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="s" style="--x:1.02;--y:3.242;--w:5.68;--h:0.208;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:3.242;--w:0.06;--h:0.208;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.242;--w:0.4;--h:0.208;--fs:8.5;color:#C6C6C6;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.242;--w:5;--h:0.208;--fs:10;color:#FBBF24;font-weight:700;"><div>        }</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.45;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.45;--w:5;--h:0.208;--fs:10;color:#FBBF24;"><div><span style="color:#D4D4D4;">        </span>p { <span style="color:#C4B5FD;">font-size</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">20px</span><span style="color:#D4D4D4;">; </span>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.658;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.658;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;/<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.867;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.867;--w:5;--h:0.208;--fs:10;color:#808080;"><div>&lt;/<span style="color:#569CD6;">head</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.075;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.075;--w:5;--h:0.208;--fs:10;color:#808080;"><div>&lt;<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.283;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.283;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">h1</span>&gt;<span style="color:#D4D4D4;">圖書館開放時間</span>&lt;/<span style="color:#569CD6;">h1</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.492;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.492;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">平日 08:00–21:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.7;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>13</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.7;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">週末 09:00–17:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.908;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>14</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.908;--w:5;--h:0.208;--fs:10;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">考試週延長至 23:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.117;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>15</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.117;--w:5;--h:0.208;--fs:10;color:#808080;"><div>&lt;/<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.325;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>16</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.325;--w:5;--h:0.208;--fs:10;color:#808080;"><div>&lt;/<span style="color:#569CD6;">html</span>&gt;</div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  圖書館開放時間</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/library.html</div></div>
+<div class="t ft ac vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.6;--fs:22;color:#1D4ED8;font-weight:700;"><div>圖書館開放時間</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.4;--w:5.3;--h:0.45;--fs:15;color:#000000;"><div>平日 08:00–21:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.96;--w:5.3;--h:0.45;--fs:15;color:#000000;"><div>週末 09:00–17:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.52;--w:5.3;--h:0.45;--fs:15;color:#000000;"><div>考試週延長至 23:00</div></div>
+<div class="s rr" style="--x:7;--y:2.55;--w:5.7;--h:3.4;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="t fz ar vm" style="--x:8.9;--y:5.5;--w:3.5;--h:0.28;--fs:9;color:#E34F26;font-weight:700;"><div>◀ 什麼都沒變:空白、換行不影響</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>把 h1 那條規則改寫:大括號後換行、每個宣告一行、縮排四格。存檔重新整理——畫面一個像素都沒動。瀏覽器只認 { : ; } 這些符號,空白和換行有幾個都一樣,排版是給人看的。p 留單行也沒關係。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>Rewrite the h1 rule: newline after the brace, one declaration per line, indented. Save, refresh — nothing changes. The browser reads only { : ; }; whitespace is for humans. The p rule may stay on one line.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>8</div></div>
+<button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 {
+            color: #1D4ED8; /* blue */
+            text-align: center;
+        }
+        p { font-size: 20px; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 {
+            color: #1D4ED8; /* blue */
+            text-align: center;
+        }
+        p { font-size: 20px; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</div></div>
+<div class="sbar"><span>8 / 15</span><button type="button" onclick="present(7)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 5 步:改成多行排版,畫面完全一樣</p><p lang="en">Step 5: Multi-line Layout, Identical Result</p><p lang="en">STEP 5 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">library.html</p><pre>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯
+    &lt;style&gt;
+        h1 {
+            color: #1D4ED8; /* blue */
+            text-align: center;
+        }
+        p { font-size: 20px; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><p>圖書館開放時間</p><p>平日 08:00–21:00</p><p>週末 09:00–17:00</p><p>考試週延長至 23:00</p><p>◀ 什麼都沒變:空白、換行不影響</p><p>把 h1 那條規則改寫:大括號後換行、每個宣告一行、縮排四格。存檔重新整理——畫面一個像素都沒動。瀏覽器只認 { : ; } 這些符號,空白和換行有幾個都一樣,排版是給人看的。p 留單行也沒關係。</p><p lang="en">Rewrite the h1 rule: newline after the brace, one declaration per line, indented. Save, refresh — nothing changes. The browser reads only { : ; }; whitespace is for humans. The p rule may stay on one line.</p><p class="note">老師提示:正式專案幾乎都用多行排法,因為好讀、好改、好看 diff。單行與多行可以混用,但同一個檔案裡最好一致。</p></details>
+</section>
+<section class="slide" id="s9" aria-label="9. 第 6 步:同一個選擇器再寫一條 → 後者贏">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 6 步:同一個選擇器再寫一條 → 後者贏</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 6: Repeat the Selector — the Later Rule Wins</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">6</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>library.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 8, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.198;--fs:9.5;color:#6A9955;"><div>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.398;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.398;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.596;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.596;--w:5;--h:0.198;--fs:9.5;color:#FBBF24;font-weight:700;"><div>        h1 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.794;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.794;--w:5;--h:0.198;--fs:9.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">            </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#1D4ED8</span><span style="color:#D4D4D4;">;</span><span style="color:#6A9955;"> /* blue */</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.992;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.992;--w:5;--h:0.198;--fs:9.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">            </span>text-align<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">center</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.19;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.19;--w:5;--h:0.198;--fs:9.5;color:#FBBF24;font-weight:700;"><div>        }</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.388;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.388;--w:5;--h:0.198;--fs:9.5;color:#FBBF24;"><div><span style="color:#D4D4D4;">        </span>p { <span style="color:#C4B5FD;">font-size</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">20px</span><span style="color:#D4D4D4;">; </span>}</div></div>
+<div class="s" style="--x:1.02;--y:3.585;--w:5.68;--h:0.198;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:3.585;--w:0.06;--h:0.198;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.585;--w:0.4;--h:0.198;--fs:8;color:#C6C6C6;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.585;--w:5;--h:0.198;--fs:9.5;color:#FBBF24;"><div><span style="color:#D4D4D4;">        </span>h1 { <span style="color:#C4B5FD;">color</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#16A34A</span><span style="color:#D4D4D4;">; </span>}<span style="color:#6A9955;"> /* green */</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.783;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.783;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;/<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.981;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.981;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">head</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.179;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.179;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div>&lt;<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.377;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.377;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">h1</span>&gt;<span style="color:#D4D4D4;">圖書館開放時間</span>&lt;/<span style="color:#569CD6;">h1</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.575;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>13</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.575;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">平日 08:00–21:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.773;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>14</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.773;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">週末 09:00–17:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.971;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>15</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.971;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">考試週延長至 23:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.169;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>16</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.169;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.367;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>17</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.367;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">html</span>&gt;</div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  圖書館開放時間</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/library.html</div></div>
+<div class="t ft ac vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.6;--fs:22;color:#16A34A;font-weight:700;"><div>圖書館開放時間</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.4;--w:5.3;--h:0.45;--fs:15;color:#000000;"><div>平日 08:00–21:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.96;--w:5.3;--h:0.45;--fs:15;color:#000000;"><div>週末 09:00–17:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.52;--w:5.3;--h:0.45;--fs:15;color:#000000;"><div>考試週延長至 23:00</div></div>
+<div class="s rr" style="--x:7.12;--y:2.67;--w:5.46;--h:0.66;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="t fz ar vm" style="--x:7.2;--y:5.45;--w:5.3;--h:0.28;--fs:9;color:#E34F26;font-weight:700;"><div>◀ 標題變綠,置中還在</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>在最後面再加一條 h1 { color: #16A34A; }。現在有兩條規則都選到 h1,color 衝突了——瀏覽器照順序讀,後面寫的蓋掉前面的,所以是綠色;text-align 沒衝突,置中保留。這就是「層疊 Cascading」的第一課。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>Append h1 { color: #16A34A; }. Two rules now select h1 and color conflicts. The browser reads in order and the later one overrides — green wins; text-align has no conflict and stays. Your first taste of cascading.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>9</div></div>
+<button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 {
+            color: #1D4ED8; /* blue */
+            text-align: center;
+        }
+        p { font-size: 20px; }
+        h1 { color: #16A34A; } /* green */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 {
+            color: #1D4ED8; /* blue */
+            text-align: center;
+        }
+        p { font-size: 20px; }
+        h1 { color: #16A34A; } /* green */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</div></div>
+<div class="sbar"><span>9 / 15</span><button type="button" onclick="present(8)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 6 步:同一個選擇器再寫一條 → 後者贏</p><p lang="en">Step 6: Repeat the Selector — the Later Rule Wins</p><p lang="en">STEP 6 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">library.html</p><pre>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯
+    &lt;style&gt;
+        h1 {
+            color: #1D4ED8; /* blue */
+            text-align: center;
+        }
+        p { font-size: 20px; }
+        h1 { color: #16A34A; } /* green */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><p>圖書館開放時間</p><p>平日 08:00–21:00</p><p>週末 09:00–17:00</p><p>考試週延長至 23:00</p><p>◀ 標題變綠,置中還在</p><p>在最後面再加一條 h1 { color: #16A34A; }。現在有兩條規則都選到 h1,color 衝突了——瀏覽器照順序讀,後面寫的蓋掉前面的,所以是綠色;text-align 沒衝突,置中保留。這就是「層疊 Cascading」的第一課。</p><p lang="en">Append h1 { color: #16A34A; }. Two rules now select h1 and color conflicts. The browser reads in order and the later one overrides — green wins; text-align has no conflict and stays. Your first taste of cascading.</p><p class="note">老師提示:回扣第 01 講「Cascading」:很多規則疊在一起。今天只講「同樣條件下,後者贏」;選擇器不同時誰贏,後面的講次(優先順序)再談。</p></details>
+</section>
+<section class="slide" id="s10" aria-label="10. 第 7 步:故意漏一個分號 → 兩個宣告都失效">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 7 步:故意漏一個分號 → 兩個宣告都失效</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 7: Drop a Semicolon — Both Declarations Die</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">7</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>library.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 8, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.198;--fs:9.5;color:#6A9955;"><div>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.398;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.398;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.596;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.596;--w:5;--h:0.198;--fs:9.5;color:#FBBF24;font-weight:700;"><div>        h1 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.794;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.794;--w:5;--h:0.198;--fs:9.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">            </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#1D4ED8</span><span style="color:#D4D4D4;">;</span><span style="color:#6A9955;"> /* blue */</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.992;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.992;--w:5;--h:0.198;--fs:9.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">            </span>text-align<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">center</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.19;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.19;--w:5;--h:0.198;--fs:9.5;color:#FBBF24;font-weight:700;"><div>        }</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.388;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.388;--w:5;--h:0.198;--fs:9.5;color:#FBBF24;"><div><span style="color:#D4D4D4;">        </span>p { <span style="color:#C4B5FD;">font-size</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">20px</span><span style="color:#D4D4D4;">; </span>}</div></div>
+<div class="s" style="--x:1.02;--y:3.585;--w:5.68;--h:0.198;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:3.585;--w:0.06;--h:0.198;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.585;--w:0.4;--h:0.198;--fs:8;color:#C6C6C6;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.585;--w:5;--h:0.198;--fs:9.5;color:#FBBF24;"><div><span style="color:#D4D4D4;">        </span>h1 { <span style="color:#C4B5FD;">color</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#16A34A</span><span style="color:#F87171;"> </span><span style="color:#C4B5FD;">text-align</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">center</span><span style="color:#D4D4D4;">; </span>}<span style="color:#6A9955;"> /* green */</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.783;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.783;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;/<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.981;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.981;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">head</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.179;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.179;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div>&lt;<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.377;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.377;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">h1</span>&gt;<span style="color:#D4D4D4;">圖書館開放時間</span>&lt;/<span style="color:#569CD6;">h1</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.575;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>13</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.575;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">平日 08:00–21:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.773;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>14</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.773;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">週末 09:00–17:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.971;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>15</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.971;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">考試週延長至 23:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.169;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>16</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.169;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.367;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>17</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.367;--w:5;--h:0.198;--fs:9.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">html</span>&gt;</div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  圖書館開放時間</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/library.html</div></div>
+<div class="t ft ac vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.6;--fs:22;color:#1D4ED8;font-weight:700;"><div>圖書館開放時間</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.4;--w:5.3;--h:0.45;--fs:15;color:#000000;"><div>平日 08:00–21:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.96;--w:5.3;--h:0.45;--fs:15;color:#000000;"><div>週末 09:00–17:00</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.52;--w:5.3;--h:0.45;--fs:15;color:#000000;"><div>考試週延長至 23:00</div></div>
+<div class="s rr" style="--x:7.12;--y:2.67;--w:5.46;--h:0.66;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="t fz ar vm" style="--x:7.2;--y:5.45;--w:5.3;--h:0.28;--fs:9;color:#E34F26;font-weight:700;"><div>◀ 綠色消失、退回第一條規則的藍</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>把最後那條改成 h1 { color: #16A34A text-align: center; },#16A34A 後面少了分號。瀏覽器把「#16A34A text-align: center」整串當成 color 的值,看不懂,就整個宣告丟掉——綠色和置中都沒生效,標題退回第一條規則的藍色。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>Change the last rule to h1 { color: #16A34A text-align: center; } — no semicolon after #16A34A. The browser reads &#x27;#16A34A text-align: center&#x27; as one value, cannot parse it, and drops the whole declaration. Blue returns.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>10</div></div>
+<button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 {
+            color: #1D4ED8; /* blue */
+            text-align: center;
+        }
+        p { font-size: 20px; }
+        h1 { color: #16A34A text-align: center; } /* green */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 {
+            color: #1D4ED8; /* blue */
+            text-align: center;
+        }
+        p { font-size: 20px; }
+        h1 { color: #16A34A text-align: center; } /* green */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</div></div>
+<div class="sbar"><span>10 / 15</span><button type="button" onclick="present(9)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 7 步:故意漏一個分號 → 兩個宣告都失效</p><p lang="en">Step 7: Drop a Semicolon — Both Declarations Die</p><p lang="en">STEP 7 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">library.html</p><pre>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯
+    &lt;style&gt;
+        h1 {
+            color: #1D4ED8; /* blue */
+            text-align: center;
+        }
+        p { font-size: 20px; }
+        h1 { color: #16A34A text-align: center; } /* green */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><p>圖書館開放時間</p><p>平日 08:00–21:00</p><p>週末 09:00–17:00</p><p>考試週延長至 23:00</p><p>◀ 綠色消失、退回第一條規則的藍</p><p>把最後那條改成 h1 { color: #16A34A text-align: center; },#16A34A 後面少了分號。瀏覽器把「#16A34A text-align: center」整串當成 color 的值,看不懂,就整個宣告丟掉——綠色和置中都沒生效,標題退回第一條規則的藍色。</p><p lang="en">Change the last rule to h1 { color: #16A34A text-align: center; } — no semicolon after #16A34A. The browser reads &#x27;#16A34A text-align: center&#x27; as one value, cannot parse it, and drops the whole declaration. Blue returns.</p><p class="note">老師提示:如果沒有第一條 h1 規則,標題會退回瀏覽器預設的黑色。示範 F12 → Elements → Styles:壞掉的宣告會被劃掉並出現黃色警告三角形。瀏覽器不會報錯、不會停下來,只是默默跳過——所以 CSS「沒反應」時要主動去看。</p></details>
+</section>
+<section class="slide" id="s11" aria-label="11. 原理:語法名詞總表,與瀏覽器讀 CSS 的方式">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>原理:語法名詞總表,與瀏覽器讀 CSS 的方式</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#E34F26;font-style:italic;"><div>Syntax Vocabulary, and How the Browser Reads CSS</div></div>
+<div class="t fz" style="--x:0.6;--y:1.8;--w:12.1;--h:0.62;--fs:12.5;color:#2B2F38;font-weight:700;"><div>七個名詞、一個原則。名詞會出現在 F12、文件、錯誤訊息裡,中英文都要認得;原則是:瀏覽器一條一條讀、一個宣告一個宣告套用,看不懂的就跳過、後面的蓋掉前面的。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.4;--w:12.1;--h:0.58;--fs:14;color:#6B7280;"><div>Seven terms and one principle. The terms appear in DevTools, docs and error messages. The principle: the browser reads rule by rule, applies declaration by declaration, skips what it cannot parse, and lets later rules override earlier ones.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>11</div></div>
+<table class="tb" style="--x:0.6;--y:3.05;--w:7.6;border-color:#E5E7EB;--bw:calc(var(--u)*0.01);--pad:calc(var(--u)*0.05);background:#FFFFFF"><colgroup><col style="width:calc(var(--u)*1.55)"><col style="width:calc(var(--u)*1.85)"><col style="width:calc(var(--u)*2.2)"><col style="width:calc(var(--u)*2)"></colgroup><tr style="height:calc(var(--u)*0.34)"><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.153);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">中文</td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.153);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">English</td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.153);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">例子 Example</td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.153);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">工作 Job</td></tr><tr style="height:calc(var(--u)*0.34)"><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">規則<span style="color:#6B7280;font-size:calc(var(--u)*0.125);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">  Rule</span></td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.153);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">rule / rule set</td><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">h1 { color: #1D4ED8; }</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">選擇器 + 宣告區塊</td></tr><tr style="height:calc(var(--u)*0.34)"><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">選擇器</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.153);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">selector</td><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">h1</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">改「誰」</td></tr><tr style="height:calc(var(--u)*0.34)"><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">宣告區塊</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.153);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">declaration block</td><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">{ … }</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">大括號包起來的所有宣告</td></tr><tr style="height:calc(var(--u)*0.34)"><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">宣告</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.153);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">declaration</td><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">color: #1D4ED8;</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">一個 屬性: 值;</td></tr><tr style="height:calc(var(--u)*0.34)"><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">屬性<span style="color:#6B7280;font-size:calc(var(--u)*0.125);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">  Property</span></td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.153);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">property</td><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">color</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">改「什麼」;小寫、連字號</td></tr><tr style="height:calc(var(--u)*0.34)"><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">值<span style="color:#6B7280;font-size:calc(var(--u)*0.125);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">  Value</span></td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.153);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">value</td><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">#1D4ED8</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">改成「怎樣」</td></tr><tr style="height:calc(var(--u)*0.34)"><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">冒號 分號 大括號</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.153);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">colon semicolon braces</td><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">:   ;   { }</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.146);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">分開 · 結束 · 圍住</td></tr></table>
+<div class="s rr" style="--x:8.4;--y:3.05;--w:4.3;--h:2.95;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz vm" style="--x:8.6;--y:3.12;--w:4;--h:0.35;--fs:12.5;color:#E34F26;font-weight:700;"><div>瀏覽器怎麼讀 How the browser reads</div></div>
+<div class="s rr" style="--x:8.6;--y:3.62;--w:1.15;--h:0.42;background:#0EA5E9;border:calc(var(--u)*0.014) solid #0EA5E9;--r:0.08;"></div>
+<div class="t fz ac vm" style="--x:8.6;--y:3.62;--w:1.15;--h:0.42;--fs:10.5;color:#FFFFFF;font-weight:700;"><div>一條一條</div></div>
+<div class="t fz vm" style="--x:9.85;--y:3.52;--w:2.8;--h:0.64;--fs:9.5;color:#2B2F38;font-weight:700;"><div>由上往下,規則之間互不影響
+<span style="color:#6B7280;font-weight:400;font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">Top to bottom, rule by rule</span></div></div>
+<div class="s rr" style="--x:8.6;--y:4.28;--w:1.15;--h:0.42;background:#16A34A;border:calc(var(--u)*0.014) solid #16A34A;--r:0.08;"></div>
+<div class="t fz ac vm" style="--x:8.6;--y:4.28;--w:1.15;--h:0.42;--fs:10.5;color:#FFFFFF;font-weight:700;"><div>後者贏</div></div>
+<div class="t fz vm" style="--x:9.85;--y:4.18;--w:2.8;--h:0.64;--fs:9.5;color:#2B2F38;font-weight:700;"><div>同元素同屬性衝突 → 後寫的蓋掉前面
+<span style="color:#6B7280;font-weight:400;font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">Same element, same property → later wins</span></div></div>
+<div class="s rr" style="--x:8.6;--y:4.94;--w:1.15;--h:0.42;background:#DC2626;border:calc(var(--u)*0.014) solid #DC2626;--r:0.08;"></div>
+<div class="t fz ac vm" style="--x:8.6;--y:4.94;--w:1.15;--h:0.42;--fs:10.5;color:#FFFFFF;font-weight:700;"><div>壞的跳過</div></div>
+<div class="t fz vm" style="--x:9.85;--y:4.84;--w:2.8;--h:0.64;--fs:9.5;color:#2B2F38;font-weight:700;"><div>看不懂的宣告整個丟掉,不報錯、不停下來
+<span style="color:#6B7280;font-weight:400;font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">Unparsable declaration is dropped silently</span></div></div>
+<div class="t fz" style="--x:8.6;--y:5.5;--w:4;--h:0.5;--fs:9.5;color:#6B7280;"><div>細節(補充):屬性名、大部分的值不分大小寫,但習慣全部小寫;最後一個宣告的分號可省略,我們一律寫。</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>F12 → Elements → Styles 面板就是照這個方式呈現:每條規則一格、被蓋掉的宣告劃掉、壞掉的宣告劃掉加黃色警告。CSS 不會跳錯誤訊息,要自己去看。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>DevTools → Elements → Styles shows exactly this: one box per rule, overridden declarations struck through, broken ones struck through with a warning. CSS never throws an error — go and look.</div></div>
+</div></div>
+<div class="sbar"><span>11 / 15</span><button type="button" onclick="present(10)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>原理:語法名詞總表,與瀏覽器讀 CSS 的方式</p><p lang="en">Syntax Vocabulary, and How the Browser Reads CSS</p><p>七個名詞、一個原則。名詞會出現在 F12、文件、錯誤訊息裡,中英文都要認得;原則是:瀏覽器一條一條讀、一個宣告一個宣告套用,看不懂的就跳過、後面的蓋掉前面的。</p><p lang="en">Seven terms and one principle. The terms appear in DevTools, docs and error messages. The principle: the browser reads rule by rule, applies declaration by declaration, skips what it cannot parse, and lets later rules override earlier ones.</p><table><tr><td>中文</td><td>English</td><td>例子 Example</td><td>工作 Job</td></tr><tr><td>規則  Rule</td><td>rule / rule set</td><td>h1 { color: #1D4ED8; }</td><td>選擇器 + 宣告區塊</td></tr><tr><td>選擇器</td><td>selector</td><td>h1</td><td>改「誰」</td></tr><tr><td>宣告區塊</td><td>declaration block</td><td>{ … }</td><td>大括號包起來的所有宣告</td></tr><tr><td>宣告</td><td>declaration</td><td>color: #1D4ED8;</td><td>一個 屬性: 值;</td></tr><tr><td>屬性  Property</td><td>property</td><td>color</td><td>改「什麼」;小寫、連字號</td></tr><tr><td>值  Value</td><td>value</td><td>#1D4ED8</td><td>改成「怎樣」</td></tr><tr><td>冒號 分號 大括號</td><td>colon semicolon braces</td><td>:   ;   { }</td><td>分開 · 結束 · 圍住</td></tr></table><p>瀏覽器怎麼讀 How the browser reads</p><p>一條一條</p><p>由上往下,規則之間互不影響
+Top to bottom, rule by rule</p><p>後者贏</p><p>同元素同屬性衝突 → 後寫的蓋掉前面
+Same element, same property → later wins</p><p>壞的跳過</p><p>看不懂的宣告整個丟掉,不報錯、不停下來
+Unparsable declaration is dropped silently</p><p>細節(補充):屬性名、大部分的值不分大小寫,但習慣全部小寫;最後一個宣告的分號可省略,我們一律寫。</p><p>F12 → Elements → Styles 面板就是照這個方式呈現:每條規則一格、被蓋掉的宣告劃掉、壞掉的宣告劃掉加黃色警告。CSS 不會跳錯誤訊息,要自己去看。</p><p lang="en">DevTools → Elements → Styles shows exactly this: one box per rule, overridden declarations struck through, broken ones struck through with a warning. CSS never throws an error — go and look.</p><p class="note">老師提示:整理頁。可以請學生對照第 2 頁的圖,一格一格說出對應的位置。右邊三條讀法都在本講示範過:Step 4(一條一條)、Step 6(後者贏)、Step 7(壞的跳過)。</p></details>
+</section>
+<section class="slide" id="s12" aria-label="12. 完成!分號補回來,三條規則、一張公告">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>完成!分號補回來,三條規則、一張公告</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#E34F26;font-style:italic;"><div>Done! Semicolon Restored: Three Rules, One Notice</div></div>
+<div class="s rr" style="--x:0.6;--y:1.75;--w:6.1;--h:5.15;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.75;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.75;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.75;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.75;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.75;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>library.html</div></div>
+<div class="s" style="--x:0.6;--y:2.17;--w:0.42;--h:4.43;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.3;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.8;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.3;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.8;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.3;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:6.6;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:6.6;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:6.6;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 17, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.3;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.3;--w:5;--h:0.219;--fs:10.5;color:#6A9955;"><div>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.519;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.519;--w:5;--h:0.219;--fs:10.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.737;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.737;--w:5;--h:0.219;--fs:10.5;color:#FBBF24;font-weight:700;"><div>        h1 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.956;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.956;--w:5;--h:0.219;--fs:10.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">            </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#1D4ED8</span><span style="color:#D4D4D4;">;</span><span style="color:#6A9955;"> /* blue */</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.175;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.175;--w:5;--h:0.219;--fs:10.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">            </span>text-align<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">center</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.394;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.394;--w:5;--h:0.219;--fs:10.5;color:#FBBF24;font-weight:700;"><div>        }</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.612;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.612;--w:5;--h:0.219;--fs:10.5;color:#FBBF24;"><div><span style="color:#D4D4D4;">        </span>p { <span style="color:#C4B5FD;">font-size</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">20px</span><span style="color:#D4D4D4;">; </span>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.831;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.831;--w:5;--h:0.219;--fs:10.5;color:#FBBF24;"><div><span style="color:#D4D4D4;">        </span>h1 { <span style="color:#C4B5FD;">color</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#16A34A</span><span style="color:#D4D4D4;">; </span>}<span style="color:#6A9955;"> /* green */</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.05;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.05;--w:5;--h:0.219;--fs:10.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;/<span style="color:#569CD6;">style</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.269;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.269;--w:5;--h:0.219;--fs:10.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">head</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.487;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.487;--w:5;--h:0.219;--fs:10.5;color:#808080;"><div>&lt;<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.706;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.706;--w:5;--h:0.219;--fs:10.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">h1</span>&gt;<span style="color:#D4D4D4;">圖書館開放時間</span>&lt;/<span style="color:#569CD6;">h1</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.925;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>13</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.925;--w:5;--h:0.219;--fs:10.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">平日 08:00–21:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.144;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>14</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.144;--w:5;--h:0.219;--fs:10.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">週末 09:00–17:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.362;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>15</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.362;--w:5;--h:0.219;--fs:10.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">考試週延長至 23:00</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.581;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>16</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.581;--w:5;--h:0.219;--fs:10.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.8;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>17</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.8;--w:5;--h:0.219;--fs:10.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">html</span>&gt;</div></div>
+<div class="s rr" style="--x:7.1;--y:1.75;--w:5.6;--h:5.15;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:7.1;--y:1.75;--w:5.6;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.25;--y:1.82;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.35;--y:1.82;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  圖書館開放時間</div></div>
+<div class="t fe vm" style="--x:9.35;--y:1.82;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:7.1;--y:2.17;--w:5.6;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.22;--y:2.17;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:8.1;--y:2.23;--w:4.45;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.25;--y:2.23;--w:4.2;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/library.html</div></div>
+<div class="t ft ac vm" style="--x:7.35;--y:2.8;--w:5.1;--h:0.6;--fs:22;color:#16A34A;font-weight:700;"><div>圖書館開放時間</div></div>
+<div class="t ft vm" style="--x:7.35;--y:3.5;--w:5.1;--h:0.45;--fs:15;color:#000000;"><div>平日 08:00–21:00</div></div>
+<div class="t ft vm" style="--x:7.35;--y:4.06;--w:5.1;--h:0.45;--fs:15;color:#000000;"><div>週末 09:00–17:00</div></div>
+<div class="t ft vm" style="--x:7.35;--y:4.62;--w:5.1;--h:0.45;--fs:15;color:#000000;"><div>考試週延長至 23:00</div></div>
+<div class="t fz vm" style="--x:0.6;--y:6.95;--w:12.1;--h:0.35;--fs:12;color:#6B7280;"><div>第一條 h1 規則用多行、其餘用單行,畫面一樣;第二條 h1 蓋掉第一條的 color。 Two h1 rules: the later color wins; layout style does not matter.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>12</div></div>
+<button class="cp" style="left:calc(var(--u)*5.25);top:calc(var(--u)*1.825);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 {
+            color: #1D4ED8; /* blue */
+            text-align: center;
+        }
+        p { font-size: 20px; }
+        h1 { color: #16A34A; } /* green */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.13);top:calc(var(--u)*1.61);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*7.12);top:calc(var(--u)*2.59);width:calc(var(--u)*5.56);height:calc(var(--u)*4.29);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.56" data-h="4.29" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;圖書館開放時間&lt;/title&gt;
+    &lt;style&gt;
+        h1 {
+            color: #1D4ED8; /* blue */
+            text-align: center;
+        }
+        p { font-size: 20px; }
+        h1 { color: #16A34A; } /* green */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</div></div>
+<div class="sbar"><span>12 / 15</span><button type="button" onclick="present(11)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>完成!分號補回來,三條規則、一張公告</p><p lang="en">Done! Semicolon Restored: Three Rules, One Notice</p><p lang="en">library.html</p><pre>⋯ 按 ! 產生的開頭(到 &lt;title&gt;)已折疊 ⋯
+    &lt;style&gt;
+        h1 {
+            color: #1D4ED8; /* blue */
+            text-align: center;
+        }
+        p { font-size: 20px; }
+        h1 { color: #16A34A; } /* green */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;圖書館開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 08:00–21:00&lt;/p&gt;
+    &lt;p&gt;週末 09:00–17:00&lt;/p&gt;
+    &lt;p&gt;考試週延長至 23:00&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><p>圖書館開放時間</p><p>平日 08:00–21:00</p><p>週末 09:00–17:00</p><p>考試週延長至 23:00</p><p>第一條 h1 規則用多行、其餘用單行,畫面一樣;第二條 h1 蓋掉第一條的 color。 Two h1 rules: the later color wins; layout style does not matter.</p><p class="note">老師提示:完成頁。實務上不會故意寫兩條 h1 規則,這裡保留是為了讓學生看到「後者贏」的完整程式碼;可以問:要讓標題直接是綠色,最乾淨的寫法是什麼?——把第一條的 color 改成 #16A34A,刪掉第二條。</p></details>
+</section>
+<section class="slide" id="s13" aria-label="13. 原理:三個最常見的語法錯誤">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>原理:三個最常見的語法錯誤</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#E34F26;font-style:italic;"><div>Three Common Syntax Mistakes</div></div>
+<div class="t fz" style="--x:0.6;--y:1.8;--w:12.1;--h:0.62;--fs:12.5;color:#2B2F38;font-weight:700;"><div>CSS 寫了卻「沒反應」,九成是這三個符號出問題。F12 → Elements → Styles,壞掉的宣告會被劃掉並出現黃色警告三角形。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.4;--w:12.1;--h:0.58;--fs:14;color:#6B7280;"><div>When CSS &#x27;does nothing&#x27;, nine times out of ten one of these symbols is wrong. In DevTools → Elements → Styles, broken declarations are struck through with a yellow warning.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>13</div></div>
+<div class="s rr" style="--x:0.6;--y:3.05;--w:12.1;--h:1.2;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="s ov" style="--x:0.8;--y:3.37;--w:0.55;--h:0.55;background:#DC2626;border:calc(var(--u)*0.014) solid #DC2626;"></div>
+<div class="t fe ac vm" style="--x:0.8;--y:3.37;--w:0.55;--h:0.55;--fs:15;color:#FFFFFF;font-weight:700;"><div>1</div></div>
+<div class="t fz vm" style="--x:1.55;--y:3.15;--w:3.4;--h:0.45;--fs:14;color:#1F2430;font-weight:700;"><div>冒號寫成等號</div></div>
+<div class="t fe vm" style="--x:1.55;--y:3.57;--w:3.5;--h:0.34;--fs:12;color:#6B7280;"><div>= instead of :</div></div>
+<div class="s rr" style="--x:5.1;--y:3.2;--w:4.5;--h:0.9;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;--r:0.06;"></div>
+<div class="t ns fm vm" style="--x:5.25;--y:3.2;--w:4.3;--h:0.9;--fs:9.5;color:#F87171;"><div>h1 { color = #1D4ED8; }
+<span style="color:#6A9955;">  ← HTML 屬性才用 =;CSS 是 屬性: 值</span></div></div>
+<div class="t fz vm" style="--x:9.8;--y:3.2;--w:2.8;--h:0.5;--fs:11;color:#2B2F38;font-weight:700;"><div>CSS 用冒號,HTML 用等號。</div></div>
+<div class="t fe" style="--x:9.8;--y:3.67;--w:2.85;--h:0.5;--fs:11.5;color:#6B7280;"><div>CSS uses : , HTML uses =</div></div>
+<div class="s rr" style="--x:0.6;--y:4.37;--w:12.1;--h:1.2;background:#F4F5F7;border:calc(var(--u)*0.014) solid #F4F5F7;--r:0.12;"></div>
+<div class="s ov" style="--x:0.8;--y:4.69;--w:0.55;--h:0.55;background:#DC2626;border:calc(var(--u)*0.014) solid #DC2626;"></div>
+<div class="t fe ac vm" style="--x:0.8;--y:4.69;--w:0.55;--h:0.55;--fs:15;color:#FFFFFF;font-weight:700;"><div>2</div></div>
+<div class="t fz vm" style="--x:1.55;--y:4.47;--w:3.4;--h:0.45;--fs:14;color:#1F2430;font-weight:700;"><div>值後面忘了分號</div></div>
+<div class="t fe vm" style="--x:1.55;--y:4.89;--w:3.5;--h:0.34;--fs:12;color:#6B7280;"><div>Missing semicolon</div></div>
+<div class="s rr" style="--x:5.1;--y:4.52;--w:4.5;--h:0.9;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;--r:0.06;"></div>
+<div class="t ns fm vm" style="--x:5.25;--y:4.52;--w:4.3;--h:0.9;--fs:9.5;color:#F87171;"><div>h1 { color: #1D4ED8 text-align: center; }
+<span style="color:#6A9955;">  ← 兩個宣告黏成一個值,兩個都失效(Step 7)</span></div></div>
+<div class="t fz vm" style="--x:9.8;--y:4.52;--w:2.8;--h:0.5;--fs:11;color:#2B2F38;font-weight:700;"><div>每個宣告都以 ; 結尾。</div></div>
+<div class="t fe" style="--x:9.8;--y:4.99;--w:2.85;--h:0.5;--fs:11.5;color:#6B7280;"><div>End every declaration with ;</div></div>
+<div class="s rr" style="--x:0.6;--y:5.69;--w:12.1;--h:1.2;background:#F4F5F7;border:calc(var(--u)*0.014) solid #F4F5F7;--r:0.12;"></div>
+<div class="s ov" style="--x:0.8;--y:6.01;--w:0.55;--h:0.55;background:#DC2626;border:calc(var(--u)*0.014) solid #DC2626;"></div>
+<div class="t fe ac vm" style="--x:0.8;--y:6.01;--w:0.55;--h:0.55;--fs:15;color:#FFFFFF;font-weight:700;"><div>3</div></div>
+<div class="t fz vm" style="--x:1.55;--y:5.79;--w:3.4;--h:0.45;--fs:14;color:#1F2430;font-weight:700;"><div>大括號沒關</div></div>
+<div class="t fe vm" style="--x:1.55;--y:6.21;--w:3.5;--h:0.34;--fs:12;color:#6B7280;"><div>Unclosed brace</div></div>
+<div class="s rr" style="--x:5.1;--y:5.84;--w:4.5;--h:0.9;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;--r:0.06;"></div>
+<div class="t ns fm vm" style="--x:5.25;--y:5.84;--w:4.3;--h:0.9;--fs:9.5;color:#F87171;"><div>h1 { color: #1D4ED8;
+<span style="color:#6A9955;">p { font-size: 20px; }  ← 被吞進 h1 的區塊,之後全壞</span></div></div>
+<div class="t fz vm" style="--x:9.8;--y:5.84;--w:2.8;--h:0.5;--fs:11;color:#2B2F38;font-weight:700;"><div>{ 和 } 永遠成對。</div></div>
+<div class="t fe" style="--x:9.8;--y:6.31;--w:2.85;--h:0.5;--fs:11.5;color:#6B7280;"><div>Every { needs its }</div></div>
+<div class="t fz vm" style="--x:0.6;--y:7;--w:12.1;--h:0.3;--fs:10;color:#E34F26;"><div>除錯順序:F12 看哪條被劃掉 → 檢查該行的 : 和 ; → 往上找有沒有沒關的 {。</div></div>
+</div></div>
+<div class="sbar"><span>13 / 15</span><button type="button" onclick="present(12)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>原理:三個最常見的語法錯誤</p><p lang="en">Three Common Syntax Mistakes</p><p>CSS 寫了卻「沒反應」,九成是這三個符號出問題。F12 → Elements → Styles,壞掉的宣告會被劃掉並出現黃色警告三角形。</p><p lang="en">When CSS &#x27;does nothing&#x27;, nine times out of ten one of these symbols is wrong. In DevTools → Elements → Styles, broken declarations are struck through with a yellow warning.</p><p>1</p><p>冒號寫成等號</p><p lang="en">= instead of :</p><pre>h1 { color = #1D4ED8; }
+  ← HTML 屬性才用 =;CSS 是 屬性: 值</pre><p>CSS 用冒號,HTML 用等號。</p><p lang="en">CSS uses : , HTML uses =</p><p>2</p><p>值後面忘了分號</p><p lang="en">Missing semicolon</p><pre>h1 { color: #1D4ED8 text-align: center; }
+  ← 兩個宣告黏成一個值,兩個都失效(Step 7)</pre><p>每個宣告都以 ; 結尾。</p><p lang="en">End every declaration with ;</p><p>3</p><p>大括號沒關</p><p lang="en">Unclosed brace</p><pre>h1 { color: #1D4ED8;
+p { font-size: 20px; }  ← 被吞進 h1 的區塊,之後全壞</pre><p>{ 和 } 永遠成對。</p><p lang="en">Every { needs its }</p><p>除錯順序:F12 看哪條被劃掉 → 檢查該行的 : 和 ; → 往上找有沒有沒關的 {。</p><p class="note">老師提示:三個錯誤都可以現場改給學生看。大括號沒關最可怕:從那一行起後面所有規則都會失效,而且錯誤不在「沒反應」的那一行,要往上找。</p></details>
+</section>
+<section class="slide" id="s14" aria-label="14. 重點整理">
+<div class="wrap"><div class="canvas" style="background:#1F2430">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#FFFFFF;font-weight:700;"><div>重點整理</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#C9CDD6;font-style:italic;"><div>Summary</div></div>
+<div class="s rr" style="--x:0.6;--y:1.9;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.014) solid #2A3040;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:2.035;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:2.035;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>規則</div></div>
+<div class="t fz vm" style="--x:2.95;--y:1.96;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>選擇器 + 宣告區塊;一份 CSS 就是一條一條規則排下來</div></div>
+<div class="t fe vm" style="--x:2.95;--y:2.26;--w:9.6;--h:0.324;--fs:14;color:#AEB4C0;"><div>rule = selector + declaration block</div></div>
+<div class="s rr" style="--x:0.6;--y:2.72;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.014) solid #2A3040;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:2.855;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:2.855;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>宣告區塊</div></div>
+<div class="t fz vm" style="--x:2.95;--y:2.78;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>大括號 { } 裡的全部宣告;一個選擇器一個區塊</div></div>
+<div class="t fe vm" style="--x:2.95;--y:3.08;--w:9.6;--h:0.324;--fs:14;color:#AEB4C0;"><div>everything inside the braces</div></div>
+<div class="s rr" style="--x:0.6;--y:3.54;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.014) solid #2A3040;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:3.675;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:3.675;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>屬性: 值;</div></div>
+<div class="t fz vm" style="--x:2.95;--y:3.6;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>一個宣告;冒號分開屬性和值,分號結束宣告</div></div>
+<div class="t fe vm" style="--x:2.95;--y:3.9;--w:9.6;--h:0.324;--fs:14;color:#AEB4C0;"><div>one declaration: colon between, semicolon after</div></div>
+<div class="s rr" style="--x:0.6;--y:4.36;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.014) solid #2A3040;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:4.495;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:4.495;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>空白換行</div></div>
+<div class="t fz vm" style="--x:2.95;--y:4.42;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>只是給人看的,不影響結果;多行排版比較好讀</div></div>
+<div class="t fe vm" style="--x:2.95;--y:4.72;--w:9.6;--h:0.324;--fs:14;color:#AEB4C0;"><div>whitespace is for humans; layout does not matter</div></div>
+<div class="s rr" style="--x:0.6;--y:5.18;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.014) solid #2A3040;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:5.315;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:5.315;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>後者贏</div></div>
+<div class="t fz vm" style="--x:2.95;--y:5.24;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>同元素同屬性衝突,後寫的蓋掉前面(層疊初體驗)</div></div>
+<div class="t fe vm" style="--x:2.95;--y:5.54;--w:9.6;--h:0.324;--fs:14;color:#AEB4C0;"><div>same element, same property: the later rule wins</div></div>
+<div class="s rr" style="--x:0.6;--y:6;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.014) solid #2A3040;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:6.135;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:6.135;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>壞的跳過</div></div>
+<div class="t fz vm" style="--x:2.95;--y:6.06;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>看不懂的宣告整個忽略、不報錯;用 F12 Styles 面板看</div></div>
+<div class="t fe vm" style="--x:2.95;--y:6.36;--w:9.6;--h:0.324;--fs:14;color:#AEB4C0;"><div>broken declarations are dropped silently; check DevTools</div></div>
+<div class="t fz vm" style="--x:0.6;--y:6.85;--w:12.1;--h:0.4;--fs:10;color:#AEB4C0;"><div>來源:W3Schools CSS Syntax;範例「圖書館開放時間」為本教材自編    ▶ 下一講:03 選擇器(元素、class、id、群組、通用)</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>14</div></div>
+</div></div>
+<div class="sbar"><span>14 / 15</span><button type="button" onclick="present(13)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>重點整理</p><p lang="en">Summary</p><p><code>規則</code></p><p>選擇器 + 宣告區塊;一份 CSS 就是一條一條規則排下來</p><p lang="en">rule = selector + declaration block</p><p><code>宣告區塊</code></p><p>大括號 { } 裡的全部宣告;一個選擇器一個區塊</p><p lang="en">everything inside the braces</p><p><code>屬性: 值;</code></p><p>一個宣告;冒號分開屬性和值,分號結束宣告</p><p lang="en">one declaration: colon between, semicolon after</p><p><code>空白換行</code></p><p>只是給人看的,不影響結果;多行排版比較好讀</p><p lang="en">whitespace is for humans; layout does not matter</p><p><code>後者贏</code></p><p>同元素同屬性衝突,後寫的蓋掉前面(層疊初體驗)</p><p lang="en">same element, same property: the later rule wins</p><p><code>壞的跳過</code></p><p>看不懂的宣告整個忽略、不報錯;用 F12 Styles 面板看</p><p lang="en">broken declarations are dropped silently; check DevTools</p><p>來源:W3Schools CSS Syntax;範例「圖書館開放時間」為本教材自編    ▶ 下一講:03 選擇器(元素、class、id、群組、通用)</p><p class="note">老師提示:下一講:03 選擇器(元素、class、id、群組、通用)。</p></details>
+</section>
+<section class="slide" id="s15" aria-label="15. 課堂練習">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>課堂練習</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#E34F26;font-style:italic;"><div>Try It Yourself</div></div>
+<div class="t fz vm" style="--x:0.6;--y:1.85;--w:6.4;--h:0.5;--fs:16;color:#2B2F38;font-weight:700;"><div>做一張你們教室或系辦的開放時間公告</div></div>
+<div class="t fe vm" style="--x:0.6;--y:2.35;--w:6.4;--h:0.4;--fs:14;color:#6B7280;"><div>Make an opening-hours notice for your classroom or office</div></div>
+<div class="s ov" style="--x:0.6;--y:3.06;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:3.06;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>1</div></div>
+<div class="t fz vm" style="--x:1.25;--y:3;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>一個 h1、三個 p,先不要 CSS,看預設樣式</div></div>
+<div class="t fe vm" style="--x:1.25;--y:3.31;--w:5.9;--h:0.3;--fs:13;color:#6B7280;"><div>One h1, three p; no CSS first — see the defaults</div></div>
+<div class="s ov" style="--x:0.6;--y:3.76;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:3.76;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>2</div></div>
+<div class="t fz vm" style="--x:1.25;--y:3.7;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>h1 一條規則兩個宣告:換色、置中;每個宣告一行</div></div>
+<div class="t fe vm" style="--x:1.25;--y:4.01;--w:5.9;--h:0.3;--fs:13;color:#6B7280;"><div>One h1 rule, two declarations, one per line</div></div>
+<div class="s ov" style="--x:0.6;--y:4.46;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:4.46;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>3</div></div>
+<div class="t fz vm" style="--x:1.25;--y:4.4;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>p 另一條規則改字級;確認 h1 沒被影響</div></div>
+<div class="t fe vm" style="--x:1.25;--y:4.71;--w:5.9;--h:0.3;--fs:13;color:#6B7280;"><div>A second rule for p; check h1 is untouched</div></div>
+<div class="s ov" style="--x:0.6;--y:5.16;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:5.16;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>4</div></div>
+<div class="t fz vm" style="--x:1.25;--y:5.1;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>在最後再寫一條 h1 換另一個顏色,看誰贏</div></div>
+<div class="t fe vm" style="--x:1.25;--y:5.41;--w:5.9;--h:0.3;--fs:13;color:#6B7280;"><div>Append another h1 rule with a new colour — who wins?</div></div>
+<div class="s ov" style="--x:0.6;--y:5.86;--w:0.48;--h:0.48;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:5.86;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>5</div></div>
+<div class="t fz vm" style="--x:1.25;--y:5.8;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>故意拿掉一個分號,F12 → Styles 看它怎麼被劃掉</div></div>
+<div class="t fe vm" style="--x:1.25;--y:6.11;--w:5.9;--h:0.3;--fs:13;color:#6B7280;"><div>Remove a semicolon; watch DevTools strike it out</div></div>
+<div class="s rr" style="--x:7.4;--y:1.85;--w:5.35;--h:4.9;background:#282C34;border:calc(var(--u)*0.014) solid #282C34;--r:0.12;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.25);"></div>
+<div class="s ov" style="--x:7.6;--y:2.03;--w:0.13;--h:0.13;background:#FF5F56;border:calc(var(--u)*0.014) solid #FF5F56;"></div>
+<div class="s ov" style="--x:7.82;--y:2.03;--w:0.13;--h:0.13;background:#FFBD2E;border:calc(var(--u)*0.014) solid #FFBD2E;"></div>
+<div class="s ov" style="--x:8.04;--y:2.03;--w:0.13;--h:0.13;background:#27C93F;border:calc(var(--u)*0.014) solid #27C93F;"></div>
+<div class="t fm" style="--x:7.7;--y:2.35;--w:4.75;--h:4.25;--fs:11;color:#6A9955;line-height:1.38;"><div>&lt;!-- hours.html --&gt;
+<span style="color:#569CD6;">&lt;head&gt;</span>
+<span style="color:#569CD6;">    &lt;style&gt;</span>
+<span style="color:#FBBF24;">        h1 {</span>
+<span style="color:#FBBF24;">            color______ ______;</span>
+<span style="color:#FBBF24;">            text-align: ______;</span>
+<span style="color:#FBBF24;">        }</span>
+<span style="color:#FBBF24;">        p { font-size: ____px; }</span>
+<span style="color:#FBBF24;">        h1 { color: ______; }  /* 誰贏? */</span>
+<span style="color:#569CD6;">    &lt;/style&gt;</span>
+<span style="color:#569CD6;">&lt;/head&gt;</span>
+<span style="color:#569CD6;">&lt;body&gt;</span>
+<span style="color:#569CD6;">    &lt;h1&gt;______開放時間&lt;/h1&gt;</span>
+<span style="color:#569CD6;">    &lt;p&gt;平日 ______&lt;/p&gt;</span>
+<span style="color:#569CD6;">&lt;/body&gt;</span></div></div>
+<div class="t fz vm" style="--x:0.6;--y:6.95;--w:11;--h:0.35;--fs:10;color:#6B7280;"><div>參考資料 Reference:W3Schools CSS Syntax — https://www.w3schools.com/css/css_syntax.asp</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>15</div></div>
+</div></div>
+<div class="sbar"><span>15 / 15</span><button type="button" onclick="present(14)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>課堂練習</p><p lang="en">Try It Yourself</p><p>做一張你們教室或系辦的開放時間公告</p><p lang="en">Make an opening-hours notice for your classroom or office</p><p>1</p><p>一個 h1、三個 p,先不要 CSS,看預設樣式</p><p lang="en">One h1, three p; no CSS first — see the defaults</p><p>2</p><p>h1 一條規則兩個宣告:換色、置中;每個宣告一行</p><p lang="en">One h1 rule, two declarations, one per line</p><p>3</p><p>p 另一條規則改字級;確認 h1 沒被影響</p><p lang="en">A second rule for p; check h1 is untouched</p><p>4</p><p>在最後再寫一條 h1 換另一個顏色,看誰贏</p><p lang="en">Append another h1 rule with a new colour — who wins?</p><p>5</p><p>故意拿掉一個分號,F12 → Styles 看它怎麼被劃掉</p><p lang="en">Remove a semicolon; watch DevTools strike it out</p><pre>&lt;!-- hours.html --&gt;
+&lt;head&gt;
+    &lt;style&gt;
+        h1 {
+            color______ ______;
+            text-align: ______;
+        }
+        p { font-size: ____px; }
+        h1 { color: ______; }  /* 誰贏? */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;______開放時間&lt;/h1&gt;
+    &lt;p&gt;平日 ______&lt;/p&gt;
+&lt;/body&gt;</pre><p>參考資料 Reference:W3Schools CSS Syntax — https://www.w3schools.com/css/css_syntax.asp</p><p class="note">老師提示:檢查:每個宣告有分號?屬性和值之間是冒號?每個 { 都有 }?第 4 題的答案:最後寫的那條。</p></details>
+</section>
+<div class="ex"><b>完整範例檔</b><br><span style="color:var(--muted);font-size:14px">本講最後完成的程式碼,可以直接在瀏覽器打開,或下載後用 VS Code 對照。</span><br><a class="btn" href="../加強版範例/CSS加強版02_CSS語法_library.html" target="_blank" rel="noopener">▶ 開啟 CSS加強版02_CSS語法_library.html</a></div>
+<div class="ex rel"><b>投影片與延伸閱讀</b><br><span style="color:var(--muted);font-size:14px">離線上課可下載 PPT;想複習 HTML 基礎可回到 HTML 課程。</span><br><a class="btn alt" href="../CSS加強版02_CSS語法_中文_English.pptx" download>⬇ 下載本講 PPT</a><a class="btn alt" href="https://www.w3schools.com/css/css_syntax.asp" target="_blank" rel="noopener">W3Schools 原文</a><a class="btn alt" href="https://wuchishu60.github.io/js-course/">JavaScript 課程(5 課)</a></div>
+<div class="pn"><a href="css01.html" rel="prev">‹ 上一講</a><a href="../index.html">回課程索引</a><a href="css03.html" rel="next">下一講 ›</a></div>
+</main>
+<footer><img src="../images/shuge-portrait.png" alt="">樹哥學習天地 · 學習 · 成長 · 分享 · 共好 · © 2026<br>內容依 <a href="https://www.w3schools.com/css/" target="_blank" rel="noopener">W3Schools CSS Tutorial</a> 編寫製作,範例為自行設計;僅供教學使用。</footer>
+<div class="pv" id="pv"><div class="stage" id="pvStage"></div><div class="bar"><button type="button" onclick="pvGo(-1)">‹ 上一頁</button><span id="pvNo"></span><button type="button" onclick="pvGo(1)">下一頁 ›</button><button type="button" onclick="pvExit()">✕ 離開 (Esc)</button></div></div>
+<script>
+function loadLive(f){if(f.getAttribute('data-url')){if(!f.getAttribute('src'))f.setAttribute('src',f.getAttribute('data-url'));}else if(!f.getAttribute('srcdoc'))f.setAttribute('srcdoc',f.getAttribute('data-src'));}
+function fitLive(f){var c=f.closest('.canvas');if(!c)return;var u=c.getBoundingClientRect().width/13.33;f.style.width=(f.getAttribute('data-w')*96)+'px';f.style.height=(f.getAttribute('data-h')*96)+'px';f.style.transformOrigin='0 0';f.style.transform='scale('+(u/96)+')';}
+window.addEventListener('resize',function(){document.querySelectorAll('.lf.on').forEach(fitLive);});
+function toggleLive(b){var f=b.parentNode.querySelector('.lf');if(!f)return;loadLive(f);fitLive(f);f.classList.toggle('on');b.classList.toggle('on');b.textContent=f.classList.contains('on')?'■ 關閉預覽':'▶ 即時預覽 LIVE';}
+function copyCode(b){var t=b.getAttribute('data-code');function done(ok){b.textContent=ok?'✓ 已複製':'✕ 請手動複製';b.classList.toggle('on',ok);setTimeout(function(){b.textContent=b.getAttribute('data-label');b.classList.remove('on');},1500);}
+function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(a);done(ok);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},fb);}else fb();}
+var pvI=0,pvN=15;
+function present(i){pvI=i;document.body.classList.add('present');pvShow();}
+function pvShow(){var src=document.querySelectorAll('.slide .canvas')[pvI];var st=document.getElementById('pvStage');st.innerHTML='';var c=src.cloneNode(true);c.querySelectorAll('.lf').forEach(function(f){f.removeAttribute('src');f.removeAttribute('srcdoc');if(f.classList.contains('on'))loadLive(f);});st.appendChild(c);c.querySelectorAll('.lf.on').forEach(fitLive);document.getElementById('pvNo').textContent=(pvI+1)+' / '+pvN;}
+function pvGo(d){pvI=Math.min(pvN-1,Math.max(0,pvI+d));pvShow();}
+function pvExit(){document.body.classList.remove('present');document.getElementById('s'+(pvI+1)).scrollIntoView();}
+document.addEventListener('keydown',function(e){if(!document.body.classList.contains('present'))return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();pvGo(1);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();pvGo(-1);}else if(e.key==='Escape')pvExit();});
+</script>
+</body>
+</html>

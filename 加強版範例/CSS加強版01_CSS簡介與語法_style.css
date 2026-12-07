@@ -1,0 +1,12 @@
+/* 吉他社招生公告的樣式 */
+body {
+    background-color: #FFF8E7; /* cream */
+}
+h1 {
+    color: #E34F26; /* orange */
+    text-align: center;
+}
+p {
+    font-family: Arial;
+    font-size: 18px;
+}

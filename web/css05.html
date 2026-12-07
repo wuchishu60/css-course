@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS 加強版05 CSS 註解 CSS 05 | 樹哥學習天地</title>
+<meta name="description" content="CSS 註解(CSS 05):/* 給人看的字 */ · 瀏覽器忽略 · 用註解暫時關掉宣告來除錯。左邊 VS Code 打程式碼、右邊瀏覽器立刻看到變化,中英對照 CSS 教學,依 W3Schools CSS Tutorial 編寫 — 樹哥學習天地">
+<meta name="keywords" content="CSS教學,CSS 註解,CSS 05,CSS CSS 05,W3Schools 中文,中英對照,網頁設計教學,樹哥,樹哥學習天地,樹哥學習平台,樹哥教學平台">
+<meta name="author" content="樹哥(樹哥學習天地)">
+<link rel="canonical" href="https://cc5.ocu.edu.tw/wu/w3c_css/web/css05.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CSS 加強版05 CSS 註解 CSS 05 | 樹哥學習天地">
+<meta property="og:description" content="CSS 註解(CSS 05):/* 給人看的字 */ · 瀏覽器忽略 · 用註解暫時關掉宣告來除錯。左邊 VS Code 打程式碼、右邊瀏覽器立刻看到變化,中英對照 CSS 教學,依 W3Schools CSS Tutorial 編寫 — 樹哥學習天地">
+<meta property="og:site_name" content="樹哥學習天地">
+<meta property="og:url" content="https://cc5.ocu.edu.tw/wu/w3c_css/web/css05.html">
+<meta property="og:image" content="https://cc5.ocu.edu.tw/wu/w3c_css/images/shuge-portrait.png">
+<link rel="icon" type="image/png" href="../images/shuge-portrait.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "CSS 加強版05 CSS 註解 CSS 05 | 樹哥學習天地", "description": "CSS 註解(CSS 05):/* 給人看的字 */ · 瀏覽器忽略 · 用註解暫時關掉宣告來除錯。左邊 VS Code 打程式碼、右邊瀏覽器立刻看到變化,中英對照 CSS 教學,依 W3Schools CSS Tutorial 編寫 — 樹哥學習天地", "inLanguage": ["zh-Hant", "en"], "author": {"@type": "Person", "name": "樹哥"}, "publisher": {"@type": "Organization", "name": "樹哥學習天地"}, "isBasedOn": "https://www.w3schools.com/css/css_comments.asp", "educationalLevel": "Beginner", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css05.html"}</script>
+<style>
+:root{--navy:#1F3A5F;--orange:#E34F26;--ink:#2B2F38;--muted:#6B7280;--bg:#F4F5F7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',Segoe UI,sans-serif;line-height:1.6}
+a{color:var(--navy)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;min-height:44px}
+.top .brand img{width:26px;height:26px;border-radius:50%;border:1.5px solid #fff;background:#fff}
+.top nav{margin-left:auto;display:flex;gap:6px}
+.top nav a,.top nav span{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.top nav span{opacity:.4}
+.top nav a:hover{background:rgba(255,255,255,.15)}
+header.hero{background:linear-gradient(135deg,#1F3A5F,#2C5282 60%,#2F6B8F);color:#fff;padding:clamp(20px,4vw,40px) 16px}
+header.hero .in{max-width:1180px;margin:0 auto}
+header.hero .tag{display:inline-block;background:var(--orange);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+header.hero h1{font-size:clamp(22px,4vw,34px);margin:0 0 4px}
+header.hero .en{font-size:clamp(14px,2vw,18px);opacity:.85;font-style:italic}
+header.hero .sub{margin-top:8px;font-size:15px;opacity:.9}
+header.hero .src{margin-top:12px;font-size:12px;opacity:.75}
+header.hero .src a{color:#fff}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.toc{background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.toc summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.toc div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:2px 16px;font-size:14px}
+.toc a{text-decoration:none;padding:6px 0;display:block;border-bottom:1px dashed #e5e7eb}
+.toc a small{display:block;color:var(--muted);font-style:italic}
+.slide{margin:0 0 22px;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow:hidden;scroll-margin-top:64px}
+.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.canvas{position:relative;width:100%;min-width:760px;aspect-ratio:13.33/7.5;container-type:inline-size;--u:calc(100cqw/13.33);overflow:hidden;font-family:Calibri,'Microsoft JhengHei',sans-serif}
+.canvas .t,.canvas .s,.canvas .tb{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w))}
+.canvas .t,.canvas .s{height:calc(var(--u)*var(--h))}
+.canvas .t{display:flex;flex-direction:column;line-height:1.2;overflow:visible;word-break:break-word;white-space:pre-wrap;color:#000;font-size:calc(var(--u)*var(--fs)/72)}
+.canvas .fz{font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif}.canvas .fe{font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif}.canvas .fm{font-family:Consolas,'Courier New',monospace}.canvas .ft{font-family:'Times New Roman',Times,serif}
+.canvas .ac{text-align:center}.canvas .ar{text-align:right}.canvas .vm{justify-content:center}.canvas .vb{justify-content:flex-end}.canvas .nw{white-space:pre}
+.canvas .rr{border-radius:calc(var(--u)*var(--r))}.canvas .ov{border-radius:50%}
+.canvas .tb{border-collapse:collapse;table-layout:fixed;line-height:1.25}
+.canvas .tb td{border:var(--bw) solid;border-color:inherit;padding:var(--pad);overflow:hidden;vertical-align:middle}
+.canvas .lv{position:absolute;z-index:5;border:1px solid var(--orange);background:#fff;color:var(--orange);border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;padding:0}
+.canvas .lv.on{background:var(--orange);color:#fff}
+.canvas .ns,.canvas .lv,.canvas .cp{-webkit-user-select:none;user-select:none}
+.canvas .cp{position:absolute;z-index:5;border:1px solid #9CA3AF;background:#fff;color:#374151;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;padding:0}
+.canvas .cp:hover{border-color:var(--navy);color:var(--navy)}
+.canvas .cp.on{background:#16A34A;border-color:#16A34A;color:#fff}
+.canvas .lf{position:absolute;z-index:4;border:0;background:#fff;display:none}
+.canvas .lf.on{display:block}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;font-size:12px;color:var(--muted);border-top:1px solid #eef0f3}
+.sbar button{border:1px solid #d1d5db;background:#fff;border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer;min-height:36px}
+.txt{padding:6px 14px 10px;border-top:1px solid #eef0f3;font-size:14px}
+.txt summary{cursor:pointer;color:var(--muted);font-size:13px;min-height:40px;display:flex;align-items:center}
+.txt p{margin:6px 0;white-space:pre-wrap}
+.txt p[lang=en]{color:#4B5563}
+.txt pre{background:#1E1E1E;color:#D4D4D4;padding:10px 12px;border-radius:8px;overflow-x:auto;font:13px/1.5 Consolas,'Courier New',monospace;margin:8px 0}
+.txt code{font-family:Consolas,'Courier New',monospace;background:#F3F4F6;padding:1px 4px;border-radius:4px}
+.txt table{border-collapse:collapse;margin:8px 0;font-size:13px}.txt td{border:1px solid #e5e7eb;padding:4px 8px}
+.txt .note{color:var(--muted);font-size:13px;border-left:3px solid var(--orange);padding-left:8px}
+.ex{background:#fff;border-radius:10px;padding:16px;margin:8px 0 20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ex a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--orange);color:#fff;border-radius:8px;text-decoration:none;font-weight:700;margin:6px 8px 0 0}
+.ex a.btn.alt{background:var(--navy)}
+.ex.rel{border-left:5px solid var(--orange)}
+.pn{display:flex;justify-content:space-between;gap:8px;margin:10px 0 24px}
+.pn a,.pn span{flex:1;text-align:center;background:#fff;border-radius:10px;padding:14px;text-decoration:none;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.06);min-height:44px}
+.pn span{opacity:.4}
+footer{background:#1F2430;color:#AEB4C0;text-align:center;padding:24px 16px;font-size:13px;line-height:1.8}
+footer img{width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-right:6px;border:1px solid #fff;background:#fff}
+footer a{color:#fff}
+body.present{overflow:hidden}
+.pv{position:fixed;inset:0;background:#000;z-index:100;display:none;flex-direction:column}
+body.present .pv{display:flex}
+.pv .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:8px}
+.pv .stage .canvas{min-width:0;width:min(100%,calc((100vh - 60px)*13.33/7.5));box-shadow:0 0 30px rgba(0,0,0,.6)}
+.pv .bar{display:flex;justify-content:center;gap:10px;padding:8px;color:#fff;font-size:14px}
+.pv .bar button{background:#333;color:#fff;border:1px solid #555;border-radius:6px;padding:8px 14px;cursor:pointer;min-height:44px;font-size:14px}
+@media (max-width:700px){.txt{font-size:15px}.top nav a,.top nav span{padding:10px 8px;font-size:13px}.top .brand{font-size:15px}}
+@media print{.top,.sbar,.pv,.pn,.toc,.lv,.cp{display:none}.slide{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="../index.html"><img src="../images/shuge-portrait.png" alt="樹哥">樹哥學習天地</a><nav><a href="css04.html" rel="prev">‹ 上一講</a><a href="../index.html">CSS 課程索引</a><a href="css06.html" rel="next">下一講 ›</a></nav></div>
+<header class="hero"><div class="in">
+<span class="tag">CSS 加強版 05 · 一步一畫面(動手練習)</span>
+<h1>CSS 註解</h1>
+<div class="en" lang="en">CSS 05</div>
+<div class="sub">/* 給人看的字 */ · 瀏覽器忽略 · 用註解暫時關掉宣告來除錯</div>
+<div class="src">教材來源:本單元依 <a href="https://www.w3schools.com/css/" target="_blank" rel="noopener">W3Schools CSS Tutorial</a> 章節架構編寫,所有範例為樹哥學習天地自行設計。 對應頁面:<a href="https://www.w3schools.com/css/css_comments.asp" target="_blank" rel="noopener">CSS Comments</a>。共 15 頁。</div>
+</div></header>
+<main>
+<details class="toc" open><summary>本講目錄(15 頁)</summary><div><a href="#s1">1. CSS 註解</a><a href="#s2">2. 原理:註解是寫給「人」看的,瀏覽器會跳過<small lang="en">Comments Are for People; the Browser Skips Them</small></a><a href="#s3">3. 原理:本講會用到的東西<small lang="en">What This Lesson Uses</small></a><a href="#s4">4. 第 1 步:已有三條規則的 recipe.css<small lang="en">Step 1: recipe.css with Three Rules</small></a><a href="#s5">5. 第 2 步:檔案最上面加一行標題註解<small lang="en">Step 2: A Title Comment at the Top</small></a><a href="#s6">6. 第 3 步:寫在宣告後面:/* 番茄紅 */<small lang="en">Step 3: A Comment After a Declaration</small></a><a href="#s7">7. 第 4 步:多行註解:作者與最後修改日<small lang="en">Step 4: A Multi-line Comment</small></a><a href="#s8">8. 第 5 步:用註解暫時關掉一個宣告(除錯)<small lang="en">Step 5: Comment Out One Declaration (Debugging)</small></a><a href="#s9">9. 第 6 步:用註解關掉整條規則:不用刪就能測<small lang="en">Step 6: Comment Out a Whole Rule</small></a><a href="#s10">10. 第 7 步:錯誤示範:// 在 CSS 不是註解<small lang="en">Step 7: Wrong: // Is Not a CSS Comment</small></a><a href="#s11">11. 原理:HTML / CSS / JS 的註解各不同<small lang="en">Comments in HTML, CSS and JavaScript Differ</small></a><a href="#s12">12. 完成!有註解的 recipe.css<small lang="en">Done! A Well-commented recipe.css</small></a><a href="#s13">13. 原理:三個最常見的錯誤<small lang="en">Three Common Mistakes</small></a><a href="#s14">14. 重點整理<small lang="en">Summary</small></a><a href="#s15">15. 課堂練習<small lang="en">Try It Yourself</small></a></div></details>
+<section class="slide" id="s1" aria-label="1. CSS 註解">
+<div class="wrap"><div class="canvas" style="background:#1F2430">
+<div class="t fm ac vm" style="--x:7.6;--y:1.3;--w:5.2;--h:4.2;--fs:200;color:#2C3342;font-weight:700;"><div>&lt; &gt;</div></div>
+<div class="t fe ac vm" style="--x:7.6;--y:2.75;--w:5.2;--h:1.3;--fs:48;color:#E34F26;font-weight:700;"><div>CSS 05</div></div>
+<div class="t fz vm" style="--x:0.8;--y:2.2;--w:6.8;--h:1.1;--fs:46;color:#FFFFFF;font-weight:700;"><div>CSS 註解</div></div>
+<div class="t fe vm" style="--x:0.8;--y:3.25;--w:6.8;--h:0.7;--fs:30;color:#C9CDD6;"><div>CSS Comments</div></div>
+<div class="t fz vm" style="--x:0.8;--y:4.1;--w:6.8;--h:0.5;--fs:15;color:#E34F26;"><div>/* 給人看的字 */ · 瀏覽器忽略 · 用註解暫時關掉宣告來除錯</div></div>
+<div class="s rr" style="--x:0.8;--y:4.9;--w:2.3;--h:0.45;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;--r:0.1;"></div>
+<div class="t fz ac vm" style="--x:0.8;--y:4.9;--w:2.3;--h:0.45;--fs:12;color:#FFFFFF;font-weight:700;"><div>加強版 · 一步一畫面</div></div>
+<div class="s" style="--x:0.8;--y:6.5;--w:8;--h:0.4;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;"></div>
+<div class="t fz vm" style="--x:0.8;--y:6.5;--w:8;--h:0.4;--fs:12;color:#8A909C;"><div>教材來源:W3Schools — CSS Tutorial / CSS Comments</div></div>
+</div></div>
+<div class="sbar"><span>1 / 15</span><button type="button" onclick="present(0)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p lang="en">CSS 05</p><p>CSS 註解</p><p lang="en">CSS Comments</p><p>/* 給人看的字 */ · 瀏覽器忽略 · 用註解暫時關掉宣告來除錯</p><p>加強版 · 一步一畫面</p><p>教材來源:W3Schools — CSS Tutorial / CSS Comments</p><p class="note">老師提示:CSS 加強版05。承接 04 講(三種寫法):這一講用外部檔 recipe.css 做一張「美食社食譜頁:番茄炒蛋」。主題是註解:/* */ 的寫法(單行、多行、寫在宣告後面)、瀏覽器完全忽略、用註解暫時關掉宣告或整條規則來除錯;最後對照 HTML 的 &lt;!-- --&gt; 和 JS 的 //,強調 // 在 CSS 不是註解。</p></details>
+</section>
+<section class="slide" id="s2" aria-label="2. 原理:註解是寫給「人」看的,瀏覽器會跳過">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>原理:註解是寫給「人」看的,瀏覽器會跳過</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#E34F26;font-style:italic;"><div>Comments Are for People; the Browser Skips Them</div></div>
+<div class="t fz" style="--x:0.6;--y:1.8;--w:12.1;--h:0.62;--fs:12.5;color:#2B2F38;font-weight:700;"><div>CSS 註解用 /* 開頭、*/ 結尾,中間寫什麼都可以:說明、作者、日期、待辦。瀏覽器讀到 /* 就一路跳到 */,所以註解對畫面沒有任何影響——它是留給未來的你和同組同學的筆記。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.4;--w:12.1;--h:0.58;--fs:14;color:#6B7280;"><div>A CSS comment starts with /* and ends with */. Anything inside is skipped by the browser, so it never changes the page. Comments are notes for you and your teammates.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>2</div></div>
+<div class="s rr" style="--x:0.6;--y:3.05;--w:5.2;--h:2.85;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;--r:0.08;"></div>
+<div class="t ns fz vm" style="--x:0.75;--y:3.11;--w:4.9;--h:0.3;--fs:9.5;color:#C6C6C6;font-weight:700;"><div>你寫的 recipe.css   what you type</div></div>
+<div class="t ns fm" style="--x:0.85;--y:3.5;--w:4.7;--h:2.25;--fs:12;color:#6A9955;line-height:1.44;"><div>/* 美食社食譜頁樣式 2026 */
+<span style="color:#FBBF24;">h1 {</span>
+<span style="color:#D4D4D4;">  </span><span style="color:#C4B5FD;">color</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#B91C1C</span><span style="color:#D4D4D4;">;</span>  /* 番茄紅 */
+<span style="color:#D4D4D4;">  </span>/* text-align: center; */
+<span style="color:#FBBF24;">}</span>
+/* TODO: 步驟要加編號 */</div></div>
+<div class="t fe ac vm" style="--x:6.15;--y:3.95;--w:0.5;--h:0.6;--fs:22;color:#E34F26;font-weight:700;"><div>▶</div></div>
+<div class="t fz ac" style="--x:5.85;--y:4.55;--w:1.1;--h:0.8;--fs:8.5;color:#E34F26;font-weight:700;"><div>瀏覽器讀取
+/* … */
+全部跳過</div></div>
+<div class="s rr" style="--x:7;--y:3.05;--w:5.7;--h:2.85;background:#F4F5F7;border:calc(var(--u)*0.014) solid #D1D5DB;--r:0.08;"></div>
+<div class="t fz vm" style="--x:7.15;--y:3.11;--w:5.4;--h:0.3;--fs:9.5;color:#6B7280;font-weight:700;"><div>瀏覽器真正採用的   what the browser keeps</div></div>
+<div class="s rr" style="--x:7.2;--y:3.5;--w:2.6;--h:1.55;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;--r:0.06;"></div>
+<div class="t fm" style="--x:7.35;--y:3.6;--w:2.4;--h:1.35;--fs:12;color:#FBBF24;line-height:1.44;"><div>h1 {
+<span style="color:#D4D4D4;">  </span><span style="color:#C4B5FD;">color</span><span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#B91C1C</span><span style="color:#D4D4D4;">;</span>
+}</div></div>
+<div class="t fz" style="--x:10;--y:3.55;--w:2.5;--h:1.5;--fs:11;color:#2B2F38;"><div>只剩一條規則、一個宣告。
+三個註解都不見了:
+標題說明、色碼說明、關掉的置中、TODO——
+對畫面 0 影響。</div></div>
+<div class="s rr" style="--x:7.2;--y:5.15;--w:1.7;--h:0.32;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;--r:0.08;"></div>
+<div class="t fz ac vm" style="--x:7.2;--y:5.15;--w:1.7;--h:0.32;--fs:10;color:#FFFFFF;font-weight:700;"><div>讀者 1:人</div></div>
+<div class="t fz vm" style="--x:9;--y:5.15;--w:3.5;--h:0.32;--fs:10.5;color:#2B2F38;"><div>看得到註解,靠它理解程式碼</div></div>
+<div class="s rr" style="--x:7.2;--y:5.52;--w:1.7;--h:0.32;background:#0EA5E9;border:calc(var(--u)*0.014) solid #0EA5E9;--r:0.08;"></div>
+<div class="t fz ac vm" style="--x:7.2;--y:5.52;--w:1.7;--h:0.32;--fs:10;color:#FFFFFF;font-weight:700;"><div>讀者 2:瀏覽器</div></div>
+<div class="t fz vm" style="--x:9;--y:5.52;--w:3.5;--h:0.32;--fs:10.5;color:#2B2F38;"><div>跳過註解,只照規則畫畫面</div></div>
+<div class="t fz vm" style="--x:0.6;--y:5.93;--w:12.1;--h:0.2;--fs:9;color:#6B7280;"><div>(補充)註解會留在檔案裡、按 F12 → Sources 看得到;它只是「不影響畫面」,不是「別人看不到」。</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>回扣 01 講:規則 = 選擇器 + 宣告區塊。註解不屬於任何一部分,可以放在規則之間、宣告後面,甚至把一個宣告整個包起來——這就是「暫時關掉」的除錯手法。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>Recap: a rule = selector + declaration block. A comment belongs to neither, so it can sit between rules, after a declaration, or wrap one to switch it off.</div></div>
+</div></div>
+<div class="sbar"><span>2 / 15</span><button type="button" onclick="present(1)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>原理:註解是寫給「人」看的,瀏覽器會跳過</p><p lang="en">Comments Are for People; the Browser Skips Them</p><p>CSS 註解用 /* 開頭、*/ 結尾,中間寫什麼都可以:說明、作者、日期、待辦。瀏覽器讀到 /* 就一路跳到 */,所以註解對畫面沒有任何影響——它是留給未來的你和同組同學的筆記。</p><p lang="en">A CSS comment starts with /* and ends with */. Anything inside is skipped by the browser, so it never changes the page. Comments are notes for you and your teammates.</p><p>你寫的 recipe.css   what you type</p><pre>/* 美食社食譜頁樣式 2026 */
+h1 {
+  color: #B91C1C;  /* 番茄紅 */
+  /* text-align: center; */
+}
+/* TODO: 步驟要加編號 */</pre><p>瀏覽器讀取
+/* … */
+全部跳過</p><p>瀏覽器真正採用的   what the browser keeps</p><pre>h1 {
+  color: #B91C1C;
+}</pre><p>只剩一條規則、一個宣告。
+三個註解都不見了:
+標題說明、色碼說明、關掉的置中、TODO——
+對畫面 0 影響。</p><p>讀者 1:人</p><p>看得到註解,靠它理解程式碼</p><p>讀者 2:瀏覽器</p><p>跳過註解,只照規則畫畫面</p><p>(補充)註解會留在檔案裡、按 F12 → Sources 看得到;它只是「不影響畫面」,不是「別人看不到」。</p><p>回扣 01 講:規則 = 選擇器 + 宣告區塊。註解不屬於任何一部分,可以放在規則之間、宣告後面,甚至把一個宣告整個包起來——這就是「暫時關掉」的除錯手法。</p><p lang="en">Recap: a rule = selector + declaration block. A comment belongs to neither, so it can sit between rules, after a declaration, or wrap one to switch it off.</p><p class="note">老師提示:先建立觀念:程式碼有兩個讀者——瀏覽器和人。註解只給人看。問學生:一個月後回來看自己的 CSS,還記得 #B91C1C 是什麼顏色嗎?</p></details>
+</section>
+<section class="slide" id="s3" aria-label="3. 原理:本講會用到的東西">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>原理:本講會用到的東西</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#E34F26;font-style:italic;"><div>What This Lesson Uses</div></div>
+<div class="t fz" style="--x:0.6;--y:1.8;--w:12.1;--h:0.62;--fs:12.5;color:#2B2F38;font-weight:700;"><div>只有一種語法 /* */,但有五種用法;再加兩個「不是 CSS 註解」的寫法當反例。編輯器主要顯示 recipe.css(外部檔,回扣 04 講)。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.4;--w:12.1;--h:0.58;--fs:14;color:#6B7280;"><div>One syntax, /* */, used five ways — plus two things that are NOT CSS comments. The editor shows recipe.css, an external file from lesson 04.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>3</div></div>
+<table class="tb" style="--x:0.6;--y:3;--w:12.1;border-color:#E5E7EB;--bw:calc(var(--u)*0.01);--pad:calc(var(--u)*0.05);background:#FFFFFF"><colgroup><col style="width:calc(var(--u)*3)"><col style="width:calc(var(--u)*4.5)"><col style="width:calc(var(--u)*3.2)"><col style="width:calc(var(--u)*1.4)"></colgroup><tr style="height:calc(var(--u)*0.42)"><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.153);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">標籤 / 屬性</td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.153);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">中文說明</td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.153);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">English</td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.153);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">出現在</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">/* 標題 */</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">單行註解:放在檔案最上面說明用途</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Single-line comment at the top</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 2</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">color: …; /* 說明 */</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">寫在宣告後面,解釋這個值</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Comment after a declaration</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 3</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">/* 第一行<br>   第二行 */</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">多行註解:作者、日期、修改紀錄</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Multi-line comment</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 4</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">/* color: …; */</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">用註解暫時關掉一個宣告(除錯)</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Comment out one declaration</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 5</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">/* body { … } */</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">用註解關掉整條規則,不用刪</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Comment out a whole rule</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 6</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">// 錯!</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">不是 CSS 註解,會連下一條規則一起壞</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">NOT a CSS comment</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 7</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.16);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">&lt;!-- 錯! --&gt;</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.16);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">HTML 註解,不能放在 &lt;style&gt; 裡的 CSS 中</td><td style="background:#FFFFFF;color:#6B7280;font-size:calc(var(--u)*0.181);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">HTML comment, not for CSS</td><td style="background:#FFFFFF;color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.146);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 7</td></tr></table>
+<div class="t fz vm" style="--x:0.6;--y:6.5;--w:12.1;--h:0.55;--fs:12;color:#6B7280;"><div>/* 和 */ 之間可以放任何文字、換行、中文;唯一不能放的是另一個 /*(不能巢狀)。  Anything goes between /* and */, except another /* — comments do not nest.</div></div>
+</div></div>
+<div class="sbar"><span>3 / 15</span><button type="button" onclick="present(2)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>原理:本講會用到的東西</p><p lang="en">What This Lesson Uses</p><p>只有一種語法 /* */,但有五種用法;再加兩個「不是 CSS 註解」的寫法當反例。編輯器主要顯示 recipe.css(外部檔,回扣 04 講)。</p><p lang="en">One syntax, /* */, used five ways — plus two things that are NOT CSS comments. The editor shows recipe.css, an external file from lesson 04.</p><table><tr><td>標籤 / 屬性</td><td>中文說明</td><td>English</td><td>出現在</td></tr><tr><td>/* 標題 */</td><td>單行註解:放在檔案最上面說明用途</td><td>Single-line comment at the top</td><td>Step 2</td></tr><tr><td>color: …; /* 說明 */</td><td>寫在宣告後面,解釋這個值</td><td>Comment after a declaration</td><td>Step 3</td></tr><tr><td>/* 第一行    第二行 */</td><td>多行註解:作者、日期、修改紀錄</td><td>Multi-line comment</td><td>Step 4</td></tr><tr><td>/* color: …; */</td><td>用註解暫時關掉一個宣告(除錯)</td><td>Comment out one declaration</td><td>Step 5</td></tr><tr><td>/* body { … } */</td><td>用註解關掉整條規則,不用刪</td><td>Comment out a whole rule</td><td>Step 6</td></tr><tr><td>// 錯!</td><td>不是 CSS 註解,會連下一條規則一起壞</td><td>NOT a CSS comment</td><td>Step 7</td></tr><tr><td>&lt;!-- 錯! --&gt;</td><td>HTML 註解,不能放在 &lt;style&gt; 裡的 CSS 中</td><td>HTML comment, not for CSS</td><td>Step 7</td></tr></table><p>/* 和 */ 之間可以放任何文字、換行、中文;唯一不能放的是另一個 /*(不能巢狀)。  Anything goes between /* and */, except another /* — comments do not nest.</p><p class="note">老師提示:地圖頁。強調:CSS 只有一種註解符號。// 和 &lt;!-- --&gt; 是別的語言的,放進 CSS 會壞。</p></details>
+</section>
+<section class="slide" id="s4" aria-label="4. 第 1 步:已有三條規則的 recipe.css">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 1 步:已有三條規則的 recipe.css</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 1: recipe.css with Three Rules</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">1</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>recipe.css</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 9, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>body {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>background-color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#FFFBEB</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h1 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#B91C1C</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.638;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.638;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h2 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.877;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.877;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#92400E</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.117;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.117;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  番茄炒蛋</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.css</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.html</div></div>
+<div class="s" style="--x:6.95;--y:2.5;--w:5.8;--h:3.5;background:#FFFBEB;border:calc(var(--u)*0.014) solid #FFFBEB;"></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.55;--fs:22;color:#B91C1C;font-weight:700;"><div>番茄炒蛋</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.32;--w:5.3;--h:0.42;--fs:17;color:#92400E;font-weight:700;"><div>材料</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.78;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>番茄 2 顆、蛋 3 顆、鹽少許</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.2;--w:5.3;--h:0.42;--fs:17;color:#92400E;font-weight:700;"><div>步驟</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.66;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>先炒蛋,再下番茄,最後調味。</div></div>
+<div class="t fz ar vm" style="--x:7.2;--y:5.47;--w:5.3;--h:0.3;--fs:9;color:#E34F26;font-weight:700;"><div>◀ 米色底、番茄紅 h1、咖啡色 h2:成品長這樣</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>美食社的食譜頁 recipe.html 用 &lt;link&gt; 接外部檔 recipe.css(回扣 04 講)。檔案裡有三條規則:body 米色背景、h1 番茄紅、h2 咖啡色。接下來七步「幾乎不改畫面」——我們只加註解,並用註解做實驗。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>recipe.html links to recipe.css (lesson 04). Three rules: cream body, tomato-red h1, brown h2. In the next steps we mostly add comments — the page will barely change.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>4</div></div>
+<button class="cp" style="left:calc(var(--u)*5.25);top:calc(var(--u)*1.725);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C;
+}
+h2 {
+    color: #92400E;
+}" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;番茄炒蛋&lt;/title&gt;
+    &lt;style&gt;
+/* recipe.css */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C;
+}
+h2 {
+    color: #92400E;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;番茄炒蛋&lt;/h1&gt;
+    &lt;h2&gt;材料&lt;/h2&gt;
+    &lt;p&gt;番茄 2 顆、蛋 3 顆、鹽少許&lt;/p&gt;
+    &lt;h2&gt;步驟&lt;/h2&gt;
+    &lt;p&gt;先炒蛋,再下番茄,最後調味。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</div></div>
+<div class="sbar"><span>4 / 15</span><button type="button" onclick="present(3)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 1 步:已有三條規則的 recipe.css</p><p lang="en">Step 1: recipe.css with Three Rules</p><p lang="en">STEP 1 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">recipe.css</p><pre>body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C;
+}
+h2 {
+    color: #92400E;
+}</pre><p>番茄炒蛋</p><p>材料</p><p>番茄 2 顆、蛋 3 顆、鹽少許</p><p>步驟</p><p>先炒蛋,再下番茄,最後調味。</p><p>◀ 米色底、番茄紅 h1、咖啡色 h2:成品長這樣</p><p>美食社的食譜頁 recipe.html 用 &lt;link&gt; 接外部檔 recipe.css(回扣 04 講)。檔案裡有三條規則:body 米色背景、h1 番茄紅、h2 咖啡色。接下來七步「幾乎不改畫面」——我們只加註解,並用註解做實驗。</p><p lang="en">recipe.html links to recipe.css (lesson 04). Three rules: cream body, tomato-red h1, brown h2. In the next steps we mostly add comments — the page will barely change.</p><p class="note">老師提示:先讓學生確認成品。提醒:編輯器顯示的是 .css 檔,HTML 檔在第 12 頁完成頁會看到。</p></details>
+</section>
+<section class="slide" id="s5" aria-label="5. 第 2 步:檔案最上面加一行標題註解">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 2 步:檔案最上面加一行標題註解</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 2: A Title Comment at the Top</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">2</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>recipe.css</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 1, Col 1    UTF-8    HTML</div></div>
+<div class="s" style="--x:1.02;--y:2.2;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:2.2;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>/* 美食社食譜頁樣式 2026 */</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>body {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>background-color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#FFFBEB</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h1 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#B91C1C</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.638;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.638;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.877;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.877;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h2 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.117;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.117;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#92400E</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.356;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.356;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  番茄炒蛋</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.css</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.html</div></div>
+<div class="s" style="--x:6.95;--y:2.5;--w:5.8;--h:3.5;background:#FFFBEB;border:calc(var(--u)*0.014) solid #FFFBEB;"></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.55;--fs:22;color:#B91C1C;font-weight:700;"><div>番茄炒蛋</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.32;--w:5.3;--h:0.42;--fs:17;color:#92400E;font-weight:700;"><div>材料</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.78;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>番茄 2 顆、蛋 3 顆、鹽少許</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.2;--w:5.3;--h:0.42;--fs:17;color:#92400E;font-weight:700;"><div>步驟</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.66;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>先炒蛋,再下番茄,最後調味。</div></div>
+<div class="s rr" style="--x:7;--y:2.55;--w:5.7;--h:3.4;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="t fz ar vm" style="--x:7.2;--y:5.47;--w:5.3;--h:0.3;--fs:9;color:#E34F26;font-weight:700;"><div>◀ 畫面完全不變:註解對瀏覽器是空氣</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>第 1 行寫 /* 美食社食譜頁樣式 2026 */。/* 開頭、*/ 結尾,中間是給人看的文字。存檔、重新整理——畫面一模一樣,因為瀏覽器讀到 /* 就跳到 */。每個 .css 檔第一行放一句「這個檔在做什麼」,是好習慣。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>Line 1: /* 美食社食譜頁樣式 2026 */. Starts with /*, ends with */. Save and refresh — nothing changes, because the browser skips everything in between. A one-line title comment is a good habit.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>5</div></div>
+<button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="/* 美食社食譜頁樣式 2026 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C;
+}
+h2 {
+    color: #92400E;
+}" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;番茄炒蛋&lt;/title&gt;
+    &lt;style&gt;
+/* recipe.css */
+/* 美食社食譜頁樣式 2026 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C;
+}
+h2 {
+    color: #92400E;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;番茄炒蛋&lt;/h1&gt;
+    &lt;h2&gt;材料&lt;/h2&gt;
+    &lt;p&gt;番茄 2 顆、蛋 3 顆、鹽少許&lt;/p&gt;
+    &lt;h2&gt;步驟&lt;/h2&gt;
+    &lt;p&gt;先炒蛋,再下番茄,最後調味。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</div></div>
+<div class="sbar"><span>5 / 15</span><button type="button" onclick="present(4)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 2 步:檔案最上面加一行標題註解</p><p lang="en">Step 2: A Title Comment at the Top</p><p lang="en">STEP 2 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">recipe.css</p><pre>/* 美食社食譜頁樣式 2026 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C;
+}
+h2 {
+    color: #92400E;
+}</pre><p>番茄炒蛋</p><p>材料</p><p>番茄 2 顆、蛋 3 顆、鹽少許</p><p>步驟</p><p>先炒蛋,再下番茄,最後調味。</p><p>◀ 畫面完全不變:註解對瀏覽器是空氣</p><p>第 1 行寫 /* 美食社食譜頁樣式 2026 */。/* 開頭、*/ 結尾,中間是給人看的文字。存檔、重新整理——畫面一模一樣,因為瀏覽器讀到 /* 就跳到 */。每個 .css 檔第一行放一句「這個檔在做什麼」,是好習慣。</p><p>Line 1: /* 美食社食譜頁樣式 2026 */. Starts with /*, ends with */. Save and refresh — nothing changes, because the browser skips everything in between. A one-line title comment is a good habit.</p><p class="note">老師提示:帶學生打一次:斜線、星號、空格、文字、空格、星號、斜線。順序容易顛倒,下一頁會再念一次。</p></details>
+</section>
+<section class="slide" id="s6" aria-label="6. 第 3 步:寫在宣告後面:/* 番茄紅 */">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 3 步:寫在宣告後面:/* 番茄紅 */</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 3: A Comment After a Declaration</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">3</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>recipe.css</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 6, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>/* 美食社食譜頁樣式 2026 */</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>body {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>background-color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#FFFBEB</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h1 {</div></div>
+<div class="s" style="--x:1.02;--y:3.398;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:3.398;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#B91C1C</span><span style="color:#D4D4D4;">;</span><span style="color:#7F8C9A;"> /* 番茄紅 */</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.638;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.638;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.877;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.877;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h2 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.117;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.117;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#92400E</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.356;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.356;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  番茄炒蛋</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.css</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.html</div></div>
+<div class="s" style="--x:6.95;--y:2.5;--w:5.8;--h:3.5;background:#FFFBEB;border:calc(var(--u)*0.014) solid #FFFBEB;"></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.55;--fs:22;color:#B91C1C;font-weight:700;"><div>番茄炒蛋</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.32;--w:5.3;--h:0.42;--fs:17;color:#92400E;font-weight:700;"><div>材料</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.78;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>番茄 2 顆、蛋 3 顆、鹽少許</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.2;--w:5.3;--h:0.42;--fs:17;color:#92400E;font-weight:700;"><div>步驟</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.66;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>先炒蛋,再下番茄,最後調味。</div></div>
+<div class="s rr" style="--x:7.12;--y:2.65;--w:5.46;--h:0.62;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="t fz ar vm" style="--x:7.2;--y:5.47;--w:5.3;--h:0.3;--fs:9;color:#E34F26;font-weight:700;"><div>◀ h1 還是同一個紅:註解只是解釋色碼</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>註解不一定要獨立一行:在 color: #B91C1C; 的分號後面接 /* 番茄紅 */,解釋這串看不懂的色碼是什麼。注意順序:先分號、再註解;註解放在宣告「後面」,不要插在屬性和值中間。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>A comment can share a line: after color: #B91C1C; add /* 番茄紅 */ to explain the hex code. Order matters: semicolon first, then the comment — never between property and value.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>6</div></div>
+<button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="/* 美食社食譜頁樣式 2026 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    color: #92400E;
+}" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;番茄炒蛋&lt;/title&gt;
+    &lt;style&gt;
+/* recipe.css */
+/* 美食社食譜頁樣式 2026 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    color: #92400E;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;番茄炒蛋&lt;/h1&gt;
+    &lt;h2&gt;材料&lt;/h2&gt;
+    &lt;p&gt;番茄 2 顆、蛋 3 顆、鹽少許&lt;/p&gt;
+    &lt;h2&gt;步驟&lt;/h2&gt;
+    &lt;p&gt;先炒蛋,再下番茄,最後調味。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</div></div>
+<div class="sbar"><span>6 / 15</span><button type="button" onclick="present(5)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 3 步:寫在宣告後面:/* 番茄紅 */</p><p lang="en">Step 3: A Comment After a Declaration</p><p lang="en">STEP 3 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">recipe.css</p><pre>/* 美食社食譜頁樣式 2026 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    color: #92400E;
+}</pre><p>番茄炒蛋</p><p>材料</p><p>番茄 2 顆、蛋 3 顆、鹽少許</p><p>步驟</p><p>先炒蛋,再下番茄,最後調味。</p><p>◀ h1 還是同一個紅:註解只是解釋色碼</p><p>註解不一定要獨立一行:在 color: #B91C1C; 的分號後面接 /* 番茄紅 */,解釋這串看不懂的色碼是什麼。注意順序:先分號、再註解;註解放在宣告「後面」,不要插在屬性和值中間。</p><p>A comment can share a line: after color: #B91C1C; add /* 番茄紅 */ to explain the hex code. Order matters: semicolon first, then the comment — never between property and value.</p><p class="note">老師提示:問學生:#B91C1C 一個月後還記得是什麼嗎?這就是為什麼要註解。下一講 06 會講顏色的寫法。</p></details>
+</section>
+<section class="slide" id="s7" aria-label="7. 第 4 步:多行註解:作者與最後修改日">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 4 步:多行註解:作者與最後修改日</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 4: A Multi-line Comment</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">4</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>recipe.css</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 3, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>/* 美食社食譜頁樣式 2026 */</div></div>
+<div class="s" style="--x:1.02;--y:2.44;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:2.44;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>/* 作者:美食社</div></div>
+<div class="s" style="--x:1.02;--y:2.679;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:2.679;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>   最後修改:10/01 */</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>body {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>background-color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#FFFBEB</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.638;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.638;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h1 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.877;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.877;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#B91C1C</span><span style="color:#D4D4D4;">;</span><span style="color:#7F8C9A;"> /* 番茄紅 */</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.117;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.117;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.356;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.356;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h2 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.596;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.596;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#92400E</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.835;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.835;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  番茄炒蛋</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.css</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.html</div></div>
+<div class="s" style="--x:6.95;--y:2.5;--w:5.8;--h:3.5;background:#FFFBEB;border:calc(var(--u)*0.014) solid #FFFBEB;"></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.55;--fs:22;color:#B91C1C;font-weight:700;"><div>番茄炒蛋</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.32;--w:5.3;--h:0.42;--fs:17;color:#92400E;font-weight:700;"><div>材料</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.78;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>番茄 2 顆、蛋 3 顆、鹽少許</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.2;--w:5.3;--h:0.42;--fs:17;color:#92400E;font-weight:700;"><div>步驟</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.66;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>先炒蛋,再下番茄,最後調味。</div></div>
+<div class="s rr" style="--x:7;--y:2.55;--w:5.7;--h:3.4;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="t fz ar vm" style="--x:7.2;--y:5.47;--w:5.3;--h:0.3;--fs:9;color:#E34F26;font-weight:700;"><div>◀ 還是不變:/* 可以跨好幾行才 */</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>第 2–3 行:/* 作者:美食社 換行 最後修改:10/01 */。CSS 註解可以跨行——從 /* 一直到 */ 之間不管幾行都算註解,所以只要「開一次、關一次」。中間那行前面空三格只是排版好看,不是語法。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>Lines 2–3: /* 作者:美食社 (new line) 最後修改:10/01 */. A comment runs from /* to */ across as many lines as you like — open once, close once. The indent is just for looks.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>7</div></div>
+<button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    color: #92400E;
+}" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;番茄炒蛋&lt;/title&gt;
+    &lt;style&gt;
+/* recipe.css */
+/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    color: #92400E;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;番茄炒蛋&lt;/h1&gt;
+    &lt;h2&gt;材料&lt;/h2&gt;
+    &lt;p&gt;番茄 2 顆、蛋 3 顆、鹽少許&lt;/p&gt;
+    &lt;h2&gt;步驟&lt;/h2&gt;
+    &lt;p&gt;先炒蛋,再下番茄,最後調味。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</div></div>
+<div class="sbar"><span>7 / 15</span><button type="button" onclick="present(6)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 4 步:多行註解:作者與最後修改日</p><p lang="en">Step 4: A Multi-line Comment</p><p lang="en">STEP 4 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">recipe.css</p><pre>/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    color: #92400E;
+}</pre><p>番茄炒蛋</p><p>材料</p><p>番茄 2 顆、蛋 3 顆、鹽少許</p><p>步驟</p><p>先炒蛋,再下番茄,最後調味。</p><p>◀ 還是不變:/* 可以跨好幾行才 */</p><p>第 2–3 行:/* 作者:美食社 換行 最後修改:10/01 */。CSS 註解可以跨行——從 /* 一直到 */ 之間不管幾行都算註解,所以只要「開一次、關一次」。中間那行前面空三格只是排版好看,不是語法。</p><p>Lines 2–3: /* 作者:美食社 (new line) 最後修改:10/01 */. A comment runs from /* to */ across as many lines as you like — open once, close once. The indent is just for looks.</p><p class="note">老師提示:跟 HTML 的 &lt;!-- --&gt; 一樣可以跨行。強調「開一次、關一次」,為第 13 頁「忘了關 */」鋪路。</p></details>
+</section>
+<section class="slide" id="s8" aria-label="8. 第 5 步:用註解暫時關掉一個宣告(除錯)">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 5 步:用註解暫時關掉一個宣告(除錯)</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 5: Comment Out One Declaration (Debugging)</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">5</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>recipe.css</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 11, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>/* 美食社食譜頁樣式 2026 */</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>/* 作者:美食社</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>   最後修改:10/01 */</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>body {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>background-color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#FFFBEB</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.638;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.638;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h1 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.877;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.877;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#B91C1C</span><span style="color:#D4D4D4;">;</span><span style="color:#7F8C9A;"> /* 番茄紅 */</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.117;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.117;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.356;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.356;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h2 {</div></div>
+<div class="s" style="--x:1.02;--y:4.596;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:4.596;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.596;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.596;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>    /* color: #92400E; */</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.835;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.835;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  番茄炒蛋</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.css</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.html</div></div>
+<div class="s" style="--x:6.95;--y:2.5;--w:5.8;--h:3.5;background:#FFFBEB;border:calc(var(--u)*0.014) solid #FFFBEB;"></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.55;--fs:22;color:#B91C1C;font-weight:700;"><div>番茄炒蛋</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.32;--w:5.3;--h:0.42;--fs:17;color:#000000;font-weight:700;"><div>材料</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.78;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>番茄 2 顆、蛋 3 顆、鹽少許</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.2;--w:5.3;--h:0.42;--fs:17;color:#000000;font-weight:700;"><div>步驟</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.66;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>先炒蛋,再下番茄,最後調味。</div></div>
+<div class="s rr" style="--x:7.12;--y:3.3;--w:5.46;--h:0.46;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="s rr" style="--x:7.12;--y:4.18;--w:5.46;--h:0.46;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="t fz ar vm" style="--x:7.2;--y:5.47;--w:5.3;--h:0.3;--fs:9;color:#E34F26;font-weight:700;"><div>◀ 兩個 h2 變回黑色:宣告被「關掉」了</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>把 h2 裡的 color: #92400E; 用 /* */ 包起來。瀏覽器現在看不到這個宣告,兩個 h2 立刻變回預設的黑色。這就是除錯手法:懷疑哪一行有問題,不用刪掉,先註解掉看看畫面怎麼變,想復原只要把 /* */ 拿掉。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>Wrap color: #92400E; in /* */. The browser no longer sees it, so both h2 fall back to default black. This is how you debug: comment a line out, watch the page, then remove /* */ to restore.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>8</div></div>
+<button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    /* color: #92400E; */
+}" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;番茄炒蛋&lt;/title&gt;
+    &lt;style&gt;
+/* recipe.css */
+/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    /* color: #92400E; */
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;番茄炒蛋&lt;/h1&gt;
+    &lt;h2&gt;材料&lt;/h2&gt;
+    &lt;p&gt;番茄 2 顆、蛋 3 顆、鹽少許&lt;/p&gt;
+    &lt;h2&gt;步驟&lt;/h2&gt;
+    &lt;p&gt;先炒蛋,再下番茄,最後調味。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</div></div>
+<div class="sbar"><span>8 / 15</span><button type="button" onclick="present(7)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 5 步:用註解暫時關掉一個宣告(除錯)</p><p lang="en">Step 5: Comment Out One Declaration (Debugging)</p><p lang="en">STEP 5 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">recipe.css</p><pre>/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    /* color: #92400E; */
+}</pre><p>番茄炒蛋</p><p>材料</p><p>番茄 2 顆、蛋 3 顆、鹽少許</p><p>步驟</p><p>先炒蛋,再下番茄,最後調味。</p><p>◀ 兩個 h2 變回黑色:宣告被「關掉」了</p><p>把 h2 裡的 color: #92400E; 用 /* */ 包起來。瀏覽器現在看不到這個宣告,兩個 h2 立刻變回預設的黑色。這就是除錯手法:懷疑哪一行有問題,不用刪掉,先註解掉看看畫面怎麼變,想復原只要把 /* */ 拿掉。</p><p lang="en">Wrap color: #92400E; in /* */. The browser no longer sees it, so both h2 fall back to default black. This is how you debug: comment a line out, watch the page, then remove /* */ to restore.</p><p class="note">老師提示:這是本講最實用的一頁。現場示範:註解掉 → 重新整理 → 拿掉註解 → 重新整理。比刪掉再重打安全得多。</p></details>
+</section>
+<section class="slide" id="s9" aria-label="9. 第 6 步:用註解關掉整條規則:不用刪就能測">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 6 步:用註解關掉整條規則:不用刪就能測</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 6: Comment Out a Whole Rule</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">6</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.014) solid #D1D5DB;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>recipe.css</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 6, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>/* 美食社食譜頁樣式 2026 */</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>/* 作者:美食社</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>   最後修改:10/01 */</div></div>
+<div class="s" style="--x:1.02;--y:2.919;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:2.919;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>/* body {</div></div>
+<div class="s" style="--x:1.02;--y:3.158;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:3.158;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>    background-color: #FFFBEB;</div></div>
+<div class="s" style="--x:1.02;--y:3.398;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:3.398;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>} */</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.638;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.638;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h1 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.877;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.877;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#B91C1C</span><span style="color:#D4D4D4;">;</span><span style="color:#7F8C9A;"> /* 番茄紅 */</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.117;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.117;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.356;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.356;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h2 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.596;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.596;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>    /* color: #92400E; */</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.835;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.835;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  番茄炒蛋</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.css</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.html</div></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.55;--fs:22;color:#B91C1C;font-weight:700;"><div>番茄炒蛋</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.32;--w:5.3;--h:0.42;--fs:17;color:#000000;font-weight:700;"><div>材料</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.78;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>番茄 2 顆、蛋 3 顆、鹽少許</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.2;--w:5.3;--h:0.42;--fs:17;color:#000000;font-weight:700;"><div>步驟</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.66;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>先炒蛋,再下番茄,最後調味。</div></div>
+<div class="s rr" style="--x:7;--y:2.55;--w:5.7;--h:3.4;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="t fz ar vm" style="--x:7.2;--y:5.47;--w:5.3;--h:0.3;--fs:9;color:#E34F26;font-weight:700;"><div>◀ 背景變白:整條 body 規則被跳過</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>把整條 body { … } 規則從 /* 到 */ 包起來,三行都變成註解;背景立刻變回白色。想比較「有背景 / 沒背景」哪個好看?不用刪、不用重打,包起來看一眼,再拆掉。/* 和 */ 一定要在規則的外面成對出現。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>Wrap the whole body { … } rule in /* */ — three lines become a comment and the background turns white. Want to compare with and without? No deleting: comment, look, uncomment.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>9</div></div>
+<button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+/* body {
+    background-color: #FFFBEB;
+} */
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    /* color: #92400E; */
+}" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;番茄炒蛋&lt;/title&gt;
+    &lt;style&gt;
+/* recipe.css */
+/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+/* body {
+    background-color: #FFFBEB;
+} */
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    /* color: #92400E; */
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;番茄炒蛋&lt;/h1&gt;
+    &lt;h2&gt;材料&lt;/h2&gt;
+    &lt;p&gt;番茄 2 顆、蛋 3 顆、鹽少許&lt;/p&gt;
+    &lt;h2&gt;步驟&lt;/h2&gt;
+    &lt;p&gt;先炒蛋,再下番茄,最後調味。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</div></div>
+<div class="sbar"><span>9 / 15</span><button type="button" onclick="present(8)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 6 步:用註解關掉整條規則:不用刪就能測</p><p lang="en">Step 6: Comment Out a Whole Rule</p><p lang="en">STEP 6 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">recipe.css</p><pre>/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+/* body {
+    background-color: #FFFBEB;
+} */
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    /* color: #92400E; */
+}</pre><p>番茄炒蛋</p><p>材料</p><p>番茄 2 顆、蛋 3 顆、鹽少許</p><p>步驟</p><p>先炒蛋,再下番茄,最後調味。</p><p>◀ 背景變白:整條 body 規則被跳過</p><p>把整條 body { … } 規則從 /* 到 */ 包起來,三行都變成註解;背景立刻變回白色。想比較「有背景 / 沒背景」哪個好看?不用刪、不用重打,包起來看一眼,再拆掉。/* 和 */ 一定要在規則的外面成對出現。</p><p lang="en">Wrap the whole body { … } rule in /* */ — three lines become a comment and the background turns white. Want to compare with and without? No deleting: comment, look, uncomment.</p><p class="note">老師提示:說明「不用刪就能測」的價值:改到一半的規則保留原文,隨時可以復原。VS Code 快捷鍵 Ctrl + / 可以一鍵註解選取範圍(補充)。</p></details>
+</section>
+<section class="slide" id="s10" aria-label="10. 第 7 步:錯誤示範:// 在 CSS 不是註解">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 7 步:錯誤示範:// 在 CSS 不是註解</div></div>
+<div class="t fe vm" style="--x:0.6;--y:0.9;--w:9.5;--h:0.4;--fs:15;color:#E34F26;font-style:italic;"><div>Step 7: Wrong: // Is Not a CSS Comment</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:10;color:#AEB4C0;"><div>STEP <span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">7</span> / 7</div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t fz vm" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz vm" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>recipe.css</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 10, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>/* 美食社食譜頁樣式 2026 */</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>/* 作者:美食社</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;color:#7F8C9A;"><div>   最後修改:10/01 */</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>body {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>background-color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#FFFBEB</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.638;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.638;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h1 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.877;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.877;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#B91C1C</span><span style="color:#D4D4D4;">;</span><span style="color:#7F8C9A;"> /* 番茄紅 */</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.117;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.117;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="s" style="--x:1.02;--y:4.356;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.014) solid #3B3F2A;"></div>
+<div class="s" style="--x:1.02;--y:4.356;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.356;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.356;--w:5;--h:0.24;--fs:11.5;color:#F87171;"><div>// 步驟標題顏色</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.596;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.596;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>h2 {</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.835;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.835;--w:5;--h:0.24;--fs:11.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#92400E</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.075;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>13</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.075;--w:5;--h:0.24;--fs:11.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.014) solid #FBBF24;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  番茄炒蛋</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.css</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.html</div></div>
+<div class="s" style="--x:6.95;--y:2.5;--w:5.8;--h:3.5;background:#FFFBEB;border:calc(var(--u)*0.014) solid #FFFBEB;"></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.55;--fs:22;color:#B91C1C;font-weight:700;"><div>番茄炒蛋</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.32;--w:5.3;--h:0.42;--fs:17;color:#000000;font-weight:700;"><div>材料</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.78;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>番茄 2 顆、蛋 3 顆、鹽少許</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.2;--w:5.3;--h:0.42;--fs:17;color:#000000;font-weight:700;"><div>步驟</div></div>
+<div class="t ft vm" style="--x:7.2;--y:4.66;--w:5.3;--h:0.36;--fs:12;color:#000000;"><div>先炒蛋,再下番茄,最後調味。</div></div>
+<div class="s rr" style="--x:7.12;--y:3.3;--w:5.46;--h:0.46;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="s rr" style="--x:7.12;--y:4.18;--w:5.46;--h:0.46;border:calc(var(--u)*0.024) dashed #E34F26;--r:0.06;"></div>
+<div class="s rr" style="--x:7.2;--y:5;--w:5.3;--h:0.5;background:#FEF2F2;border:calc(var(--u)*0.014) solid #DC2626;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.3;--y:5;--w:5.1;--h:0.5;--fs:8.5;color:#DC2626;font-weight:700;"><div>F12 → Elements → Styles:<span style="color:#2B2F38;font-weight:400;">  h2 { color } 消失了;// 和下一行 h2 被黏成一個看不懂的選擇器 → 整條規則作廢</span></div></div>
+<div class="t fz ar vm" style="--x:7.2;--y:5.55;--w:5.3;--h:0.3;--fs:9;color:#E34F26;font-weight:700;"><div>◀ h2 又變黑了,但這次是「壞掉」不是「關掉」</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>先把第 5、6 步的註解拆掉復原,再故意在 h2 規則上面寫 // 步驟標題顏色。CSS 沒有 // 註解!瀏覽器把「// 步驟標題顏色 h2」當成一個選擇器,看不懂,整條 h2 規則跟著作廢,h2 變黑。同理,&lt;style&gt; 裡寫 &lt;!-- --&gt; 也不是 CSS 註解。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>Restore steps 5–6, then put // 步驟標題顏色 above the h2 rule. CSS has no // comments: the browser reads // … h2 as one broken selector and drops the whole rule — h2 turns black. &lt;!-- --&gt; inside &lt;style&gt; is wrong too.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>10</div></div>
+<button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+// 步驟標題顏色
+h2 {
+    color: #92400E;
+}" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="5.76" data-h="3.49" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;番茄炒蛋&lt;/title&gt;
+    &lt;style&gt;
+/* recipe.css */
+/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+// 步驟標題顏色
+h2 {
+    color: #92400E;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;番茄炒蛋&lt;/h1&gt;
+    &lt;h2&gt;材料&lt;/h2&gt;
+    &lt;p&gt;番茄 2 顆、蛋 3 顆、鹽少許&lt;/p&gt;
+    &lt;h2&gt;步驟&lt;/h2&gt;
+    &lt;p&gt;先炒蛋,再下番茄,最後調味。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</div></div>
+<div class="sbar"><span>10 / 15</span><button type="button" onclick="present(9)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 7 步:錯誤示範:// 在 CSS 不是註解</p><p lang="en">Step 7: Wrong: // Is Not a CSS Comment</p><p lang="en">STEP 7 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p lang="en">recipe.css</p><pre>/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+// 步驟標題顏色
+h2 {
+    color: #92400E;
+}</pre><p>番茄炒蛋</p><p>材料</p><p>番茄 2 顆、蛋 3 顆、鹽少許</p><p>步驟</p><p>先炒蛋,再下番茄,最後調味。</p><p>F12 → Elements → Styles:  h2 { color } 消失了;// 和下一行 h2 被黏成一個看不懂的選擇器 → 整條規則作廢</p><p>◀ h2 又變黑了,但這次是「壞掉」不是「關掉」</p><p>先把第 5、6 步的註解拆掉復原,再故意在 h2 規則上面寫 // 步驟標題顏色。CSS 沒有 // 註解!瀏覽器把「// 步驟標題顏色 h2」當成一個選擇器,看不懂,整條 h2 規則跟著作廢,h2 變黑。同理,&lt;style&gt; 裡寫 &lt;!-- --&gt; 也不是 CSS 註解。</p><p>Restore steps 5–6, then put // 步驟標題顏色 above the h2 rule. CSS has no // comments: the browser reads // … h2 as one broken selector and drops the whole rule — h2 turns black. &lt;!-- --&gt; inside &lt;style&gt; is wrong too.</p><p class="note">老師提示:JS 學過 // 的學生最容易犯。重點:壞掉的不只那一行,是「下一條規則」。&lt;!-- --&gt; 放在 .css 檔裡同樣會壞掉後面的規則(在 &lt;style&gt; 裡瀏覽器雖會容忍舊寫法,但不要依賴)。</p></details>
+</section>
+<section class="slide" id="s11" aria-label="11. 原理:HTML / CSS / JS 的註解各不同">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>原理:HTML / CSS / JS 的註解各不同</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#E34F26;font-style:italic;"><div>Comments in HTML, CSS and JavaScript Differ</div></div>
+<div class="t fz" style="--x:0.6;--y:1.8;--w:12.1;--h:0.62;--fs:12.5;color:#2B2F38;font-weight:700;"><div>三種語言、三種分工(01 講),註解符號也各自不同:HTML 用 &lt;!-- --&gt;,CSS 只有 /* */,JavaScript 有 // 和 /* */ 兩種。寫在哪個檔、哪個標籤裡,就用那個語言的註解。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.4;--w:12.1;--h:0.58;--fs:14;color:#6B7280;"><div>Three languages, three jobs, three comment styles: HTML &lt;!-- --&gt;, CSS only /* */, JavaScript // and /* */. Use the comment style of the language you are writing in.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>11</div></div>
+<table class="tb" style="--x:0.6;--y:3.05;--w:7.5;border-color:#E5E7EB;--bw:calc(var(--u)*0.01);--pad:calc(var(--u)*0.05);background:#FFFFFF"><colgroup><col style="width:calc(var(--u)*1.3)"><col style="width:calc(var(--u)*3)"><col style="width:calc(var(--u)*0.9)"><col style="width:calc(var(--u)*2.3)"></colgroup><tr style="height:calc(var(--u)*0.5)"><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.139);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">語言<span style="color:#D1D5DB;font-size:calc(var(--u)*0.118);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">  Language</span></td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.139);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">註解寫法<span style="color:#D1D5DB;font-size:calc(var(--u)*0.118);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">  Comment syntax</span></td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.139);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">可跨行?<br><span style="color:#D1D5DB;font-size:calc(var(--u)*0.118);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">Multi-line?</span></td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.139);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">寫在哪裡<span style="color:#D1D5DB;font-size:calc(var(--u)*0.118);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">  Where it goes</span></td></tr><tr style="height:calc(var(--u)*0.5)"><td style="background:#FFFFFF;color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.167);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">HTML</td><td style="background:#FFFFFF;color:#16A34A;font-weight:700;font-size:calc(var(--u)*0.167);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">&lt;!-- 說明 --&gt;</td><td style="background:#FFFFFF;color:#16A34A;font-weight:700;font-size:calc(var(--u)*0.153);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">YES</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.139);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">.html 的結構部分<br><span style="color:#6B7280;font-size:calc(var(--u)*0.118);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">the markup of an .html file</span></td></tr><tr style="height:calc(var(--u)*0.5)"><td style="background:#FFFFFF;color:#0EA5E9;font-weight:700;font-size:calc(var(--u)*0.167);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">CSS</td><td style="background:#FFFFFF;color:#16A34A;font-weight:700;font-size:calc(var(--u)*0.167);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">/* 說明 */   (只有這一種)</td><td style="background:#FFFFFF;color:#16A34A;font-weight:700;font-size:calc(var(--u)*0.153);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">YES</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.139);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">.css 檔、&lt;style&gt; 裡面<br><span style="color:#6B7280;font-size:calc(var(--u)*0.118);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">.css files, inside &lt;style&gt;</span></td></tr><tr style="height:calc(var(--u)*0.5)"><td style="background:#FFFFFF;color:#16A34A;font-weight:700;font-size:calc(var(--u)*0.167);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">JavaScript</td><td style="background:#FFFFFF;color:#16A34A;font-weight:700;font-size:calc(var(--u)*0.167);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">// 單行    /* 多行 */</td><td style="background:#FFFFFF;color:#16A34A;font-weight:700;font-size:calc(var(--u)*0.153);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">YES</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.139);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">.js 檔、&lt;script&gt; 裡面<br><span style="color:#6B7280;font-size:calc(var(--u)*0.118);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">.js files, inside &lt;script&gt;</span></td></tr><tr style="height:calc(var(--u)*0.5)"><td style="background:#FFFFFF;color:#DC2626;font-weight:700;font-size:calc(var(--u)*0.139);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">✗ CSS 裡<br><span style="color:#6B7280;font-size:calc(var(--u)*0.118);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">✗ in CSS</span></td><td style="background:#FFFFFF;color:#F87171;font-weight:700;font-size:calc(var(--u)*0.167);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">// 說明   &lt;!-- 說明 --&gt;</td><td style="background:#FFFFFF;color:#DC2626;font-weight:700;font-size:calc(var(--u)*0.153);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">NO</td><td style="background:#FFFFFF;color:#2B2F38;font-size:calc(var(--u)*0.139);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">不是註解,會壞掉下一條規則<br><span style="color:#6B7280;font-size:calc(var(--u)*0.118);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;">not a comment; breaks the next rule</span></td></tr></table>
+<div class="t fz vm" style="--x:0.6;--y:5.62;--w:7.5;--h:0.3;--fs:10;color:#6B7280;"><div>同一個網頁裡三種語言各管各的,註解符號也「各講各的話」。</div></div>
+<div class="s rr" style="--x:8.4;--y:3.05;--w:4.3;--h:2.9;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz vm" style="--x:8.6;--y:3.12;--w:4;--h:0.35;--fs:13;color:#E34F26;font-weight:700;"><div>CSS 註解的四個好用途</div></div>
+<div class="s rr" style="--x:8.6;--y:3.61;--w:1.15;--h:0.4;background:#16A34A;border:calc(var(--u)*0.014) solid #16A34A;--r:0.08;"></div>
+<div class="t fz ac vm" style="--x:8.6;--y:3.61;--w:1.15;--h:0.4;--fs:10;color:#FFFFFF;font-weight:700;"><div>標題</div></div>
+<div class="t fm vm" style="--x:9.85;--y:3.55;--w:2.8;--h:0.52;--fs:10;color:#2B2F38;"><div>/* 首頁樣式 */ 每個檔第一行</div></div>
+<div class="s rr" style="--x:8.6;--y:4.19;--w:1.15;--h:0.4;background:#0EA5E9;border:calc(var(--u)*0.014) solid #0EA5E9;--r:0.08;"></div>
+<div class="t fz ac vm" style="--x:8.6;--y:4.19;--w:1.15;--h:0.4;--fs:10;color:#FFFFFF;font-weight:700;"><div>說明</div></div>
+<div class="t fm vm" style="--x:9.85;--y:4.13;--w:2.8;--h:0.52;--fs:10;color:#2B2F38;"><div>color: #B91C1C; /* 番茄紅 */</div></div>
+<div class="s rr" style="--x:8.6;--y:4.77;--w:1.15;--h:0.4;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;--r:0.08;"></div>
+<div class="t fz ac vm" style="--x:8.6;--y:4.77;--w:1.15;--h:0.4;--fs:10;color:#FFFFFF;font-weight:700;"><div>暫時關掉</div></div>
+<div class="t fm vm" style="--x:9.85;--y:4.71;--w:2.8;--h:0.52;--fs:10;color:#2B2F38;"><div>/* color: …; */ 除錯用</div></div>
+<div class="s rr" style="--x:8.6;--y:5.35;--w:1.15;--h:0.4;background:#8B5CF6;border:calc(var(--u)*0.014) solid #8B5CF6;--r:0.08;"></div>
+<div class="t fz ac vm" style="--x:8.6;--y:5.35;--w:1.15;--h:0.4;--fs:10;color:#FFFFFF;font-weight:700;"><div>TODO</div></div>
+<div class="t fm vm" style="--x:9.85;--y:5.29;--w:2.8;--h:0.52;--fs:10;color:#2B2F38;"><div>/* TODO: 手機版還沒調 */</div></div>
+<div class="s rr" style="--x:0.6;--y:6.12;--w:12.1;--h:1.08;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.15;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>口訣:斜線星號開、星號斜線關(/* … */)。CSS 沒有第二種註解;看到 // 或 &lt;!-- 出現在 CSS 裡,就是 bug。(補充)交作業前把「暫時關掉」的註解清乾淨,只留標題、說明和 TODO。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.64;--w:11.7;--h:0.54;--fs:14;color:#6B7280;"><div>Slash-star opens, star-slash closes. CSS has exactly one comment style; // or &lt;!-- inside CSS is a bug. Before handing in, remove commented-out code and keep only useful notes.</div></div>
+</div></div>
+<div class="sbar"><span>11 / 15</span><button type="button" onclick="present(10)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>原理:HTML / CSS / JS 的註解各不同</p><p lang="en">Comments in HTML, CSS and JavaScript Differ</p><p>三種語言、三種分工(01 講),註解符號也各自不同:HTML 用 &lt;!-- --&gt;,CSS 只有 /* */,JavaScript 有 // 和 /* */ 兩種。寫在哪個檔、哪個標籤裡,就用那個語言的註解。</p><p lang="en">Three languages, three jobs, three comment styles: HTML &lt;!-- --&gt;, CSS only /* */, JavaScript // and /* */. Use the comment style of the language you are writing in.</p><table><tr><td>語言  Language</td><td>註解寫法  Comment syntax</td><td>可跨行? Multi-line?</td><td>寫在哪裡  Where it goes</td></tr><tr><td>HTML</td><td>&lt;!-- 說明 --&gt;</td><td>YES</td><td>.html 的結構部分 the markup of an .html file</td></tr><tr><td>CSS</td><td>/* 說明 */   (只有這一種)</td><td>YES</td><td>.css 檔、&lt;style&gt; 裡面 .css files, inside &lt;style&gt;</td></tr><tr><td>JavaScript</td><td>// 單行    /* 多行 */</td><td>YES</td><td>.js 檔、&lt;script&gt; 裡面 .js files, inside &lt;script&gt;</td></tr><tr><td>✗ CSS 裡 ✗ in CSS</td><td>// 說明   &lt;!-- 說明 --&gt;</td><td>NO</td><td>不是註解,會壞掉下一條規則 not a comment; breaks the next rule</td></tr></table><p>同一個網頁裡三種語言各管各的,註解符號也「各講各的話」。</p><p>CSS 註解的四個好用途</p><p>標題</p><p><code>/* 首頁樣式 */ 每個檔第一行</code></p><p>說明</p><p><code>color: #B91C1C; /* 番茄紅 */</code></p><p>暫時關掉</p><p><code>/* color: …; */ 除錯用</code></p><p>TODO</p><p><code>/* TODO: 手機版還沒調 */</code></p><p>口訣:斜線星號開、星號斜線關(/* … */)。CSS 沒有第二種註解;看到 // 或 &lt;!-- 出現在 CSS 裡,就是 bug。(補充)交作業前把「暫時關掉」的註解清乾淨,只留標題、說明和 TODO。</p><p lang="en">Slash-star opens, star-slash closes. CSS has exactly one comment style; // or &lt;!-- inside CSS is a bug. Before handing in, remove commented-out code and keep only useful notes.</p><p class="note">老師提示:整理頁。請學生回答:在 &lt;style&gt; 裡該用哪個?在 &lt;script&gt; 裡呢?在 .css 檔裡呢?</p></details>
+</section>
+<section class="slide" id="s12" aria-label="12. 完成!有註解的 recipe.css">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>完成!有註解的 recipe.css</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#E34F26;font-style:italic;"><div>Done! A Well-commented recipe.css</div></div>
+<div class="s rr" style="--x:0.6;--y:1.75;--w:4.7;--h:5.1;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.75;--w:4.7;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:1.15;--y:1.75;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:1.15;--y:1.75;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.75;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.75;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>recipe.html</div></div>
+<div class="s" style="--x:0.6;--y:2.17;--w:0.42;--h:4.38;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.3;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.8;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.3;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.8;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.3;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:6.55;--w:4.7;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:6.55;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:2.1;--y:6.55;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 12, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.3;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.3;--w:3.6;--h:0.198;--fs:9.5;color:#6A9955;"><div>⋯ 按 ! 產生的開頭(到 &lt;meta&gt;)已折疊 ⋯</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.498;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.498;--w:3.6;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">title</span>&gt;<span style="color:#D4D4D4;">番茄炒蛋</span>&lt;/<span style="color:#569CD6;">title</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.696;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.696;--w:3.6;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">link</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">rel</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;stylesheet&quot;</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">href</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;recipe.css&quot;</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.894;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.894;--w:3.6;--h:0.198;--fs:9.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">head</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.092;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.092;--w:3.6;--h:0.198;--fs:9.5;color:#808080;"><div>&lt;<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.29;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.29;--w:3.6;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">h1</span>&gt;<span style="color:#D4D4D4;">番茄炒蛋</span>&lt;/<span style="color:#569CD6;">h1</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.487;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.487;--w:3.6;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">h2</span>&gt;<span style="color:#D4D4D4;">材料</span>&lt;/<span style="color:#569CD6;">h2</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.685;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.685;--w:3.6;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">番茄 2 顆、蛋 3 顆、鹽少許</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.883;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.883;--w:3.6;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">h2</span>&gt;<span style="color:#D4D4D4;">步驟</span>&lt;/<span style="color:#569CD6;">h2</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.081;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.081;--w:3.6;--h:0.198;--fs:9.5;color:#808080;"><div><span style="color:#D4D4D4;">    </span>&lt;<span style="color:#569CD6;">p</span>&gt;<span style="color:#D4D4D4;">先炒蛋,再下番茄,最後調味。</span>&lt;/<span style="color:#569CD6;">p</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.279;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.279;--w:3.6;--h:0.198;--fs:9.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">body</span>&gt;</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.477;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.477;--w:3.6;--h:0.198;--fs:9.5;color:#808080;"><div>&lt;/<span style="color:#569CD6;">html</span>&gt;</div></div>
+<div class="s rr" style="--x:5.45;--y:1.75;--w:3.6;--h:5.1;background:#1E1E1E;border:calc(var(--u)*0.014) solid #3C3C3C;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:5.45;--y:1.75;--w:3.6;--h:0.42;background:#252526;border:calc(var(--u)*0.014) solid #252526;"></div>
+<div class="s" style="--x:6;--y:1.75;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;"></div>
+<div class="s" style="--x:6;--y:1.75;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t ns fm vm" style="--x:6.07;--y:1.75;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:6.42;--y:1.75;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>recipe.css</div></div>
+<div class="s" style="--x:5.45;--y:2.17;--w:0.42;--h:4.38;background:#333333;border:calc(var(--u)*0.014) solid #333333;"></div>
+<div class="t ns fe ac vm" style="--x:5.45;--y:2.3;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:5.45;--y:2.8;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:5.45;--y:3.3;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:5.45;--y:3.8;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:5.45;--y:4.3;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:5.45;--y:6.55;--w:3.6;--h:0.3;background:#007ACC;border:calc(var(--u)*0.014) solid #007ACC;"></div>
+<div class="t ns fe vm" style="--x:5.6;--y:6.55;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:5.85;--y:6.55;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 12, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:5.95;--y:2.3;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:6.43;--y:2.3;--w:2.5;--h:0.198;--fs:9.5;color:#7F8C9A;"><div>/* 美食社食譜頁樣式 2026 */</div></div>
+<div class="t ns fm ar vm" style="--x:5.95;--y:2.498;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:6.43;--y:2.498;--w:2.5;--h:0.198;--fs:9.5;color:#7F8C9A;"><div>/* 作者:美食社</div></div>
+<div class="t ns fm ar vm" style="--x:5.95;--y:2.696;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:6.43;--y:2.696;--w:2.5;--h:0.198;--fs:9.5;color:#7F8C9A;"><div>   最後修改:10/01 */</div></div>
+<div class="t ns fm ar vm" style="--x:5.95;--y:2.894;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:6.43;--y:2.894;--w:2.5;--h:0.198;--fs:9.5;color:#FBBF24;font-weight:700;"><div>body {</div></div>
+<div class="t ns fm ar vm" style="--x:5.95;--y:3.092;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:6.43;--y:3.092;--w:2.5;--h:0.198;--fs:9.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>background-color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#FFFBEB</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:5.95;--y:3.29;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:6.43;--y:3.29;--w:2.5;--h:0.198;--fs:9.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:5.95;--y:3.487;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:6.43;--y:3.487;--w:2.5;--h:0.198;--fs:9.5;color:#FBBF24;font-weight:700;"><div>h1 {</div></div>
+<div class="t ns fm ar vm" style="--x:5.95;--y:3.685;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:6.43;--y:3.685;--w:2.5;--h:0.198;--fs:9.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#B91C1C</span><span style="color:#D4D4D4;">;</span><span style="color:#7F8C9A;"> /* 番茄紅 */</span></div></div>
+<div class="t ns fm ar vm" style="--x:5.95;--y:3.883;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:6.43;--y:3.883;--w:2.5;--h:0.198;--fs:9.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="t ns fm ar vm" style="--x:5.95;--y:4.081;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:6.43;--y:4.081;--w:2.5;--h:0.198;--fs:9.5;color:#FBBF24;font-weight:700;"><div>h2 {</div></div>
+<div class="t ns fm ar vm" style="--x:5.95;--y:4.279;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:6.43;--y:4.279;--w:2.5;--h:0.198;--fs:9.5;color:#C4B5FD;"><div><span style="color:#D4D4D4;">    </span>color<span style="color:#D4D4D4;">: </span><span style="color:#A5D6A7;">#92400E</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:5.95;--y:4.477;--w:0.4;--h:0.198;--fs:8;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:6.43;--y:4.477;--w:2.5;--h:0.198;--fs:9.5;color:#FBBF24;font-weight:700;"><div>}</div></div>
+<div class="s rr" style="--x:9.2;--y:1.75;--w:3.55;--h:5.1;background:#FFFFFF;border:calc(var(--u)*0.014) solid #C8CCD2;--r:0.08;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:9.2;--y:1.75;--w:3.55;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.014) solid #DEE1E6;"></div>
+<div class="s rr" style="--x:9.35;--y:1.82;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.014) solid #FFFFFF;--r:0.06;"></div>
+<div class="t fz vm" style="--x:9.45;--y:1.82;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  番茄炒蛋</div></div>
+<div class="t fe vm" style="--x:11.45;--y:1.82;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:9.2;--y:2.17;--w:3.55;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.014) solid #E0E0E0;"></div>
+<div class="t fe vm" style="--x:9.32;--y:2.17;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:10.2;--y:2.23;--w:2.4;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.014) solid #E0E0E0;--r:0.14;"></div>
+<div class="t fe vm" style="--x:10.35;--y:2.23;--w:2.15;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/recipe.html</div></div>
+<div class="s" style="--x:9.2;--y:2.6;--w:3.55;--h:4.25;background:#FFFBEB;border:calc(var(--u)*0.014) solid #FFFBEB;"></div>
+<div class="t ft vm" style="--x:9.45;--y:2.8;--w:3.05;--h:0.55;--fs:22;color:#B91C1C;font-weight:700;"><div>番茄炒蛋</div></div>
+<div class="t ft vm" style="--x:9.45;--y:3.42;--w:3.05;--h:0.42;--fs:17;color:#92400E;font-weight:700;"><div>材料</div></div>
+<div class="t ft vm" style="--x:9.45;--y:3.88;--w:3.05;--h:0.36;--fs:12;color:#000000;"><div>番茄 2 顆、蛋 3 顆、鹽少許</div></div>
+<div class="t ft vm" style="--x:9.45;--y:4.3;--w:3.05;--h:0.42;--fs:17;color:#92400E;font-weight:700;"><div>步驟</div></div>
+<div class="t ft vm" style="--x:9.45;--y:4.76;--w:3.05;--h:0.36;--fs:12;color:#000000;"><div>先炒蛋,再下番茄,最後調味。</div></div>
+<div class="t fz ar vm" style="--x:9.45;--y:6;--w:3.05;--h:0.6;--fs:9;color:#E34F26;font-weight:700;"><div>◀ 畫面和第 1 步一模一樣;
+差別是一個月後還看得懂</div></div>
+<div class="t fz vm" style="--x:0.6;--y:6.95;--w:12.1;--h:0.35;--fs:12;color:#6B7280;"><div>recipe.html 負責結構、recipe.css 負責外觀;三個註解(標題、多行、宣告後面)全部給人看,瀏覽器一個都不理。 Comments are for people, not the browser.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>12</div></div>
+<button class="cp" style="left:calc(var(--u)*3.85);top:calc(var(--u)*1.825);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;番茄炒蛋&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;recipe.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;番茄炒蛋&lt;/h1&gt;
+    &lt;h2&gt;材料&lt;/h2&gt;
+    &lt;p&gt;番茄 2 顆、蛋 3 顆、鹽少許&lt;/p&gt;
+    &lt;h2&gt;步驟&lt;/h2&gt;
+    &lt;p&gt;先炒蛋,再下番茄,最後調味。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="cp" style="left:calc(var(--u)*7.6);top:calc(var(--u)*1.825);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    color: #92400E;
+}" onclick="copyCode(this)">⧉ 複製程式碼</button>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.61);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.118);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button>
+<iframe class="lf" style="left:calc(var(--u)*9.22);top:calc(var(--u)*2.59);width:calc(var(--u)*3.51);height:calc(var(--u)*4.24);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽 Live preview" data-w="3.51" data-h="4.24" data-src="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;番茄炒蛋&lt;/title&gt;
+    &lt;style&gt;
+/* recipe.css */
+/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+// 步驟標題顏色
+h2 {
+    color: #92400E;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;番茄炒蛋&lt;/h1&gt;
+    &lt;h2&gt;材料&lt;/h2&gt;
+    &lt;p&gt;番茄 2 顆、蛋 3 顆、鹽少許&lt;/p&gt;
+    &lt;h2&gt;步驟&lt;/h2&gt;
+    &lt;p&gt;先炒蛋,再下番茄,最後調味。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</div></div>
+<div class="sbar"><span>12 / 15</span><button type="button" onclick="present(11)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>完成!有註解的 recipe.css</p><p lang="en">Done! A Well-commented recipe.css</p><p lang="en">recipe.html</p><pre>⋯ 按 ! 產生的開頭(到 &lt;meta&gt;)已折疊 ⋯
+    &lt;title&gt;番茄炒蛋&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;recipe.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;番茄炒蛋&lt;/h1&gt;
+    &lt;h2&gt;材料&lt;/h2&gt;
+    &lt;p&gt;番茄 2 顆、蛋 3 顆、鹽少許&lt;/p&gt;
+    &lt;h2&gt;步驟&lt;/h2&gt;
+    &lt;p&gt;先炒蛋,再下番茄,最後調味。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><p lang="en">recipe.css</p><pre>/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    color: #92400E;
+}</pre><p>番茄炒蛋</p><p>材料</p><p>番茄 2 顆、蛋 3 顆、鹽少許</p><p>步驟</p><p>先炒蛋,再下番茄,最後調味。</p><p>◀ 畫面和第 1 步一模一樣;
+差別是一個月後還看得懂</p><p>recipe.html 負責結構、recipe.css 負責外觀;三個註解(標題、多行、宣告後面)全部給人看,瀏覽器一個都不理。 Comments are for people, not the browser.</p><p class="note">老師提示:完成頁。第 5、6、7 步的實驗都已復原;留下的是三個「有用」的註解。可以請學生比較:有註解和沒註解的檔案,哪一個一個月後還看得懂?</p></details>
+</section>
+<section class="slide" id="s13" aria-label="13. 原理:三個最常見的錯誤">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>原理:三個最常見的錯誤</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#E34F26;font-style:italic;"><div>Three Common Mistakes</div></div>
+<div class="t fz" style="--x:0.6;--y:1.8;--w:12.1;--h:0.62;--fs:12.5;color:#2B2F38;font-weight:700;"><div>註解寫錯,症狀通常是「後面的規則莫名失效」。F12 → Elements → Styles:找不到那條規則、或整段被劃掉,就回頭檢查 /* 和 */。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.4;--w:12.1;--h:0.58;--fs:14;color:#6B7280;"><div>A broken comment usually shows up as later rules silently failing. In DevTools → Elements → Styles, a missing or struck-through rule means: check your /* and */.</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>13</div></div>
+<div class="s rr" style="--x:0.6;--y:3.05;--w:12.1;--h:1.2;background:#FBE9E3;border:calc(var(--u)*0.014) solid #FBE9E3;--r:0.12;"></div>
+<div class="s ov" style="--x:0.8;--y:3.37;--w:0.55;--h:0.55;background:#DC2626;border:calc(var(--u)*0.014) solid #DC2626;"></div>
+<div class="t fe ac vm" style="--x:0.8;--y:3.37;--w:0.55;--h:0.55;--fs:15;color:#FFFFFF;font-weight:700;"><div>1</div></div>
+<div class="t fz vm" style="--x:1.55;--y:3.15;--w:3.4;--h:0.45;--fs:14;color:#1F2430;font-weight:700;"><div>用 // 當註解</div></div>
+<div class="t fe vm" style="--x:1.55;--y:3.57;--w:3.5;--h:0.34;--fs:12;color:#6B7280;"><div>Using // as a comment</div></div>
+<div class="s rr" style="--x:5.1;--y:3.2;--w:4.5;--h:0.9;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;--r:0.06;"></div>
+<div class="t ns fm vm" style="--x:5.25;--y:3.2;--w:4.3;--h:0.9;--fs:9.5;color:#F87171;"><div>// 步驟標題顏色
+<span style="color:#6A9955;">h2 { color: #92400E; }  ← 整條 h2 跟著作廢</span></div></div>
+<div class="t fz vm" style="--x:9.8;--y:3.2;--w:2.8;--h:0.5;--fs:11;color:#2B2F38;font-weight:700;"><div>CSS 只有 /* */。</div></div>
+<div class="t fe" style="--x:9.8;--y:3.67;--w:2.85;--h:0.5;--fs:11.5;color:#6B7280;"><div>CSS has only /* */.</div></div>
+<div class="s rr" style="--x:0.6;--y:4.37;--w:12.1;--h:1.2;background:#F4F5F7;border:calc(var(--u)*0.014) solid #F4F5F7;--r:0.12;"></div>
+<div class="s ov" style="--x:0.8;--y:4.69;--w:0.55;--h:0.55;background:#DC2626;border:calc(var(--u)*0.014) solid #DC2626;"></div>
+<div class="t fe ac vm" style="--x:0.8;--y:4.69;--w:0.55;--h:0.55;--fs:15;color:#FFFFFF;font-weight:700;"><div>2</div></div>
+<div class="t fz vm" style="--x:1.55;--y:4.47;--w:3.4;--h:0.45;--fs:14;color:#1F2430;font-weight:700;"><div>忘了關 */</div></div>
+<div class="t fe vm" style="--x:1.55;--y:4.89;--w:3.5;--h:0.34;--fs:12;color:#6B7280;"><div>Unclosed */</div></div>
+<div class="s rr" style="--x:5.1;--y:4.52;--w:4.5;--h:0.9;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;--r:0.06;"></div>
+<div class="t ns fm vm" style="--x:5.25;--y:4.52;--w:4.3;--h:0.9;--fs:9.5;color:#F87171;"><div>/* 作者:美食社
+<span style="color:#6A9955;">h1 { … } h2 { … }  ← 全部變成註解,樣式消失</span></div></div>
+<div class="t fz vm" style="--x:9.8;--y:4.52;--w:2.8;--h:0.5;--fs:11;color:#2B2F38;font-weight:700;"><div>開一次就要關一次。</div></div>
+<div class="t fe" style="--x:9.8;--y:4.99;--w:2.85;--h:0.5;--fs:11.5;color:#6B7280;"><div>Every /* needs its */.</div></div>
+<div class="s rr" style="--x:0.6;--y:5.69;--w:12.1;--h:1.2;background:#F4F5F7;border:calc(var(--u)*0.014) solid #F4F5F7;--r:0.12;"></div>
+<div class="s ov" style="--x:0.8;--y:6.01;--w:0.55;--h:0.55;background:#DC2626;border:calc(var(--u)*0.014) solid #DC2626;"></div>
+<div class="t fe ac vm" style="--x:0.8;--y:6.01;--w:0.55;--h:0.55;--fs:15;color:#FFFFFF;font-weight:700;"><div>3</div></div>
+<div class="t fz vm" style="--x:1.55;--y:5.79;--w:3.4;--h:0.45;--fs:14;color:#1F2430;font-weight:700;"><div>註解裡再放 /*</div></div>
+<div class="t fe vm" style="--x:1.55;--y:6.21;--w:3.5;--h:0.34;--fs:12;color:#6B7280;"><div>Nested /* inside a comment</div></div>
+<div class="s rr" style="--x:5.1;--y:5.84;--w:4.5;--h:0.9;background:#1E1E1E;border:calc(var(--u)*0.014) solid #1E1E1E;--r:0.06;"></div>
+<div class="t ns fm vm" style="--x:5.25;--y:5.84;--w:4.3;--h:0.9;--fs:9.5;color:#F87171;"><div>/* 舊的 /* 番茄紅 */ 色碼 */
+<span style="color:#6A9955;">  ← 第一個 */ 就結束了,後面「色碼 */」變成錯誤</span></div></div>
+<div class="t fz vm" style="--x:9.8;--y:5.84;--w:2.8;--h:0.5;--fs:11;color:#2B2F38;font-weight:700;"><div>註解不能巢狀。</div></div>
+<div class="t fe" style="--x:9.8;--y:6.31;--w:2.85;--h:0.5;--fs:11.5;color:#6B7280;"><div>Comments do not nest.</div></div>
+<div class="t fz vm" style="--x:0.6;--y:7;--w:12.1;--h:0.3;--fs:10;color:#E34F26;"><div>除錯順序:後面規則全失效 → 找沒關的 */;某一條失效 → 看它上面有沒有 //;F12 Styles 面板看規則在不在。</div></div>
+</div></div>
+<div class="sbar"><span>13 / 15</span><button type="button" onclick="present(12)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>原理:三個最常見的錯誤</p><p lang="en">Three Common Mistakes</p><p>註解寫錯,症狀通常是「後面的規則莫名失效」。F12 → Elements → Styles:找不到那條規則、或整段被劃掉,就回頭檢查 /* 和 */。</p><p lang="en">A broken comment usually shows up as later rules silently failing. In DevTools → Elements → Styles, a missing or struck-through rule means: check your /* and */.</p><p>1</p><p>用 // 當註解</p><p lang="en">Using // as a comment</p><pre>// 步驟標題顏色
+h2 { color: #92400E; }  ← 整條 h2 跟著作廢</pre><p>CSS 只有 /* */。</p><p lang="en">CSS has only /* */.</p><p>2</p><p>忘了關 */</p><p lang="en">Unclosed */</p><pre>/* 作者:美食社
+h1 { … } h2 { … }  ← 全部變成註解,樣式消失</pre><p>開一次就要關一次。</p><p lang="en">Every /* needs its */.</p><p>3</p><p>註解裡再放 /*</p><p lang="en">Nested /* inside a comment</p><pre>/* 舊的 /* 番茄紅 */ 色碼 */
+  ← 第一個 */ 就結束了,後面「色碼 */」變成錯誤</pre><p>註解不能巢狀。</p><p lang="en">Comments do not nest.</p><p>除錯順序:後面規則全失效 → 找沒關的 */;某一條失效 → 看它上面有沒有 //;F12 Styles 面板看規則在不在。</p><p class="note">老師提示:三個都可以現場示範。第 2 個最震撼:一個 */ 沒關,整個檔案下半部樣式全消失。第 3 個常發生在「註解掉一段已經有註解的程式碼」時。</p></details>
+</section>
+<section class="slide" id="s14" aria-label="14. 重點整理">
+<div class="wrap"><div class="canvas" style="background:#1F2430">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#FFFFFF;font-weight:700;"><div>重點整理</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#C9CDD6;font-style:italic;"><div>Summary</div></div>
+<div class="s rr" style="--x:0.6;--y:1.9;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.014) solid #2A3040;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:2.035;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:2.035;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>/* */</div></div>
+<div class="t fz vm" style="--x:2.95;--y:1.96;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>CSS 註解唯一的寫法:斜線星號開、星號斜線關</div></div>
+<div class="t fe vm" style="--x:2.95;--y:2.26;--w:9.6;--h:0.324;--fs:14;color:#AEB4C0;"><div>The only CSS comment syntax</div></div>
+<div class="s rr" style="--x:0.6;--y:2.72;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.014) solid #2A3040;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:2.855;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:2.855;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>瀏覽器忽略</div></div>
+<div class="t fz vm" style="--x:2.95;--y:2.78;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>註解對畫面 0 影響;是寫給人看的筆記</div></div>
+<div class="t fe vm" style="--x:2.95;--y:3.08;--w:9.6;--h:0.324;--fs:14;color:#AEB4C0;"><div>Ignored by the browser; notes for people</div></div>
+<div class="s rr" style="--x:0.6;--y:3.54;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.014) solid #2A3040;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:3.675;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:3.675;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>放哪都行</div></div>
+<div class="t fz vm" style="--x:2.95;--y:3.6;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>獨立一行、宣告後面、跨好幾行都可以</div></div>
+<div class="t fe vm" style="--x:2.95;--y:3.9;--w:9.6;--h:0.324;--fs:14;color:#AEB4C0;"><div>Own line, after a declaration, or multi-line</div></div>
+<div class="s rr" style="--x:0.6;--y:4.36;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.014) solid #2A3040;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:4.495;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:4.495;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>暫時關掉</div></div>
+<div class="t fz vm" style="--x:2.95;--y:4.42;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>包住宣告或整條規則來除錯,不用刪就能測</div></div>
+<div class="t fe vm" style="--x:2.95;--y:4.72;--w:9.6;--h:0.324;--fs:14;color:#AEB4C0;"><div>Comment out to debug without deleting</div></div>
+<div class="s rr" style="--x:0.6;--y:5.18;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.014) solid #2A3040;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:5.315;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:5.315;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>// 不是註解</div></div>
+<div class="t fz vm" style="--x:2.95;--y:5.24;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>// 和 &lt;!-- --&gt; 放進 CSS 會壞掉下一條規則</div></div>
+<div class="t fe vm" style="--x:2.95;--y:5.54;--w:9.6;--h:0.324;--fs:14;color:#AEB4C0;"><div>// and &lt;!-- --&gt; break CSS</div></div>
+<div class="s rr" style="--x:0.6;--y:6;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.014) solid #2A3040;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:6.135;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:6.135;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>開一次關一次</div></div>
+<div class="t fz vm" style="--x:2.95;--y:6.06;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>忘了 */ 後面全消失;註解不能巢狀</div></div>
+<div class="t fe vm" style="--x:2.95;--y:6.36;--w:9.6;--h:0.324;--fs:14;color:#AEB4C0;"><div>Unclosed */ eats the rest; no nesting</div></div>
+<div class="t fz vm" style="--x:0.6;--y:6.85;--w:12.1;--h:0.4;--fs:10;color:#AEB4C0;"><div>來源:W3Schools CSS Comments;範例「美食社食譜頁:番茄炒蛋」為本教材自編 ▶ 下一講:06 顏色</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>14</div></div>
+</div></div>
+<div class="sbar"><span>14 / 15</span><button type="button" onclick="present(13)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>重點整理</p><p lang="en">Summary</p><p>CSS 註解唯一的寫法:斜線星號開、星號斜線關</p><p lang="en">The only CSS comment syntax</p><p><code>瀏覽器忽略</code></p><p>註解對畫面 0 影響;是寫給人看的筆記</p><p lang="en">Ignored by the browser; notes for people</p><p><code>放哪都行</code></p><p>獨立一行、宣告後面、跨好幾行都可以</p><p lang="en">Own line, after a declaration, or multi-line</p><p><code>暫時關掉</code></p><p>包住宣告或整條規則來除錯,不用刪就能測</p><p lang="en">Comment out to debug without deleting</p><p><code>// 不是註解</code></p><p>// 和 &lt;!-- --&gt; 放進 CSS 會壞掉下一條規則</p><p lang="en">// and &lt;!-- --&gt; break CSS</p><p><code>開一次關一次</code></p><p>忘了 */ 後面全消失;註解不能巢狀</p><p lang="en">Unclosed */ eats the rest; no nesting</p><p>來源:W3Schools CSS Comments;範例「美食社食譜頁:番茄炒蛋」為本教材自編 ▶ 下一講:06 顏色</p><p class="note">老師提示:下一講:06 顏色(color 的寫法:名稱、#RGB、rgb()、hsl())。</p></details>
+</section>
+<section class="slide" id="s15" aria-label="15. 課堂練習">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz vm" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>課堂練習</div></div>
+<div class="t fe vm" style="--x:0.6;--y:1.15;--w:12;--h:0.5;--fs:20;color:#E34F26;font-style:italic;"><div>Try It Yourself</div></div>
+<div class="t fz vm" style="--x:0.6;--y:1.85;--w:6.4;--h:0.5;--fs:16;color:#2B2F38;font-weight:700;"><div>幫你自己的食譜頁 CSS 加註解</div></div>
+<div class="t fe vm" style="--x:0.6;--y:2.35;--w:6.4;--h:0.4;--fs:14;color:#6B7280;"><div>Comment your own recipe stylesheet</div></div>
+<div class="s ov" style="--x:0.6;--y:3.06;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:3.06;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>1</div></div>
+<div class="t fz vm" style="--x:1.25;--y:3;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>新建 recipe.css,第 1 行寫標題註解</div></div>
+<div class="t fe vm" style="--x:1.25;--y:3.31;--w:5.9;--h:0.3;--fs:13;color:#6B7280;"><div>Create recipe.css; line 1 is a title comment</div></div>
+<div class="s ov" style="--x:0.6;--y:3.76;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:3.76;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>2</div></div>
+<div class="t fz vm" style="--x:1.25;--y:3.7;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>在每個色碼後面加 /* 顏色名字 */</div></div>
+<div class="t fe vm" style="--x:1.25;--y:4.01;--w:5.9;--h:0.3;--fs:13;color:#6B7280;"><div>Add /* colour name */ after each hex code</div></div>
+<div class="s ov" style="--x:0.6;--y:4.46;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:4.46;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>3</div></div>
+<div class="t fz vm" style="--x:1.25;--y:4.4;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>加一段多行註解:作者、日期</div></div>
+<div class="t fe vm" style="--x:1.25;--y:4.71;--w:5.9;--h:0.3;--fs:13;color:#6B7280;"><div>Add a multi-line comment: author, date</div></div>
+<div class="s ov" style="--x:0.6;--y:5.16;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.014) solid #E34F26;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:5.16;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>4</div></div>
+<div class="t fz vm" style="--x:1.25;--y:5.1;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>用 /* */ 關掉一個宣告,看畫面變化再復原</div></div>
+<div class="t fe vm" style="--x:1.25;--y:5.41;--w:5.9;--h:0.3;--fs:13;color:#6B7280;"><div>Comment out one declaration, watch, restore</div></div>
+<div class="s ov" style="--x:0.6;--y:5.86;--w:0.48;--h:0.48;background:#1F2430;border:calc(var(--u)*0.014) solid #1F2430;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:5.86;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>5</div></div>
+<div class="t fz vm" style="--x:1.25;--y:5.8;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>故意寫 // 註解,F12 看哪條規則消失了</div></div>
+<div class="t fe vm" style="--x:1.25;--y:6.11;--w:5.9;--h:0.3;--fs:13;color:#6B7280;"><div>Write a // comment on purpose; find the lost rule in F12</div></div>
+<div class="s rr" style="--x:7.4;--y:1.85;--w:5.35;--h:4.9;background:#282C34;border:calc(var(--u)*0.014) solid #282C34;--r:0.12;box-shadow:calc(var(--u)*0) calc(var(--u)*0.028) calc(var(--u)*0.083) rgba(0,0,0,0.25);"></div>
+<div class="s ov" style="--x:7.6;--y:2.03;--w:0.13;--h:0.13;background:#FF5F56;border:calc(var(--u)*0.014) solid #FF5F56;"></div>
+<div class="s ov" style="--x:7.82;--y:2.03;--w:0.13;--h:0.13;background:#FFBD2E;border:calc(var(--u)*0.014) solid #FFBD2E;"></div>
+<div class="s ov" style="--x:8.04;--y:2.03;--w:0.13;--h:0.13;background:#27C93F;border:calc(var(--u)*0.014) solid #27C93F;"></div>
+<div class="t fm" style="--x:7.7;--y:2.35;--w:4.75;--h:4.25;--fs:12.5;color:#6A9955;line-height:1.38;"><div>/* recipe.css */
+/* ________ 食譜頁樣式 */
+/* 作者:________
+   最後修改:____ */
+<span style="color:#FBBF24;">body {</span>
+<span style="color:#C4B5FD;">    background-color: #______; /* ____ */</span>
+<span style="color:#FBBF24;">}</span>
+<span style="color:#FBBF24;">h1 {</span>
+<span style="color:#C4B5FD;">    color: #______; /* ____ */</span>
+<span style="color:#FBBF24;">}</span>
+<span style="color:#FBBF24;">h2 {</span>
+<span style="color:#7F8C9A;">    /* color: #______; */  ← 暫時關掉</span>
+<span style="color:#FBBF24;">}</span></div></div>
+<div class="t fz vm" style="--x:0.6;--y:6.95;--w:11;--h:0.35;--fs:10;color:#6B7280;"><div>參考資料 Reference:W3Schools CSS Comments — https://www.w3schools.com/css/css_comments.asp</div></div>
+<div class="t fe ar vm" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>15</div></div>
+</div></div>
+<div class="sbar"><span>15 / 15</span><button type="button" onclick="present(14)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>課堂練習</p><p lang="en">Try It Yourself</p><p>幫你自己的食譜頁 CSS 加註解</p><p lang="en">Comment your own recipe stylesheet</p><p>1</p><p>新建 recipe.css,第 1 行寫標題註解</p><p lang="en">Create recipe.css; line 1 is a title comment</p><p>2</p><p>在每個色碼後面加 /* 顏色名字 */</p><p lang="en">Add /* colour name */ after each hex code</p><p>3</p><p>加一段多行註解:作者、日期</p><p lang="en">Add a multi-line comment: author, date</p><p>4</p><p>用 /* */ 關掉一個宣告,看畫面變化再復原</p><p lang="en">Comment out one declaration, watch, restore</p><p>5</p><p>故意寫 // 註解,F12 看哪條規則消失了</p><p lang="en">Write a // comment on purpose; find the lost rule in F12</p><pre>/* recipe.css */
+/* ________ 食譜頁樣式 */
+/* 作者:________
+   最後修改:____ */
+body {
+    background-color: #______; /* ____ */
+}
+h1 {
+    color: #______; /* ____ */
+}
+h2 {
+    /* color: #______; */  ← 暫時關掉
+}</pre><p>參考資料 Reference:W3Schools CSS Comments — https://www.w3schools.com/css/css_comments.asp</p><p class="note">老師提示:檢查:每個 /* 都有 */?沒有用 //?註解裡沒有再放 /*?</p></details>
+</section>
+<div class="ex"><b>完整範例檔</b><br><span style="color:var(--muted);font-size:14px">本講最後完成的程式碼,可以直接在瀏覽器打開,或下載後用 VS Code 對照。</span><br><a class="btn alt" href="../加強版範例/CSS加強版05_CSS註解_recipe.css" target="_blank" rel="noopener">▶ 開啟 CSS加強版05_CSS註解_recipe.css</a><a class="btn" href="../加強版範例/CSS加強版05_CSS註解_recipe.html" target="_blank" rel="noopener">▶ 開啟 CSS加強版05_CSS註解_recipe.html</a></div>
+<div class="ex rel"><b>投影片與延伸閱讀</b><br><span style="color:var(--muted);font-size:14px">離線上課可下載 PPT;想複習 HTML 基礎可回到 HTML 課程。</span><br><a class="btn alt" href="../CSS加強版05_CSS註解_中文_English.pptx" download>⬇ 下載本講 PPT</a><a class="btn alt" href="https://www.w3schools.com/css/css_comments.asp" target="_blank" rel="noopener">W3Schools 原文</a><a class="btn alt" href="https://wuchishu60.github.io/js-course/">JavaScript 課程(5 課)</a></div>
+<div class="pn"><a href="css04.html" rel="prev">‹ 上一講</a><a href="../index.html">回課程索引</a><a href="css06.html" rel="next">下一講 ›</a></div>
+</main>
+<footer><img src="../images/shuge-portrait.png" alt="">樹哥學習天地 · 學習 · 成長 · 分享 · 共好 · © 2026<br>內容依 <a href="https://www.w3schools.com/css/" target="_blank" rel="noopener">W3Schools CSS Tutorial</a> 編寫製作,範例為自行設計;僅供教學使用。</footer>
+<div class="pv" id="pv"><div class="stage" id="pvStage"></div><div class="bar"><button type="button" onclick="pvGo(-1)">‹ 上一頁</button><span id="pvNo"></span><button type="button" onclick="pvGo(1)">下一頁 ›</button><button type="button" onclick="pvExit()">✕ 離開 (Esc)</button></div></div>
+<script>
+function loadLive(f){if(f.getAttribute('data-url')){if(!f.getAttribute('src'))f.setAttribute('src',f.getAttribute('data-url'));}else if(!f.getAttribute('srcdoc'))f.setAttribute('srcdoc',f.getAttribute('data-src'));}
+function fitLive(f){var c=f.closest('.canvas');if(!c)return;var u=c.getBoundingClientRect().width/13.33;f.style.width=(f.getAttribute('data-w')*96)+'px';f.style.height=(f.getAttribute('data-h')*96)+'px';f.style.transformOrigin='0 0';f.style.transform='scale('+(u/96)+')';}
+window.addEventListener('resize',function(){document.querySelectorAll('.lf.on').forEach(fitLive);});
+function toggleLive(b){var f=b.parentNode.querySelector('.lf');if(!f)return;loadLive(f);fitLive(f);f.classList.toggle('on');b.classList.toggle('on');b.textContent=f.classList.contains('on')?'■ 關閉預覽':'▶ 即時預覽 LIVE';}
+function copyCode(b){var t=b.getAttribute('data-code');function done(ok){b.textContent=ok?'✓ 已複製':'✕ 請手動複製';b.classList.toggle('on',ok);setTimeout(function(){b.textContent=b.getAttribute('data-label');b.classList.remove('on');},1500);}
+function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(a);done(ok);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},fb);}else fb();}
+var pvI=0,pvN=15;
+function present(i){pvI=i;document.body.classList.add('present');pvShow();}
+function pvShow(){var src=document.querySelectorAll('.slide .canvas')[pvI];var st=document.getElementById('pvStage');st.innerHTML='';var c=src.cloneNode(true);c.querySelectorAll('.lf').forEach(function(f){f.removeAttribute('src');f.removeAttribute('srcdoc');if(f.classList.contains('on'))loadLive(f);});st.appendChild(c);c.querySelectorAll('.lf.on').forEach(fitLive);document.getElementById('pvNo').textContent=(pvI+1)+' / '+pvN;}
+function pvGo(d){pvI=Math.min(pvN-1,Math.max(0,pvI+d));pvShow();}
+function pvExit(){document.body.classList.remove('present');document.getElementById('s'+(pvI+1)).scrollIntoView();}
+document.addEventListener('keydown',function(e){if(!document.body.classList.contains('present'))return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();pvGo(1);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();pvGo(-1);}else if(e.key==='Escape')pvExit();});
+</script>
+</body>
+</html>

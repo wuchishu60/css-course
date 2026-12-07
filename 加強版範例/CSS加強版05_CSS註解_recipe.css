@@ -1,0 +1,14 @@
+/* 美食社食譜頁樣式 2026 */
+/* 作者:美食社
+   最後修改:10/01 */
+body {
+    background-color: #FFFBEB;
+}
+h1 {
+    color: #B91C1C; /* 番茄紅 */
+}
+h2 {
+    color: #92400E;
+    /* text-align: center; */  /* 暫時關掉:先看看不置中好不好看 */
+}
+/* TODO: 步驟要加編號 */

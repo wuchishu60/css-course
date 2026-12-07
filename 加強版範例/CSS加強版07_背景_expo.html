@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>攝影社成果展</title>
+    <style>
+        /* 第 1–6 步分開寫的版本:
+           background-color: #0F172A;
+           background-image: url("CSS加強版07_背景_logo.png");
+           background-repeat: no-repeat;
+           background-position: right top;  */
+        body {
+            background: #0F172A url("CSS加強版07_背景_logo.png")
+                                    no-repeat right top;
+        }
+        h1, p { color: white; }
+        .box {
+            background-color: tomato;
+            opacity: 0.5;               /* 文字也會一起變淡 */
+            /* 只想底色透明,改用:
+            background-color: rgba(255, 99, 71, 0.5); */
+        }
+    </style>
+</head>
+<body>
+    <h1>攝影社成果展</h1>
+    <p>11/20–11/24 藝文中心 1F</p>
+    <div class="box"><p>免費入場</p></div>
+</body>
+</html>

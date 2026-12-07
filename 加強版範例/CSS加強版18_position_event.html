@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>桌遊社 · 春季活動</title>
+    <style>
+        body { margin: 0; font-family: Arial, "Microsoft JhengHei", sans-serif; padding-bottom: 60px; }
+        header { background-color: #1F2430; color: #fff; padding: 10px; font-size: 18px; font-weight: bold; }
+        .card { width: 340px; padding: 10px; margin: 12px; background-color: #FFF7ED; border: 1px solid #E34F26; }
+        .card h3, .card p { margin: 0; }
+        .card p { margin-top: 6px; font-size: 13px; }
+        .badge { background-color: #E34F26; color: #fff; font-size: 11px; padding: 2px 8px; }
+        .help { background-color: #1F2430; color: #fff; padding: 6px 12px; border-radius: 6px; width: 86px; text-align: center; }
+        .more { margin: 12px; font-size: 12px; line-height: 18px; }
+
+        /* ---- 本講重點:position ---- */
+        header  { position: sticky; top: 0; }                 /* Step 6:捲到頂就黏住 */
+        .card-a { position: relative; }                       /* Step 3:當 badge 的基準 */
+        .badge  { position: absolute; top: -10px; right: -10px; } /* Step 3 */
+        .card-b { position: relative; left: 40px; top: 10px; }    /* Step 2 */
+        .help   { position: fixed; bottom: 16px; right: 16px; }   /* Step 5 */
+        /* .card-c { position: absolute; }  ← Step 7 示範脫離文件流的副作用,已拿掉 */
+    </style>
+</head>
+<body>
+    <header>桌遊社 · 春季活動</header>
+    <div class="card card-a">
+        <h3>A 桌遊夜 <span class="badge">NEW</span></h3>
+        <p>週五 18:00 社辦</p>
+    </div>
+    <div class="card card-b">
+        <h3>B 新手教學</h3>
+        <p>週六 14:00 活動中心 305</p>
+    </div>
+    <div class="card card-c">
+        <h3>C 聯誼賽</h3>
+        <p>5/24(六)全天 · 需報名</p>
+    </div>
+    <p class="more">
+        報名方式:到社辦找社長登記<br>
+        費用:社員免費,非社員 50 元<br>
+        地點:活動中心 305<br>
+        聯絡:boardgame@school.edu
+    </p>
+    <div class="help">需要幫忙?</div>
+</body>
+</html>

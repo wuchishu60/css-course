@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS 網頁樣式學習網站 · 由淺入深 36 講動手練習 · 中英對照 | 樹哥學習天地</title>
+<meta name="description" content="樹哥學習天地 CSS 學習網站:依 W3Schools CSS Tutorial 由淺入深 36 講(01 CSS 簡介與語法 → 36 圓角 border-radius),每講「左邊 VS Code、右邊瀏覽器」一步一畫面,中英對照、手機可讀、即時預覽、可下載投影片與範例檔 — 樹哥學習天地">
+<meta name="keywords" content="CSS教學,CSS 網頁版教學,網頁設計教學,W3Schools 中文,CSS Tutorial 中文,VS Code 教學,CSS 入門,中英對照 CSS,盒子模型,選擇器,樹哥,樹哥學習天地,樹哥學習平台,樹哥教學平台">
+<meta name="author" content="樹哥(樹哥學習天地)">
+<link rel="canonical" href="https://cc5.ocu.edu.tw/wu/w3c_css/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSS 網頁樣式學習網站 · 由淺入深 36 講動手練習 · 中英對照 | 樹哥學習天地">
+<meta property="og:description" content="樹哥學習天地 CSS 學習網站:依 W3Schools CSS Tutorial 由淺入深 36 講(01 CSS 簡介與語法 → 36 圓角 border-radius),每講「左邊 VS Code、右邊瀏覽器」一步一畫面,中英對照、手機可讀、即時預覽、可下載投影片與範例檔 — 樹哥學習天地">
+<meta property="og:site_name" content="樹哥學習天地">
+<meta property="og:url" content="https://cc5.ocu.edu.tw/wu/w3c_css/index.html">
+<meta property="og:image" content="https://cc5.ocu.edu.tw/wu/w3c_css/images/shuge-portrait.png">
+<link rel="icon" type="image/png" href="images/shuge-portrait.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "CSS 網頁樣式學習網站(加強版 36 講)", "description": "樹哥學習天地 CSS 學習網站:依 W3Schools CSS Tutorial 由淺入深 36 講(01 CSS 簡介與語法 → 36 圓角 border-radius),每講「左邊 VS Code、右邊瀏覽器」一步一畫面,中英對照、手機可讀、即時預覽、可下載投影片與範例檔 — 樹哥學習天地", "provider": {"@type": "Organization", "name": "樹哥學習天地", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/"}, "inLanguage": ["zh-Hant", "en"], "isBasedOn": "https://www.w3schools.com/css/", "hasPart": [{"@type": "LearningResource", "name": "CSS 加強版01 CSS 簡介與語法 CSS 01", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css01.html"}, {"@type": "LearningResource", "name": "CSS 加強版02 CSS 語法 CSS 02", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css02.html"}, {"@type": "LearningResource", "name": "CSS 加強版03 選擇器 CSS 03", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css03.html"}, {"@type": "LearningResource", "name": "CSS 加強版04 CSS 三種寫法 CSS 04", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css04.html"}, {"@type": "LearningResource", "name": "CSS 加強版05 CSS 註解 CSS 05", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css05.html"}, {"@type": "LearningResource", "name": "CSS 加強版06 顏色(CSS Colors) CSS 06", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css06.html"}, {"@type": "LearningResource", "name": "CSS 加強版07 CSS 背景 CSS 07", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css07.html"}, {"@type": "LearningResource", "name": "CSS 加強版08 邊框 CSS 08", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css08.html"}, {"@type": "LearningResource", "name": "CSS 加強版09 外距 CSS 09", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css09.html"}, {"@type": "LearningResource", "name": "CSS 加強版10 內距 CSS 10", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css10.html"}, {"@type": "LearningResource", "name": "CSS 加強版11 高度與寬度 CSS 11", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css11.html"}, {"@type": "LearningResource", "name": "CSS 加強版12 盒子模型 CSS 12", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css12.html"}, {"@type": "LearningResource", "name": "CSS 加強版13 字型 CSS 13", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css13.html"}, {"@type": "LearningResource", "name": "CSS 加強版14 圖示 CSS 14", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css14.html"}, {"@type": "LearningResource", "name": "CSS 加強版15 清單 CSS 15", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css15.html"}, {"@type": "LearningResource", "name": "CSS 加強版16 表格 CSS 16", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css16.html"}, {"@type": "LearningResource", "name": "CSS 加強版17 display:區塊與行內 CSS 17", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css17.html"}, {"@type": "LearningResource", "name": "CSS 加強版18 position:五種定位 CSS 18", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css18.html"}, {"@type": "LearningResource", "name": "CSS 加強版19 位移屬性:四個方向 CSS 19", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css19.html"}, {"@type": "LearningResource", "name": "CSS 加強版20 z-index:誰在上面 CSS 20", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css20.html"}, {"@type": "LearningResource", "name": "CSS 加強版21 內容溢出時怎麼辦 CSS 21", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css21.html"}, {"@type": "LearningResource", "name": "CSS 加強版22 float 與 clear CSS 22", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css22.html"}, {"@type": "LearningResource", "name": "CSS 加強版23 對齊 Align CSS 23", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css23.html"}, {"@type": "LearningResource", "name": "CSS 加強版24 偽類:元素的狀態 CSS 24", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css24.html"}, {"@type": "LearningResource", "name": "CSS 加強版25 偽元素 CSS 25", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css25.html"}, {"@type": "LearningResource", "name": "CSS 加強版26 圖片透明度 CSS 26", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css26.html"}, {"@type": "LearningResource", "name": "CSS 加強版27 導覽列 CSS 27", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css27.html"}, {"@type": "LearningResource", "name": "CSS 加強版28 下拉選單 CSS 28", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css28.html"}, {"@type": "LearningResource", "name": "CSS 加強版29 圖片相簿 CSS 29", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css29.html"}, {"@type": "LearningResource", "name": "CSS 加強版30 圖片精靈 CSS 30", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css30.html"}, {"@type": "LearningResource", "name": "CSS 加強版31 屬性選擇器 CSS 31", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css31.html"}, {"@type": "LearningResource", "name": "CSS 加強版32 表單:把輸入框變好看 CSS 32", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css32.html"}, {"@type": "LearningResource", "name": "CSS 加強版33 計數器:自動編號 CSS 33", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css33.html"}, {"@type": "LearningResource", "name": "CSS 加強版34 CSS 數學函數 CSS 34", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css34.html"}, {"@type": "LearningResource", "name": "CSS 加強版35 網站版面 CSS 35", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css35.html"}, {"@type": "LearningResource", "name": "CSS 加強版36 圓角 border-radius CSS 36", "url": "https://cc5.ocu.edu.tw/wu/w3c_css/web/css36.html"}]}</script>
+<style>
+:root{--navy:#1F3A5F;--navy2:#2C5282;--orange:#E34F26;--ink:#2B2F38;--muted:#6B7280;--bg:#F4F5F7;--line:#E5E7EB}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC','Segoe UI',sans-serif;line-height:1.65}
+a{color:var(--navy)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:6px 16px;flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;min-height:44px}
+.top .brand img{width:26px;height:26px;border-radius:50%;border:1.5px solid #fff;background:#fff}
+.top nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{background:rgba(255,255,255,.15)}
+.hero{background:linear-gradient(135deg,#1F3A5F,#2C5282 60%,#2F6B8F);color:#fff;text-align:center;padding:clamp(36px,7vw,70px) 16px}
+.hero .avatar{width:84px;height:84px;border-radius:50%;border:3px solid #fff;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:14px 0 6px;letter-spacing:.04em}
+.hero .sub{font-size:clamp(15px,2.2vw,20px);opacity:.92}
+.hero .motto{font-size:14px;opacity:.75;margin-top:6px;letter-spacing:.2em}
+.hero .cta{margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px}
+.hero .cta .p{background:var(--orange);color:#fff}
+.hero .cta .s{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+main{max-width:1180px;margin:0 auto;padding:24px 16px}
+.about{background:#fff;border-radius:14px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(min(100%,220px),260px) 1fr;gap:24px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.about img{width:100%;border-radius:12px}
+.about h2{margin:0 0 8px;font-size:clamp(20px,3vw,26px)}
+.about p{margin:6px 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:22px 0}
+.how div{background:#fff;border-radius:12px;padding:16px;border-top:4px solid var(--orange);box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.how b{display:block;font-size:16px;margin-bottom:4px}
+.how span{font-size:14px;color:var(--muted)}
+h2.sec{font-size:clamp(20px,3vw,26px);margin:30px 0 6px;display:flex;align-items:center;gap:10px}
+h2.sec:before{content:"";width:8px;height:26px;background:var(--orange);border-radius:4px}
+.group{margin:18px 0 6px;font-size:15px;color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:#fff;border-radius:12px;padding:16px 16px 14px;box-shadow:0 1px 4px rgba(0,0,0,.05);position:relative;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.card .num{position:absolute;top:14px;right:14px;background:var(--navy);color:#fff;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px}
+.card h3{margin:0 40px 0 0;font-size:18px}
+.card h3 a{text-decoration:none;color:var(--ink)}
+.card .en{color:var(--orange);font-style:italic;font-size:13px}
+.card p{font-size:14px;color:var(--ink);margin:8px 0;flex:1}
+.card .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;background:var(--orange);color:#fff}
+.btn.alt{background:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.prac{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.prac>span{font-size:12px;color:var(--muted);width:100%}
+.chip{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;padding:4px 12px;border-radius:8px;background:#FBE9E3;color:#9A3412;text-decoration:none;font-weight:700;font-size:13px;line-height:1.3}
+.chip small{font-weight:400;font-size:11px;color:#B45309}
+.card.forms{border:1.5px dashed var(--orange)}
+.path{background:#fff;border-radius:12px;padding:14px 18px;margin:18px 0;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.path b{color:var(--orange)}
+.src{background:#FBE9E3;border-left:5px solid var(--orange);border-radius:10px;padding:16px 18px;margin:30px 0;font-size:15px}
+.src b{color:var(--orange)}
+footer{background:#1F2430;color:#AEB4C0;text-align:center;padding:26px 16px;font-size:13px;line-height:1.9}
+footer img{width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-right:6px;border:1px solid #fff;background:#fff}
+footer a{color:#fff}
+@media (max-width:768px){.about{grid-template-columns:1fr;text-align:center}.about img{max-width:220px;margin:0 auto}}
+@media (max-width:480px){.top nav a{padding:10px 8px;font-size:13px}.card h3{font-size:17px}}
+.card .ex{font-size:12px;color:var(--muted);margin:0 0 8px}
+.card .ex a{margin-right:8px;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05);font-size:14px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--navy);color:#fff;white-space:nowrap}
+.tbl td.no{font-weight:700;color:var(--orange);white-space:nowrap}
+.tbl .en{color:var(--muted);font-style:italic;font-size:13px}
+.tbl a{display:inline-block;padding:4px 0;margin-right:10px}
+.tw{overflow-x:auto}
+</style>
+</head>
+<body id="top">
+<div class="top"><a class="brand" href="#top"><img src="images/shuge-portrait.png" alt="樹哥">樹哥學習天地</a><nav><a href="#about">關於</a><a href="#how">怎麼學</a><a href="#lessons">CSS 課程 01–36</a><a href="ppt.html">投影片下載</a><a href="https://wuchishu60.github.io/js-course/">JavaScript 課程</a></nav></div>
+<header class="hero">
+  <img class="avatar" src="images/shuge-portrait.png" alt="樹哥人像">
+  <h1>樹哥學習天地</h1>
+  <div class="sub">CSS 網頁樣式學習網站 | 由淺入深 36 講動手練習 · 中英對照</div>
+  <div class="motto">學習 · 成長 · 分享 · 共好</div>
+  <div class="cta"><a class="p" href="web/css01.html">從 01 CSS 簡介與語法開始</a><a class="s" href="#lessons">看完整課程地圖</a></div>
+</header>
+<main>
+<section class="about" id="about">
+  <img src="images/shuge-logo.png" alt="樹哥學習平台 Logo">
+  <div>
+    <h2>關於這個學習網站</h2>
+    <p>這是樹哥為初學者整理的 <b>CSS 課程</b>,接在 HTML 課程之後。全系列 <b>36 講</b>都是「加強版」動手練習:<b>左邊 VS Code 打程式碼、右邊瀏覽器立刻看到變化</b>,一頁只加一件事,黃底是這一步新增或修改的行。每講固定 15 頁:原理 → 7 個步驟 → 完成 → 常見錯誤 → 重點整理 → 課堂練習。</p>
+    <p>每一頁都有<b>中英對照</b>(中文為主、英文為輔、程式碼英文),手機可讀(頁面下方有文字版,程式碼可直接複製),電腦可按「全螢幕」當投影片播放;有「▶ 即時預覽 LIVE」按鈕的頁面可以真的把那一步跑出來。</p>
+    <p style="color:var(--muted);font-size:14px">內容依 W3Schools CSS Tutorial 的章節架構編寫,所有範例為樹哥學習天地自行設計。</p>
+  </div>
+</section>
+<div class="how" id="how">
+  <div><b>1. 先看原理(第 2、3 頁)</b><span>每講開頭兩頁說明「是什麼、為什麼」,並列出這一講會用到的屬性。</span></div>
+  <div><b>2. 跟著 7 個步驟打</b><span>開 VS Code 照左邊打,存檔、F5,對照右邊的瀏覽器畫面;卡住就開範例檔比對。</span></div>
+  <div><b>3. 複習與練習</b><span>結尾有常見錯誤、重點整理與課堂練習;需要時下載 PPT 離線上課。</span></div>
+</div>
+<h2 class="sec" id="lessons">課程地圖:01 → 36 由淺入深</h2>
+<div class="path"><b>怎麼看這張地圖:</b>每張卡片是一講。「▶ 網頁版」直接線上閱讀,「⬇ PPT」下載投影片,「W3Schools」是對應的原文章節;卡片上的範例檔是該講最後完成的程式碼。還沒學過 HTML?請先到 HTML 課程。</div>
+<div class="group">第一階段 · 入門:CSS 是什麼、語法、選擇器、寫在哪裡</div><div class="grid"><article class="card" id="l01">
+  <div class="num">01</div>
+  <h3><a href="web/css01.html">CSS 簡介與語法</a></h3>
+  <div class="en" lang="en">CSS 01</div>
+  <p>CSS 是什麼 · 選擇器 { 屬性: 值; } · 一條規則管整頁</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 8 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版01_CSS簡介與語法_club.html" target="_blank" rel="noopener">club.html</a><a href="加強版範例/CSS加強版01_CSS簡介與語法_style.css" target="_blank" rel="noopener">style.css</a></div>
+  <div class="acts"><a class="btn" href="web/css01.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版01_CSS簡介與語法_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_intro.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l02">
+  <div class="num">02</div>
+  <h3><a href="web/css02.html">CSS 語法</a></h3>
+  <div class="en" lang="en">CSS 02</div>
+  <p>選擇器 + 宣告區塊 · 屬性: 值; · 後者贏 · 壞的跳過</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 8 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版02_CSS語法_library.html" target="_blank" rel="noopener">library.html</a></div>
+  <div class="acts"><a class="btn" href="web/css02.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版02_CSS語法_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_syntax.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l03">
+  <div class="num">03</div>
+  <h3><a href="web/css03.html">選擇器</a></h3>
+  <div class="en" lang="en">CSS 03</div>
+  <p>元素 · .class · #id · 元素.class · 多個 class · 群組 · 萬用 *</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 6 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版03_選擇器_fair.html" target="_blank" rel="noopener">fair.html</a></div>
+  <div class="acts"><a class="btn" href="web/css03.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版03_選擇器_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_selectors.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l04">
+  <div class="num">04</div>
+  <h3><a href="web/css04.html">CSS 三種寫法</a></h3>
+  <div class="en" lang="en">CSS 04</div>
+  <p>外部 · 內部 · 行內 · 誰先誰後,衝突時誰贏</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 8 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版04_三種寫法_index.html" target="_blank" rel="noopener">index.html</a><a href="加強版範例/CSS加強版04_三種寫法_style.css" target="_blank" rel="noopener">style.css</a></div>
+  <div class="acts"><a class="btn" href="web/css04.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版04_CSS三種寫法_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_howto.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l05">
+  <div class="num">05</div>
+  <h3><a href="web/css05.html">CSS 註解</a></h3>
+  <div class="en" lang="en">CSS 05</div>
+  <p>/* 給人看的字 */ · 瀏覽器忽略 · 用註解暫時關掉宣告來除錯</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 8 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版05_CSS註解_recipe.css" target="_blank" rel="noopener">recipe.css</a><a href="加強版範例/CSS加強版05_CSS註解_recipe.html" target="_blank" rel="noopener">recipe.html</a></div>
+  <div class="acts"><a class="btn" href="web/css05.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版05_CSS註解_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_comments.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article></div>
+<div class="group">第二階段 · 上色:顏色、背景、邊框</div><div class="grid"><article class="card" id="l06">
+  <div class="num">06</div>
+  <h3><a href="web/css06.html">顏色(CSS Colors)</a></h3>
+  <div class="en" lang="en">CSS 06</div>
+  <p>顏色名稱 · HEX · RGB · HSL · RGBA 透明度 · 同一個顏色的四種寫法</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 8 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版06_顏色_teams.html" target="_blank" rel="noopener">teams.html</a></div>
+  <div class="acts"><a class="btn" href="web/css06.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版06_顏色_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_colors.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l07">
+  <div class="num">07</div>
+  <h3><a href="web/css07.html">CSS 背景</a></h3>
+  <div class="en" lang="en">CSS 07</div>
+  <p>background-color · opacity · background-image · repeat · position · 簡寫</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 3 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版07_背景_expo.html" target="_blank" rel="noopener">expo.html</a></div>
+  <div class="acts"><a class="btn" href="web/css07.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版07_背景_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_background.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l08">
+  <div class="num">08</div>
+  <h3><a href="web/css08.html">邊框</a></h3>
+  <div class="en" lang="en">CSS 08</div>
+  <p>border-style · border-width · border-color · 個別邊 · border 簡寫 · border-radius</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版08_邊框_coupon.html" target="_blank" rel="noopener">coupon.html</a></div>
+  <div class="acts"><a class="btn" href="web/css08.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版08_邊框_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_border.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article></div>
+<div class="group">第三階段 · 盒子模型:外距、內距、寬高、四層盒子</div><div class="grid"><article class="card" id="l09">
+  <div class="num">09</div>
+  <h3><a href="web/css09.html">外距</a></h3>
+  <div class="en" lang="en">CSS 09</div>
+  <p>margin-top / right / bottom / left · 值:px auto inherit % 負值 · margin 簡寫 · auto 置中 · 外距合併</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 8 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版09_外距_board.html" target="_blank" rel="noopener">board.html</a></div>
+  <div class="acts"><a class="btn" href="web/css09.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版09_外距_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_margin.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l10">
+  <div class="num">10</div>
+  <h3><a href="web/css10.html">內距</a></h3>
+  <div class="en" lang="en">CSS 10</div>
+  <p>padding-top/right/bottom/left · 簡寫 4/3/2/1 值 · 不能負值 · padding 會撐寬盒子 · box-sizing</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版10_內距_signup.html" target="_blank" rel="noopener">signup.html</a></div>
+  <div class="acts"><a class="btn" href="web/css10.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版10_內距_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_padding.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l11">
+  <div class="num">11</div>
+  <h3><a href="web/css11.html">高度與寬度</a></h3>
+  <div class="en" lang="en">CSS 11</div>
+  <p>height · width · auto / px / % · max-width · min-width · min-height · max-height</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 8 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版11_高度與寬度_gallery.html" target="_blank" rel="noopener">gallery.html</a></div>
+  <div class="acts"><a class="btn" href="web/css11.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版11_高度與寬度_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_height_width.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l12">
+  <div class="num">12</div>
+  <h3><a href="web/css12.html">盒子模型</a></h3>
+  <div class="en" lang="en">CSS 12</div>
+  <p>四層 · 總寬算式 · box-sizing · F12 盒子模型圖</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 8 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版12_盒子模型_card.html" target="_blank" rel="noopener">card.html</a></div>
+  <div class="acts"><a class="btn" href="web/css12.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版12_盒子模型_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_boxmodel.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article></div>
+<div class="group">第四階段 · 文字與內容:字型、圖示、清單、表格</div><div class="grid"><article class="card" id="l13">
+  <div class="num">13</div>
+  <h3><a href="web/css13.html">字型</a></h3>
+  <div class="en" lang="en">CSS 13</div>
+  <p>五大通用字族 · font-family 備援清單 · style / weight / size · font 簡寫</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 8 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版13_字型_poem.html" target="_blank" rel="noopener">poem.html</a></div>
+  <div class="acts"><a class="btn" href="web/css13.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版13_字型_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_font.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l14">
+  <div class="num">14</div>
+  <h3><a href="web/css14.html">圖示</a></h3>
+  <div class="en" lang="en">CSS 14</div>
+  <p>圖示其實是「字」· &lt;link&gt; 載入圖示字型 · &lt;i class=&quot;…&quot;&gt; · color / font-size 直接調</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 2 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版14_圖示_contact.html" target="_blank" rel="noopener">contact.html</a></div>
+  <div class="acts"><a class="btn" href="web/css14.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版14_圖示_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_icons.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l15">
+  <div class="num">15</div>
+  <h3><a href="web/css15.html">清單</a></h3>
+  <div class="en" lang="en">CSS 15</div>
+  <p>list-style-type · list-style-position · list-style-image · list-style 簡寫 · 清單也是盒子</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 8 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版15_清單_checklist.html" target="_blank" rel="noopener">checklist.html</a></div>
+  <div class="acts"><a class="btn" href="web/css15.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版15_清單_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_list.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l16">
+  <div class="num">16</div>
+  <h3><a href="web/css16.html">表格</a></h3>
+  <div class="en" lang="en">CSS 16</div>
+  <p>border · border-collapse · width · padding · text-align · :nth-child 斑馬紋 · border-bottom</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版16_表格_schedule.html" target="_blank" rel="noopener">schedule.html</a></div>
+  <div class="acts"><a class="btn" href="web/css16.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版16_表格_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_table.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article></div>
+<div class="group">第五階段 · 版面與定位:display、position、位移、z-index、overflow、float、對齊</div><div class="grid"><article class="card" id="l17">
+  <div class="num">17</div>
+  <h3><a href="web/css17.html">display:區塊與行內</a></h3>
+  <div class="en" lang="en">CSS 17</div>
+  <p>block vs inline · inline-block · none vs visibility: hidden · 水平選單</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版17_display_menu.html" target="_blank" rel="noopener">menu.html</a></div>
+  <div class="acts"><a class="btn" href="web/css17.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版17_display_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_display.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l18">
+  <div class="num">18</div>
+  <h3><a href="web/css18.html">position:五種定位</a></h3>
+  <div class="en" lang="en">CSS 18</div>
+  <p>static · relative · absolute · fixed · sticky · 相對於誰、原位留不留</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版18_position_event.html" target="_blank" rel="noopener">event.html</a></div>
+  <div class="acts"><a class="btn" href="web/css18.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版18_position_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_position.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l19">
+  <div class="num">19</div>
+  <h3><a href="web/css19.html">位移屬性:四個方向</a></h3>
+  <div class="en" lang="en">CSS 19</div>
+  <p>四個方向 · px / % / 負值 / auto · 相對於誰 · 同時寫兩邊</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版19_位移屬性_map.html" target="_blank" rel="noopener">map.html</a></div>
+  <div class="acts"><a class="btn" href="web/css19.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版19_位移屬性_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_position_offset.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l20">
+  <div class="num">20</div>
+  <h3><a href="web/css20.html">z-index:誰在上面</a></h3>
+  <div class="en" lang="en">CSS 20</div>
+  <p>堆疊順序 · 要有 position · 大的在上 · 負值 · 堆疊脈絡</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版20_z-index_wall.html" target="_blank" rel="noopener">wall.html</a></div>
+  <div class="acts"><a class="btn" href="web/css20.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版20_z-index_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_z-index.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l21">
+  <div class="num">21</div>
+  <h3><a href="web/css21.html">內容溢出時怎麼辦</a></h3>
+  <div class="en" lang="en">CSS 21</div>
+  <p>visible · hidden · scroll · auto · overflow-x / overflow-y</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 2 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版21_overflow_notice.html" target="_blank" rel="noopener">notice.html</a></div>
+  <div class="acts"><a class="btn" href="web/css21.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版21_overflow_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_overflow.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l22">
+  <div class="num">22</div>
+  <h3><a href="web/css22.html">float 與 clear</a></h3>
+  <div class="en" lang="en">CSS 22</div>
+  <p>文繞圖 · float: left / right · clear · 父層高度塌陷</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 6 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版22_float與clear_article.html" target="_blank" rel="noopener">article.html</a></div>
+  <div class="acts"><a class="btn" href="web/css22.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版22_float與clear_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_float.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l23">
+  <div class="num">23</div>
+  <h3><a href="web/css23.html">對齊 Align</a></h3>
+  <div class="en" lang="en">CSS 23</div>
+  <p>margin: auto · text-align · display: block · padding · line-height · translate(-50%)</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 6 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版23_對齊_banner.html" target="_blank" rel="noopener">banner.html</a></div>
+  <div class="acts"><a class="btn" href="web/css23.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版23_對齊_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_align.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article></div>
+<div class="group">第六階段 · 狀態與效果:偽類、偽元素、透明度</div><div class="grid"><article class="card" id="l24">
+  <div class="num">24</div>
+  <h3><a href="web/css24.html">偽類:元素的狀態</a></h3>
+  <div class="en" lang="en">CSS 24</div>
+  <p>:link :visited :hover :active · :focus · :first-child · LVHA 順序</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 3 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版24_偽類_signup.html" target="_blank" rel="noopener">signup.html</a></div>
+  <div class="acts"><a class="btn" href="web/css24.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版24_偽類_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_pseudo_classes.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l25">
+  <div class="num">25</div>
+  <h3><a href="web/css25.html">偽元素</a></h3>
+  <div class="en" lang="en">CSS 25</div>
+  <p>::first-line · ::first-letter · ::before / ::after · ::selection · ::marker</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版25_偽元素_column.html" target="_blank" rel="noopener">column.html</a></div>
+  <div class="acts"><a class="btn" href="web/css25.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版25_偽元素_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_pseudo_elements.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l26">
+  <div class="num">26</div>
+  <h3><a href="web/css26.html">圖片透明度</a></h3>
+  <div class="en" lang="en">CSS 26</div>
+  <p>opacity 0–1 · :hover 淡入淡出 · opacity vs rgba · 圖片上疊字幕</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 7 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版26_opacity_photos.html" target="_blank" rel="noopener">photos.html</a></div>
+  <div class="acts"><a class="btn" href="web/css26.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版26_圖片透明度_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_image_transparency.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article></div>
+<div class="group">第七階段 · 常見元件:導覽列、下拉選單、相簿、圖片精靈</div><div class="grid"><article class="card" id="l27">
+  <div class="num">27</div>
+  <h3><a href="web/css27.html">導覽列</a></h3>
+  <div class="en" lang="en">CSS 27</div>
+  <p>ul + li + a · 拿掉點 · a 變 block · 水平化 · :hover · .active · sticky</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版27_導覽列_nav.html" target="_blank" rel="noopener">nav.html</a></div>
+  <div class="acts"><a class="btn" href="web/css27.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版27_導覽列_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_navbar.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l28">
+  <div class="num">28</div>
+  <h3><a href="web/css28.html">下拉選單</a></h3>
+  <div class="en" lang="en">CSS 28</div>
+  <p>display: none → block · :hover 後代選擇器 · relative + absolute · box-shadow · right: 0</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版28_下拉選單_dropdown.html" target="_blank" rel="noopener">dropdown.html</a></div>
+  <div class="acts"><a class="btn" href="web/css28.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版28_下拉選單_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_dropdowns.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l29">
+  <div class="num">29</div>
+  <h3><a href="web/css29.html">圖片相簿</a></h3>
+  <div class="en" lang="en">CSS 29</div>
+  <p>div.gallery 卡片 · img width: 100% · float 排成多欄 · :hover 變框 · clearfix</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  
+  <div class="acts"><a class="btn" href="web/css29.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版29_圖片相簿_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_image_gallery.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l30">
+  <div class="num">30</div>
+  <h3><a href="web/css30.html">圖片精靈</a></h3>
+  <div class="en" lang="en">CSS 30</div>
+  <p>多張小圖合成一張 · background-position 只露出一格 · 一次請求 · hover 換格</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 8 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版30_sprites_icons.html" target="_blank" rel="noopener">icons.html</a></div>
+  <div class="acts"><a class="btn" href="web/css30.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版30_圖片精靈_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_image_sprites.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article></div>
+<div class="group">第八階段 · 進階:屬性選擇器、表單、計數器、數學函數、網站版面、圓角</div><div class="grid"><article class="card" id="l31">
+  <div class="num">31</div>
+  <h3><a href="web/css31.html">屬性選擇器</a></h3>
+  <div class="en" lang="en">CSS 31</div>
+  <p>[attr] · [attr=&quot;v&quot;] · ~= |= ^= $= *= · 表單 input[type]</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版31_屬性選擇器_links.html" target="_blank" rel="noopener">links.html</a></div>
+  <div class="acts"><a class="btn" href="web/css31.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版31_屬性選擇器_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_attribute_selectors.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l32">
+  <div class="num">32</div>
+  <h3><a href="web/css32.html">表單:把輸入框變好看</a></h3>
+  <div class="en" lang="en">CSS 32</div>
+  <p>width: 100% · padding · box-sizing · border-radius · :focus · select / textarea / submit</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版32_表單_apply.html" target="_blank" rel="noopener">apply.html</a></div>
+  <div class="acts"><a class="btn" href="web/css32.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版32_表單_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_forms.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l33">
+  <div class="num">33</div>
+  <h3><a href="web/css33.html">計數器:自動編號</a></h3>
+  <div class="en" lang="en">CSS 33</div>
+  <p>counter-reset · counter-increment · content: counter() · counters(name, &quot;.&quot;)</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版33_計數器_rules.html" target="_blank" rel="noopener">rules.html</a></div>
+  <div class="acts"><a class="btn" href="web/css33.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版33_計數器_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_counters.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l34">
+  <div class="num">34</div>
+  <h3><a href="web/css34.html">CSS 數學函數</a></h3>
+  <div class="en" lang="en">CSS 34</div>
+  <p>calc(100% - 200px) · max(50%, 300px) · min(100%, 600px) · (補充)clamp()</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 1 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版34_數學函數_layout.html" target="_blank" rel="noopener">layout.html</a></div>
+  <div class="acts"><a class="btn" href="web/css34.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版34_數學函數_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_math_functions.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l35">
+  <div class="num">35</div>
+  <h3><a href="web/css35.html">網站版面</a></h3>
+  <div class="en" lang="en">CSS 35</div>
+  <p>header + navbar + 多欄 content + footer · float 三欄 · clearfix · @media 手機一欄</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 2 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版35_網站版面_site.html" target="_blank" rel="noopener">site.html</a></div>
+  <div class="acts"><a class="btn" href="web/css35.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版35_網站版面_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css_website_layout.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article>
+<article class="card" id="l36">
+  <div class="num">36</div>
+  <h3><a href="web/css36.html">圓角 border-radius</a></h3>
+  <div class="en" lang="en">CSS 36</div>
+  <p>border-radius 1 / 2 / 4 個值 · 個別角 · 藥丸按鈕 · 50% 圓形頭像 · 橢圓角(補充)</p>
+  <div class="meta">15 頁 · 中英對照 · 一步一畫面 · 即時預覽 2 處</div>
+  <div class="ex">範例檔:<a href="加強版範例/CSS加強版36_圓角_member.html" target="_blank" rel="noopener">member.html</a></div>
+  <div class="acts"><a class="btn" href="web/css36.html">▶ 網頁版</a><a class="btn alt" href="CSS加強版36_圓角_中文_English.pptx" download>⬇ PPT</a><a class="btn ghost" href="https://www.w3schools.com/css/css3_borders.asp" target="_blank" rel="noopener">W3Schools</a></div>
+</article></div>
+<div class="src"><b>內容來源聲明</b>:本站所有 CSS 教學單元皆依 <a href="https://www.w3schools.com/css/" target="_blank" rel="noopener">W3Schools CSS Tutorial</a>(w3schools.com)的章節與知識架構製作,並改寫為中英對照、一步一畫面的教學形式;文中所有範例程式碼與情境皆為樹哥學習天地自行設計,僅供教學使用。想看原文與更多練習,請前往 W3Schools 官方網站。</div>
+</main>
+<footer><img src="images/shuge-portrait.png" alt="">樹哥學習天地 · 學習 · 成長 · 分享 · 共好 · © 2026<br>內容依 <a href="https://www.w3schools.com/css/" target="_blank" rel="noopener">W3Schools CSS Tutorial</a> 編寫製作,範例為自行設計 · <a href="ppt.html">投影片下載版索引</a> · <a href="https://wuchishu60.github.io/js-course/">JavaScript 課程</a></footer>
+</body>
+</html>

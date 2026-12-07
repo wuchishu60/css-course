@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校園地圖</title>
+    <style>
+        .map { width: 400px; height: 260px;
+               background: #E6F4EA; position: relative; }
+        .pin { display: inline-block; width: 28px; height: 28px;
+               border-radius: 50%; background: #E34F26; color: white;
+               font: bold 13px Arial; text-align: center; line-height: 28px;
+               position: absolute; }
+        #lib  { top: -12px; left: 60px; }
+        #food { top: 45%; left: 55%; }
+        #club { top: 200px; left: 120px; }
+        .legend { position: absolute; bottom: 8px;
+                  left: 0; right: 0;
+                  background: white; padding: 4px 8px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="map">
+        <span class="pin" id="lib">1</span>
+        <span class="pin" id="food">2</span>
+        <span class="pin" id="club">3</span>
+        <div class="legend">1 圖書館 · 2 餐廳 · 3 社辦</div>
+    </div>
+</body>
+</html>

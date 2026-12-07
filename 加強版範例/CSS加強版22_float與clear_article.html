@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社刊文章頁</title>
+    <style>
+        .photo { float: right; margin: 0 0 8px 16px;
+                 width: 160px; height: 110px;
+                 background-color: #BFDBFE; border: 1px solid #60A5FA; }
+        .author { clear: both; color: #555; font-style: italic; }
+        .wrap { border: 2px solid #999;
+                overflow: auto; }
+        .box { float: left; width: 80px; height: 60px;
+               margin: 6px; background: #FDE68A;
+               border: 1px solid #D97706; text-align: center; line-height: 60px; }
+    </style>
+</head>
+<body>
+    <h1>社刊:一次難忘的登山社訓</h1>
+    <!-- 沒有照片檔時,用 .photo 的背景色代表照片;有照片就填 src -->
+    <img class="photo" src="CSS加強版22_float與clear_camp.jpg" alt="合照">
+    <p>清晨五點集合,山下還飄著霧。大家揹著背包在校門口點名,誰都沒睡飽,但沒有人遲到。</p>
+    <p>中午在稜線上煮了一鍋泡麵。風很大,爐火點了三次才成功,泡麵卻是這輩子吃過最好吃的一碗。</p>
+    <p>下山時大家都說:明年再來!</p>
+    <div class="author">作者:小安</div>
+    <div class="wrap">
+        <div class="box">A</div>
+        <div class="box">B</div>
+    </div>
+</body>
+</html>

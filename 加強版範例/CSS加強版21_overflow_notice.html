@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社團公告欄</title>
+    <style>
+        /* 第 1–6 步:固定 300×120 的公告小視窗 */
+        .box { width: 300px; height: 120px;
+               padding: 0 10px; background: #FFF9DB;
+               border: 1px solid #999999;
+               overflow: auto; }          /* 試試 visible / hidden / scroll */
+        /* 第 7 步:很寬的內容 → 橫向捲軸 */
+        .wide { width: 300px;
+                padding: 0 10px; background: #EEF6FF;
+                border: 1px solid #999999;
+                overflow-x: auto; }
+        .url { white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <p><b>校慶園遊會攤位申請注意事項</b><br>
+           一、申請表請於 10/15 前交至學務處。<br>
+           二、每個社團最多申請兩個攤位。<br>
+           三、餐飲攤位需附食材來源說明。<br>
+           四、用電需求請於備註欄註明瓦數。<br>
+           五、攤位位置以抽籤決定,不得互換。<br>
+           六、活動當天 07:30 前完成布置。<br>
+           七、垃圾請分類並於閉幕後清運。<br>
+           八、如有疑問請洽學務處課外活動組。</p>
+    </div>
+    <p>— 以上 —</p>
+
+    <div class="wide">
+        <p class="url">申請表下載路徑:
+            學務處網站→課外活動組→校慶園遊會→攤位申請表</p>
+    </div>
+    <p>— 以上 —</p>
+</body>
+</html>

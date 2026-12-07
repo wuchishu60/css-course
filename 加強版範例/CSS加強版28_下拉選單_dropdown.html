@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>桌遊社</title>
+    <style>
+        .btn { background-color: #E34F26; color: white;
+               padding: 12px 16px; border: none; font-size: 16px; }
+        .dropdown { position: relative; display: inline-block; }
+        .menu { display: none; position: absolute;
+                background-color: white; min-width: 160px;
+                box-shadow: 0 8px 16px rgba(0,0,0,.2); z-index: 1; }
+        .dropdown:hover .menu { display: block; }
+        .menu a { display: block; padding: 12px 16px;
+                  color: black; text-decoration: none; }
+        .menu a:hover { background-color: #F4F5F7; }
+        /* 按鈕靠右時,加上這兩行試試:
+           .dropdown { float: right; }
+           .menu { right: 0; }                     */
+    </style>
+</head>
+<body>
+    <h1>桌遊社</h1>
+    <div class="dropdown">
+        <button class="btn">活動 ▾</button>
+        <div class="menu">
+            <a href="#">桌遊夜</a>
+            <a href="#">新手教學</a>
+            <a href="#">聯誼賽</a>
+        </div>
+    </div>
+    <p>本學期活動陸續公布,歡迎加入。</p>
+</body>
+</html>

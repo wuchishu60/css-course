@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>桌遊社資源</title>
+    <style>
+        /* 有 target 屬性(不管值) */
+        a[target] { color: #E34F26; }
+        /* target 完全等於 _blank:尾巴加 →(回顧 25 ::after) */
+        a[target="_blank"]::after { content: " →"; }
+        /* href 結尾是 .pdf */
+        a[href$=".pdf"] { color: #DC2626; font-weight: bold; }
+        /* href 開頭是 http(外站) */
+        a[href^="http"] { background: #FEF3C7; }
+        /* alt 包含「海報」 / alt 有整個字 logo */
+        img[alt*="海報"] { border: 3px solid #E34F26; }
+        img[alt~="logo"] { border: 3px dashed #0EA5E9; }
+        /* 表單:同樣是 input,靠 type 分開 */
+        input[type="text"]   { padding: 8px; border: 2px solid #0EA5E9; }
+        input[type="submit"] { color: white; background: #0EA5E9; }
+        img { width: 110px; height: 68px; }
+    </style>
+</head>
+<body>
+    <h1>桌遊社資源</h1>
+    <a href="https://bgg.cc/rules.pdf" target="_blank">線上規則書</a>
+    <a href="https://bgg.cc" target="_blank">BGG 網站</a>
+    <a href="CSS加強版31_屬性選擇器_events.html" target="_self">活動頁</a>
+    <a href="CSS加強版31_屬性選擇器_album.html">相簿</a>
+    <a href="CSS加強版31_屬性選擇器_rules.pdf">下載規則書</a>
+    <a href="CSS加強版31_屬性選擇器_schedule.xlsx">時間表</a>
+    <p>
+        <img src="CSS加強版31_屬性選擇器_poster.png" alt="迎新海報">
+        <img src="CSS加強版31_屬性選擇器_logo.png" alt="社團 logo">
+    </p>
+    <form><input type="text">
+                <input type="submit"></form>
+</body>
+</html>

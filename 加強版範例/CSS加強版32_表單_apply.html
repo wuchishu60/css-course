@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社團入社申請表</title>
+    <style>
+        label { display: block; }
+        /* 三種控制項同一套盒子:撐滿、撐高、算對、畫框 */
+        input[type=text], select, textarea {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        /* 另一種風格:只留底線
+        input[type=text] { border: none; border-bottom: 2px solid #ccc; } */
+        /* 拿掉 outline 就要補一個看得見的替代 */
+        input:focus, textarea:focus { border-color: #E34F26; outline: none; }
+        textarea { resize: vertical; }
+        /* 送出按鈕 */
+        input[type=submit] {
+            background: #E34F26; color: white; border: none;
+            padding: 14px 20px; cursor: pointer;
+        }
+        input[type=submit]:hover { background: #C2410C; }
+        .form { background: #F4F5F7; padding: 16px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h3>社團入社申請表</h3>
+    <div class="form">
+        <label>姓名</label>
+        <input type="text">
+        <label>系級</label>
+        <select>
+            <option>資工一</option>
+            <option>資工二</option>
+            <option>資工三</option>
+            <option>資工四</option>
+        </select>
+        <label>想說的話</label>
+        <textarea rows="2"></textarea>
+        <input type="submit" value="送出申請">
+    </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>攝影社作品</title>
+    <style>
+        .photo { width: 140px; vertical-align: top; }
+        .photo { opacity: 0.6; }            /* 平常淡 */
+        .photo:hover { opacity: 1; }        /* 滑過亮起來 */
+        .box { background: rgba(227,79,38,0.4); }   /* 試試改成 background: #E34F26; opacity: 0.4; */
+        .wrap { position: relative; display: inline-block; }
+        .caption { position: absolute; bottom: 0; width: 100%;
+                   background: rgba(0,0,0,.5); color: white; }
+        /* (補充)加上這行讓變化平滑:.photo { transition: opacity .3s; } */
+    </style>
+</head>
+<body>
+    <h1>攝影社作品</h1>
+    <div class="box">每週三晚上社課,歡迎旁聽</div>
+    <!-- 三張色塊 jpg 已附在同一資料夾,可換成自己的照片 -->
+    <img class="photo" src="CSS加強版26_opacity_sun.jpg" alt="校園晨光">
+    <img class="photo" src="CSS加強版26_opacity_room.jpg" alt="社辦一角">
+    <div class="wrap">
+        <img class="photo" src="CSS加強版26_opacity_night.jpg" alt="夜拍練習">
+        <div class="caption">夜拍練習</div>
+    </div>
+    <p>左起:校園晨光、社辦一角、夜拍練習</p>
+</body>
+</html>
